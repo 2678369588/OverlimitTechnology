@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       两种超限机械体，均以 Biotech 的搬运机（Mech_Lifter / LightMechanoid）为基底。
+       仅 Biotech 加载时存在（MayRequire）。
+       - OT_Mech_OverlimitRanged：远程型，固定装备"超限之枪"
+       - OT_Mech_OverlimitMelee ：近战型，固定装备"超限之剑"
+       两者 mechEnabledWorkTypes 列出全部工作类型（Art/BasicWorker/Cleaning/...）。
+       武器通过专属 weaponTags 绑定：
+         OT_OverlimitMechGun   → 超限之枪
+         OT_OverlimitMechMelee → 超限之剑（weaponStuffOverride 固定用超限钢）
+       ============================================================ -->
+
+  <!-- 远程型 ThingDef -->
+  <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitRanged</defName>
+    <label>超限远程机</label>
+    <description>以搬运机为底盘改造的远程战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之枪“贯雷”：电荷标枪的百倍连发版，三十发连射，全图射程。</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+      <WorkSpeedGlobal>5</WorkSpeedGlobal>
+      <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.9</ArmorRating_Heat>
+      <BandwidthCost>6</BandwidthCost>
+      <!-- 承伤系数 1%：Pawn.PreApplyDamage 会先过 health.FactorForDamage，
+           这个 stat 直接把最终伤害乘成 1%（与护盾叠加后几乎打不动） -->
+      <IncomingDamageFactor>0.01</IncomingDamageFactor>
+      <!-- 护盾能量上限/回充走 stat（CompShield.EnergyMax 读的就是它） -->
+      <EnergyShieldEnergyMax>10</EnergyShieldEnergyMax>
+      <EnergyShieldRechargeRate>1.0</EnergyShieldRechargeRate>
+    </statBases>
+    <!-- ============ 超限护盾（远程型） ============
+         机制完全对标原版护盾腰带（Biotech 里也有机械体直接挂这套 comp，
+         比如重型机械族的 CompProperties_Shield），差别只在数值：
+           · CompShield.EnergyMax 取的是 stat EnergyShieldEnergyMax，所以要写在 statBases 里；
+           · energyLossPerDamage 0.001 → 每 1 点护盾能量吃 1000 点伤害，
+             10 点满盾 = 能扛一万点伤害（护盾腰带是 1.1 点 / 约 30 点伤害）；
+           · blocksRangedWeapons false —— 腰带那个 true 会**禁止佩戴者开枪**，
+             超限远程机自己就拿枪，必须设 false，否则它会站在原地不开火；
+           · 被打穿后 600 tick（10 秒）重新充能。
+         吸收逻辑在 CompShield.PostPreApplyDamage，IL 确认它只对
+         isRanged / isExplosive 的伤害生效，近战照样吃（与原版腰带一致）。 -->
+    <comps>
+      <li Class="CompProperties_Shield">
+        <startingTicksToReset>600</startingTicksToReset>
+        <minDrawSize>2.2</minDrawSize>
+        <maxDrawSize>2.8</maxDrawSize>
+        <energyLossPerDamage>0.001</energyLossPerDamage>
+        <energyOnReset>0.35</energyOnReset>
+        <blocksRangedWeapons>false</blocksRangedWeapons>
+      </li>
+    </comps>
+
+    <race>
+      <!-- 机械体不会靠经验涨技能，工作速度全看这个固定等级；19 级≈接近满级工匠 -->
+      <mechFixedSkillLevel>19</mechFixedSkillLevel>
+      <!-- 2026-12-16 作者要求：增大超限机械体的大小与体型。
+           原为搬运机底子 0.7；现提高到 2.0（原版重/超重型机械体为 3.5~4），
+           体型影响碰撞体积、被击中概率等。 -->
+      <baseBodySize>2.0</baseBodySize>
+      <!-- 底子是搬运机（原 baseBodySize 0.7，2026-12-16 已提升到 2.0），按体型算出来的 HP 只有一百出头，
+           一梭子就散架，和"超限"的名号不符。baseHealthScale 只乘生命值、
+           不改体型与命中率（不会被更容易打中）。
+           2026-12-14 作者要求"血量再提高"：10 → 30 倍，叠加承伤 1% 之后
+           有效生命值与百倍装备同一量级。 -->
+      <baseHealthScale>30</baseHealthScale>
+      <mechEnabledWorkTypes>
+        <li>Art</li>
+        <li>BasicWorker</li>
+        <li>Cleaning</li>
+        <li>Construction</li>
+        <li>Cooking</li>
+        <li>Crafting</li>
+        <li>Doctor</li>
+        <li>Firefighter</li>
+        <li>Growing</li>
+        <li>Handling</li>
+        <li>Hauling</li>
+        <li>Hunting</li>
+        <li>Mining</li>
+        <li>Patient</li>
+        <li>PatientBedRest</li>
+        <li>PlantCutting</li>
+        <li>Research</li>
+        <li>Smithing</li>
+        <li>Tailoring</li>
+        <li>Warden</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Apocriton_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Apocriton_Death</soundDeath>
+          <soundCall>Pawn_Mech_Apocriton_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <!-- 远程型 PawnKindDef -->
+  <PawnKindDef ParentName="LightMechanoidKind" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitRanged</defName>
+    <label>超限远程机</label>
+    <race>OT_Mech_OverlimitRanged</race>
+    <combatPower>260</combatPower>
+    <!-- 2026-12-16 修复「作为野生机械族生成」：原版 MechClusterGenerator.MechKindSuitableForCluster
+         与 ComplexThreatWorker_SleepingMechanoids.MechKindSuitableForComplex 会遍历全部
+         PawnKindDef，凡 IsMechanoid && !isGoodBreacher && isFighter && allowInMechClusters 的都会
+         被随机选去填充古代复合体/休眠机械群/机械集群。本 mod 的两台机械体只应由玩家孕育获得，
+         故显式设为 false（原版 Apocriton/Warqueen 等 Boss 同样如此设置）。 -->
+    <allowInMechClusters>false</allowInMechClusters>
+    <!-- weaponMoney 必须高于超限之枪的市场价值，否则生成器不会选它 -->
+    <weaponMoney>9999999~9999999</weaponMoney>
+    <weaponTags>
+      <li>OT_OverlimitMechGun</li>
+    </weaponTags>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/OT/Mechs/OT_Mech</texPath>
+          <maskPath>Things/OT/Mechs/AllegianceOverlays/OT_Mech_mask</maskPath>
+          <shaderType>CutoutWithOverlay</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.0</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 近战型 ThingDef -->
+  <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitMelee</defName>
+    <label>超限近战机</label>
+    <description>以搬运机为底盘改造的近战战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之剑“冷光”，各项数值为长剑百倍的能量刃。</description>
+    <statBases>
+      <MoveSpeed>4.2</MoveSpeed>
+      <WorkSpeedGlobal>5</WorkSpeedGlobal>
+      <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.9</ArmorRating_Heat>
+      <BandwidthCost>6</BandwidthCost>
+      <!-- 承伤系数 1%：Pawn.PreApplyDamage 会先过 health.FactorForDamage，
+           这个 stat 直接把最终伤害乘成 1%（与护盾叠加后几乎打不动） -->
+      <IncomingDamageFactor>0.01</IncomingDamageFactor>
+      <!-- 护盾能量上限/回充走 stat（CompShield.EnergyMax 读的就是它） -->
+      <EnergyShieldEnergyMax>10</EnergyShieldEnergyMax>
+      <EnergyShieldRechargeRate>1.0</EnergyShieldRechargeRate>
+    </statBases>
+    <!-- ============ 超限护盾（近战型） ============
+         机制完全对标原版护盾腰带（Biotech 里也有机械体直接挂这套 comp，
+         比如重型机械族的 CompProperties_Shield），差别只在数值：
+           · CompShield.EnergyMax 取的是 stat EnergyShieldEnergyMax，所以要写在 statBases 里；
+           · energyLossPerDamage 0.001 → 每 1 点护盾能量吃 1000 点伤害，
+             10 点满盾 = 能扛一万点伤害（护盾腰带是 1.1 点 / 约 30 点伤害）；
+           · blocksRangedWeapons false —— 腰带那个 true 会**禁止佩戴者开枪**，
+             超限远程机自己就拿枪，必须设 false，否则它会站在原地不开火；
+           · 被打穿后 600 tick（10 秒）重新充能。
+         吸收逻辑在 CompShield.PostPreApplyDamage，IL 确认它只对
+         isRanged / isExplosive 的伤害生效，近战照样吃（与原版腰带一致）。 -->
+    <comps>
+      <li Class="CompProperties_Shield">
+        <startingTicksToReset>600</startingTicksToReset>
+        <minDrawSize>2.2</minDrawSize>
+        <maxDrawSize>2.8</maxDrawSize>
+        <energyLossPerDamage>0.001</energyLossPerDamage>
+        <energyOnReset>0.35</energyOnReset>
+        <blocksRangedWeapons>false</blocksRangedWeapons>
+      </li>
+    </comps>
+
+    <race>
+      <!-- 机械体不会靠经验涨技能，工作速度全看这个固定等级；19 级≈接近满级工匠 -->
+      <mechFixedSkillLevel>19</mechFixedSkillLevel>
+      <!-- 2026-12-16 作者要求：增大超限机械体的大小与体型。
+           原为搬运机底子 0.7；现提高到 2.0（原版重/超重型机械体为 3.5~4），
+           体型影响碰撞体积、被击中概率等。 -->
+      <baseBodySize>2.0</baseBodySize>
+      <!-- 底子是搬运机（原 baseBodySize 0.7，2026-12-16 已提升到 2.0），按体型算出来的 HP 只有一百出头，
+           一梭子就散架，和"超限"的名号不符。baseHealthScale 只乘生命值、
+           不改体型与命中率（不会被更容易打中）。
+           2026-12-14 作者要求"血量再提高"：10 → 30 倍，叠加承伤 1% 之后
+           有效生命值与百倍装备同一量级。 -->
+      <baseHealthScale>30</baseHealthScale>
+      <mechEnabledWorkTypes>
+        <li>Art</li>
+        <li>BasicWorker</li>
+        <li>Cleaning</li>
+        <li>Construction</li>
+        <li>Cooking</li>
+        <li>Crafting</li>
+        <li>Doctor</li>
+        <li>Firefighter</li>
+        <li>Growing</li>
+        <li>Handling</li>
+        <li>Hauling</li>
+        <li>Hunting</li>
+        <li>Mining</li>
+        <li>Patient</li>
+        <li>PatientBedRest</li>
+        <li>PlantCutting</li>
+        <li>Research</li>
+        <li>Smithing</li>
+        <li>Tailoring</li>
+        <li>Warden</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Apocriton_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Apocriton_Death</soundDeath>
+          <soundCall>Pawn_Mech_Apocriton_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <!-- 近战型 PawnKindDef -->
+  <PawnKindDef ParentName="LightMechanoidKind" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitMelee</defName>
+    <label>超限近战机</label>
+    <race>OT_Mech_OverlimitMelee</race>
+    <combatPower>260</combatPower>
+    <!-- 2026-12-16 修复「作为野生机械族生成」：原版 MechClusterGenerator.MechKindSuitableForCluster
+         与 ComplexThreatWorker_SleepingMechanoids.MechKindSuitableForComplex 会遍历全部
+         PawnKindDef，凡 IsMechanoid && !isGoodBreacher && isFighter && allowInMechClusters 的都会
+         被随机选去填充古代复合体/休眠机械群/机械集群。本 mod 的两台机械体只应由玩家孕育获得，
+         故显式设为 false（原版 Apocriton/Warqueen 等 Boss 同样如此设置）。 -->
+    <allowInMechClusters>false</allowInMechClusters>
+    <weaponMoney>9999999~9999999</weaponMoney>
+    <weaponTags>
+      <li>OT_OverlimitMechMelee</li>
+    </weaponTags>
+    <!-- 超限之剑是 Metallic 材料武器，强制用超限钢制作 -->
+    <weaponStuffOverride>OT_Plasteel100x</weaponStuffOverride>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/OT/Mechs/OT_Mech</texPath>
+          <maskPath>Things/OT/Mechs/AllegianceOverlays/OT_Mech_mask</maskPath>
+          <shaderType>CutoutWithOverlay</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.0</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 孕育配方：远程型 -->
+  <RecipeDef ParentName="LightMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_GestateOverlimitRanged</defName>
+    <label>孕育超限远程机</label>
+    <description>在机械体孕育器中孕育一台超限远程机。</description>
+    <products>
+      <OT_Mech_OverlimitRanged>1</OT_Mech_OverlimitRanged>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>OT_Mech_OverlimitRanged</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <!-- 孕育配方：近战型 -->
+  <RecipeDef ParentName="LightMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_GestateOverlimitMelee</defName>
+    <label>孕育超限近战机</label>
+    <description>在机械体孕育器中孕育一台超限近战机。</description>
+    <products>
+      <OT_Mech_OverlimitMelee>1</OT_Mech_OverlimitMelee>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>OT_Mech_OverlimitMelee</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+</Defs>

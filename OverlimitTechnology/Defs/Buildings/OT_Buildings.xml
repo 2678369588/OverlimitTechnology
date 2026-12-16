@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限发电机 OT_WoodFiredGenerator100x
+       2026-12-14 改：不再烧木柴，改用"地热发电机"那套免燃料发电
+         - compClass 仍是 CompPowerPlant（它只在存在 CompRefuelable 时才检查燃料）
+         - 删掉 CompProperties_Refuelable 后即恒定为无燃料发电，无需任何输入
+         - 本 def 从未挂 PlaceWorker_OnSteamGeyser，故不受"必须建在间歇蒸汽喷泉上"限制，
+           与木柴发电机一样直接放在地上即可（terrainAffordanceNeeded=Medium）
+       发电量 10,000,000 W（basePowerConsumption = -10000000）
+       ============================================================ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OT_WoodFiredGenerator100x</defName>
+    <label>超限发电机</label>
+    <description>以百倍增幅核心驱动的发电机组。它不烧任何燃料。该装置以驱动宇宙加速膨胀过程中的熵增为代价，完成时空能的转化与提取，实现持续发电，输出一千万瓦的电力。
+
+外壳沿用木柴发电机的机体，能量回路在运行时泛起极淡的冷光。和木柴发电机一样可以直接建在地面上，不必依附蒸汽喷泉。</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/OT/Buildings/OT_Generator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(255,255,255)</color>
+      <shadowData>
+        <volume>(1.93,1,1.69)</volume>
+        <offset>(-0.03,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.9</fillPercent>
+    <pathCost>50</pathCost>
+    <rotatable>false</rotatable>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <statBases>
+      <MaxHitPoints>30000</MaxHitPoints>
+      <!-- WorkToBuild 为不利数值，保留原版 2500，不乘 100 -->
+      <WorkToBuild>2500</WorkToBuild>
+      <DeteriorationRate>0</DeteriorationRate>
+      <!-- 2026-12-15：可燃性归零。原 0.01 虽小但非零即可被点燃并持续燃烧；
+           Flame 伤害还会触发 Building_Battery 的引信爆炸，故必须彻底为 0。 -->
+      <Flammability>0</Flammability>
+      <!-- 2026-12-15：美观负面归零（本 mod 口径：只留正面、不留麻烦） -->
+      <Beauty>0</Beauty>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2,2)</size>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <!-- 2026-12-14 成本重设：原版地热发电机 200 钢 + 8 零部件，本机 10,000,000 W 且免燃料 -->
+    <costList>
+      <OT_Plasteel100x>200</OT_Plasteel100x>
+      <ComponentSpacer>12</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-10000000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <soundAmbientProducingPower>WoodFiredGenerator_Ambience</soundAmbientProducingPower>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+      <!-- 2026-12-14：本 mod 的口径是"只放大正面、不附带麻烦"，所以这三个负面组件全部去掉：
+           · CompProperties_HeatPusher → 原版木柴发电机会往房间里灌热（6/s），
+             小房间里能把人烤熟；超限机组以熵增为代价提取能量，不产热；
+           · CompProperties_Breakdownable → 不会随机故障；
+           · CompProperties_Stunnable      → 不会被 EMP 打瘫。 -->
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限蓄电池 OT_Battery100x —— 基于原版 Battery
+       续电量 10,000,000 Wd（storedEnergyMax = 10000000）
+       ============================================================ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OT_Battery100x</defName>
+    <label>超限蓄电池</label>
+    <description>以超限核心重构的储能装置，储电量为一千万瓦时（可在模组选项“超限科技”里调整）。充放电没有损耗，淋雨不会短路，长期闲置也不会故障。外壳沿用原版蓄电池的装甲板，电量指示回路在充放电时泛起极淡的冷光。
+
+完成“超限技术”研究后即可建造；这张研究位于电力分类正上方，基础研究点数 1000。</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <thingClass>Building_Battery</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Buildings/OT_Battery</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,3)</drawSize>
+      <color>(255,255,255)</color>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.40</fillPercent>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsPower</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>10000</MaxHitPoints>
+      <!-- WorkToBuild 为不利数值，保留原版 800，不乘 100 -->
+      <WorkToBuild>800</WorkToBuild>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>20</Mass>
+      <!-- 2026-12-15：可燃性归零，杜绝火焰点燃 → 引信连锁爆炸的入口 -->
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <size>(1,2)</size>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <!-- 成本：原版蓄电池 70 钢 + 2 零部件；容量放大到一千万瓦时 -->
+    <costList>
+      <OT_Plasteel100x>120</OT_Plasteel100x>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <comps>
+      <!-- 2026-12-14：原版电池 efficiency 0.5（充放各损一半）、淋雨会短路爆炸、会随机故障、
+           会被 EMP 打瘫 —— 这四个都是负面，本版全部拆掉：
+           efficiency 1.0 = 充多少存多少、放多少给多少；
+           去掉 Breakdownable / Stunnable。
+
+           2026-12-15 更正：shortCircuitInRain 这个字段实测只归 CompPowerTrader（导线）管，
+           对 CompPowerBattery（电池本体）根本不生效——淋雨爆炸只看 StoredEnergy>100，
+           所以这里写 false 从来没拦住过。真正的修复是 Harmony Prefix（见
+           Source/BatterySafetyGuard.cs）：淋雨直接返回不短路、火焰伤害不点引信。
+           保留这行 false 只是原版 Battery 模板的装饰，不再指望它起作用。 -->
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>10000000</storedEnergyMax>
+        <efficiency>1.0</efficiency>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <uiOrder>2021</uiOrder>
+    <staticSunShadowHeight>0.2</staticSunShadowHeight>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designationHotKey>Misc4</designationHotKey>
+    <canOverlapZones>false</canOverlapZones>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

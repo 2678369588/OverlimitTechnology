@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限钢矿脉 OT_MineablePlasteel100x（2026-12-14 改名）
+       基于原版 MineablePlasteel（Data/Core/Defs/ThingDefs_Buildings/Buildings_Natural.xml）
+       —— 这是"地表可见、可手动开采"的矿块，原版玻璃钢的第二套生成逻辑。
+       原版的两套生成逻辑：
+         1) 地表矿脉：本文件（mineableScatterCommonality / lumpSizeRange / yield）
+         2) 深层钻机：资源本体 OT_Plasteel100x 上的 deepCommonality 系列参数
+       两者都保留，与原版玻璃钢行为一致。
+
+       散落/产量参数完全照抄原版（0.05 / 2~8 / 40），不放大：
+       这些是"出现频率与产量"，不是强度数值。
+       MaxHitPoints 8000 也保持原版（矿块硬度越高越难挖，属不利数值）。
+       贴图：沿用原版矿脉图集 RockFlecked_Atlas + CutoutComplex 双色着色，只把颜色调亮
+             （原版 110,118,118 / 134,166,166 → 196,204,208 / 226,236,240）。
+       2026-12-16：作者要求"超限钢矿脉改回一开始的矿脉模样" —— 撤回上一轮自绘矿石贴图
+             （Things/OT/Mineable/OT_RockFlecked_Atlas 已删），恢复为此处原版 RockFlecked_Atlas
+             图集 + 原调亮双色，即首版矿脉外观。
+       ============================================================ -->
+  <ThingDef ParentName="RockBase">
+    <defName>OT_MineablePlasteel100x</defName>
+    <label>超限钢矿脉</label>
+    <description>Ancient compacted rubble rich in overlimit plasteel. It scatters across the map just like ordinary plasteel ore, but yields the hundredfold-strong crystal instead. Mine it by hand, or reach the deeper deposits with a deep drill.
+
+近乎白色的岩体上嵌着几簇极淡的冷光晶体，裂隙边缘干净得几乎看不出裂纹。</description>
+    <graphicData>
+      <texPath>Things/Building/Linked/RockFlecked_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(196,204,208)</color>
+      <colorTwo>(226,236,240)</colorTwo>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>8000</MaxHitPoints>
+    </statBases>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>OT_Plasteel100x</mineableThing>
+      <mineableYield>40</mineableYield>
+      <mineableScatterCommonality>0.05</mineableScatterCommonality>
+      <mineableScatterLumpSizeRange>2~8</mineableScatterLumpSizeRange>
+      <veinMineable>true</veinMineable>
+    </building>
+  </ThingDef>
+
+</Defs>

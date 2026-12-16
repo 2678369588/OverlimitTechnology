@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限炮塔（2026-12-15 重做：整体改用「自动电荷炮塔」体系）
+       【本次重做的由来】
+       旧版炮塔是「电荷塔底座 + 自动加农炮的炮 + 加农炮弹」，机制几乎全
+       继承自动加农炮。作者反馈子弹抛壳太多，要求：
+         ① 炮塔改用电荷炮塔（Turret_AutoChargeBlaster）重做；
+         ② 贴图也用电荷炮塔的；
+         ③ 放大成 4×4 以与原版 2×2 的电荷炮塔区分。
+       现全部照办：底座/炮身/弹丸三件套都换成电荷炮塔家族的原件与子类。
+
+       【抛壳为什么解决了】
+       实测（IL + 原版 def）：弹丸落地残留由 ProjectileProperties 的
+       filth / filthChance / filthCount 控制。原版电荷弹这三字段全空，
+       所以打出去不落地、不留壳。本炮塔弹取电荷弹贴图 + shader，
+       filthChance/filthCount 显式写 0，外观与不抛壳都保留。
+       （父类为抽象模板 BaseBullet；普通 def 如 Bullet_ChargeBlasterHeavy 无 Name=，
+       不能当 ParentName，否则弹丸加载失败、打不出伤害。）
+
+       【2026-12-15 第二轮：解决"群敌围塔无防卫"】
+       根因实测：引擎 burst 的 currentTarget 只锁一次，50 发全砸一个目标、
+       约 4 秒不换目标；电荷弹又是纯单体。三处改造：
+         ① 连发 50→9、冷却 1.0→0.5，快速回到 re-target；
+         ② 弹丸 thingClass 换 OT.Projectile_OverlimitTurret：命中后对 4.5 格内
+            敌对生物手动溅射衰减伤害（只伤敌、跳过玩家方，不用无差别的引擎爆炸）；
+         ③ comps 挂 OT.CompProperties_OTMultishot：周围敌人≥2 时每 0.5 秒
+            额外向最多 4 个不同目标各发一发免友伤弹，等效"多点齐射"。
+
+       【数值口径】仍是本 mod 的「有利数值 = 原版同族 ×100」：
+         · 弹伤 = 电荷炮弹 15 ×100 = 1500；EMP 附加 1500
+         · HP = 电荷塔 180 ×100 = 18000
+         · 弹速 / 连发 / 冷却 / 射程按全图火力配置（见弹丸与主炮注释）
+       WorkToBuild 是不利数值，保留原版，不乘 100。
+
+       【两条引擎坑（此前日志证实，务必保留规避）】
+       ① 不能移动的建筑不要写 <thingCategories>（"not minifiable yet has
+          thing categories" 报错）→ 已删。
+       ② PlaceWorker_ShowTurretRadius 画半径圈、AvoidGrid 用 verb.range+4
+          填危险区，两者都会撞 GenRadial ~79.8 格上限 → 本塔不写
+          <ai_combatDangerous>true</ai_combatDangerous>，也不用那个 placeWorker。
+          代价：敌方小人不会主动绕开本塔火力区（对全图炮塔本就无意义）。
+       ============================================================ -->
+
+  <!-- [ 炮塔弹：电荷炮弹外观的百倍子类，父类为抽象模板 BaseBullet ]
+       2026-12-15 修复：此前 ParentName 误写成普通 def「Bullet_ChargeBlasterHeavy」
+       （无 Name= 属性，不能当继承父 → 游戏报 Could not find parent node，
+       弹丸加载失败 → 炮塔没子弹、打不出伤害）。现改回抽象模板 BaseBullet。
+       电荷弹的"外观 + 不抛壳"由子类写全：Charge_Small 贴图 + TransparentPostLight
+       shader + filthChance/filthCount=0，与继承原版电荷弹效果一致。
+       thingClass 用 OT.Projectile_OverlimitTurret：继承免友伤的 Bullet 子类，
+       在命中后额外做"只伤敌人"的手动溅射（4.5 格衰减），不改弹道与抛壳。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_OverlimitTurret</defName>
+    <label>超限炮塔电荷弹</label>
+    <!-- 2026-12-15：换用带手动溅射的子类，命中后对周围敌人追加衰减伤害，
+         仍继承免友伤，玩家方不会被波及。 -->
+    <thingClass>OT.Projectile_OverlimitTurret</thingClass>
+    <!-- 显式再写一次 graphicData 锁定电荷弹外观；filth 字段留空 = 不落地抛壳 -->
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_TurretBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>1500</damageAmountBase>
+      <armorPenetrationBase>1.2</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>500</speed>
+      <extraDamages>
+        <li>
+          <def>EMP</def>
+          <amount>1500</amount>
+          <armorPenetration>0.6</armorPenetration>
+        </li>
+      </extraDamages>
+      <!-- 不产生任何落地脏污/弹壳，三重保险 -->
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+      <!-- 溅射由 thingClass=Projectile_OverlimitTurret 在 Impact 里手动实现
+           （半径 4.5、线性衰减、只伤敌对）。此处不写 explosionRadius：
+           该字段只有 Projectile_Explosive 认，Bullet 子类写了也不生效，
+           且引擎爆炸无差别、会误伤殖民者。 -->
+    </projectile>
+  </ThingDef>
+
+  <!-- [ 炮塔上的炮：电荷炮塔的那门炮（ChargeBlasterLight 贴图）]
+       旧版这里用的是自动加农炮贴图 TurretAutocannon_Top，现按作者要求
+       换成电荷炮塔同款炮身贴图。verb 仍是全图火力配置：
+         50 连发 / 每发 5 tick / 冷却 1.0 s / 射程 500 / 无声波依附。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>OT_Gun_OverlimitTurret</defName>
+    <label>超限炮塔主炮</label>
+    <description>装在超限炮塔底座上的主炮，炮身取自自动电荷炮塔。供弹与冷却经过重构，一次能连吐五十发带电弹体，也不需要更换炮管。炮口泛着冷白的光，出膛的是不落地、不留壳的纯能量弹。</description>
+    <graphicData>
+      <texPath>Things/OT/Weapons/OT_TurretGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
+      <!-- 2026-12-15 防群改造：冷却 1.0→0.5，换目标更快 -->
+      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>40</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>OT_Bullet_OverlimitTurret</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <minRange>0</minRange>
+        <range>500</range>
+        <!-- 2026-12-15 防群改造：50→9 连发。原 50 发全锁一个目标、约 4 秒不能换目标，
+             群敌围塔时严重浪费；9 发既能秒杀单体又快速回到 re-target。 -->
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <burstShotCount>9</burstShotCount>
+        <soundCast>Shot_ChargeBlaster</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- [ 炮塔本体：电荷炮塔底盘，放大到 4×4 ]
+       底座贴图 TurretMechLarge_Base 与原版电荷塔完全相同；size/drawSize 由
+       2×2 放大到 4×4，碰撞矩形、阴影体积、炮顶绘制尺寸同步翻倍，
+       以便和原版 2×2 的电荷炮塔一眼区分。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OT_Turret_Overlimit</defName>
+    <label>超限炮塔</label>
+    <description>把机械族自动电荷炮塔整套放大到四倍见方的固定防御。底盘、炮身、弹丸沿用电荷炮塔家族：射程覆盖整张地图，弹体是纯能量，打出去不落地、不抛壳。底座自带动力，不需要电缆。炮身不用换管，不会因受损自爆，也不会被 EMP 打瘫，火焰烧不动它。
+
+和其他炮塔一样，它必须看得见目标，墙后或屋顶下的敌人打不到。</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/OT/Buildings/OT_TurretBase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- 4×4：相对原版 2×2 的绘制尺寸翻倍 -->
+      <drawSize>(4,4)</drawSize>
+      <drawOffset>(0,0,-0.16)</drawOffset>
+      <damageData>
+        <rect>(0.6,0.6,2.8,2.8)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(3,0.7,2.8)</volume>
+        <offset>(0,0,-0.05)</offset>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <!-- 2026-12-15：作者要求关掉建造旋转。4×4 为正方形，转不转占格相同；
+         关掉后固定朝向，避免旋转带来的偏移与操作混乱。 -->
+    <rotatable>false</rotatable>
+    <!-- 4×4 占地，与原版 2×2 电荷炮塔区分 -->
+    <size>(4,4)</size>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <tickerType>Normal</tickerType>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <!-- 180（原版电荷炮塔）×100；WorkToBuild 15000 为不利数值，保持原版 -->
+      <MaxHitPoints>18000</MaxHitPoints>
+      <WorkToBuild>15000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>100</Mass>
+      <ShootingAccuracyTurret>1</ShootingAccuracyTurret>
+      <!-- 2026-12-15：美观负面归零（本 mod 不留负面） -->
+      <Beauty>0</Beauty>
+    </statBases>
+    <!-- 全伤害类型 ×0：火焰、EMP、燃烧都打不动它（比原版"只免疫火焰"更彻底） -->
+    <damageMultipliers>
+      <li><damageDef>Flame</damageDef><multiplier>0</multiplier></li>
+      <li><damageDef>Burn</damageDef><multiplier>0</multiplier></li>
+      <li><damageDef>EMP</damageDef><multiplier>0</multiplier></li>
+    </damageMultipliers>
+    <costList>
+      <OT_Plasteel100x>350</OT_Plasteel100x>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Flickable"/>
+      <!-- 2026-12-15 新增：多路齐射。周围敌人≥2 时额外向多个目标发射免友伤电荷弹，
+           解决群敌围塔时 burst 锁单目标导致的防卫失效。不生成实体，无占位冲突。 -->
+      <li Class="OT.CompProperties_OTMultishot"/>
+    </comps>
+    <building>
+      <combatPower>300</combatPower>
+      <turretGunDef>OT_Gun_OverlimitTurret</turretGunDef>
+      <!-- 连发间冷却 1.0→0.5，配合 9 连发快速换目标 -->
+      <turretBurstCooldownTime>0.5</turretBurstCooldownTime>
+      <!-- 炮顶绘制相对原版电荷塔 1.75 放大到 3.5 -->
+      <turretTopDrawSize>3.5</turretTopDrawSize>
+      <turretTopOffset>(0, 0.05)</turretTopOffset>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+    </placeWorkers>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

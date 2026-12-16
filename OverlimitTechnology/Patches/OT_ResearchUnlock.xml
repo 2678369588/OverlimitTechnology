@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 2026-12-14：本文件已清空，不再做任何 patch。
+
+       原先这里用 PatchOperationAdd 往原版 Electricity 研究的 <description> 里追加中文解锁提示。
+       description 是字符串字段，解析器要求它「有且只有一个子节点」；追加一个 CDATA 之后该节点变成
+       「原文本节点 + CDATA」两个子节点，直接抛
+         XML node has more than one child node, which is unsupported for string parsing
+       → Electricity 整个 def 加载失败 → 所有 researchPrerequisite=Electricity 的引用连锁报
+         Could not resolve cross-reference to Verse.ResearchProjectDef named Electricity
+
+       结论：字符串类字段（description / label / texPath …）不能追加第二个节点，只能整体替换。
+       这条提示信息本身只是 UI 文案，收益太小、风险太大，故整条移除。 -->
+</Patch>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       批量冶炼超限钢x10 OT_MakePlasteel100x（2026-12-14 新增，2026-12-15 深夜改配方）
+       作者要求：超限工作台里把冶炼超限钢改为「批量冶炼超限钢x10」与「批量冶炼超限钢x100」两档。
+
+       x10：200 钢铁 + 200 玻璃钢 + 1 工业零部件 → 10 超限钢
+       x100：2000 钢铁 + 2000 玻璃钢 + 10 工业零部件 → 100 超限钢（见下方第二条）
+
+       · defName 沿用旧值，避免已有存档里的订单引用失效。
+       · 工作量按原版 600/份 等比折算（x10 = 6000，x100 = 60000）。
+       · 唯一产地：超限工作台（recipeUsers 只列 OT_Workbench）。
+       ============================================================ -->
+  <RecipeDef>
+    <defName>OT_MakePlasteel100x</defName>
+    <label>批量冶炼超限钢x10</label>
+    <description>把钢铁与玻璃钢放进超限工作台的坩埚里重结晶一次：分子结构被强行推到极限，冷却后就是超限钢。一次能出十份。</description>
+    <jobString>正在批量冶炼超限钢。</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <skillRequirements Inherit="False" />
+    <recipeUsers>
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OT_Plasteel100x>10</OT_Plasteel100x>
+    </products>
+  </RecipeDef>
+
+  <!-- 批量冶炼超限钢x100：2000 钢铁 + 2000 玻璃钢 + 10 工业零部件 → 100 超限钢 -->
+  <RecipeDef>
+    <defName>OT_MakePlasteel100x100</defName>
+    <label>批量冶炼超限钢x100</label>
+    <description>一次性把大批钢铁与玻璃钢放进超限工作台重结晶，出炉就是一百份超限钢。适合给整支队伍换装时备料。</description>
+    <jobString>正在大批量冶炼超限钢。</jobString>
+    <workAmount>60000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <skillRequirements Inherit="False" />
+    <recipeUsers>
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>2000</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>2000</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OT_Plasteel100x>100</OT_Plasteel100x>
+    </products>
+  </RecipeDef>
+
+</Defs>

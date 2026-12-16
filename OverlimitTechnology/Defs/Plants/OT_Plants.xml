@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限农作物（2026-12-14 新增）
+       三种作物的共同设定：
+         ① 温度耐受 -100 ~ 200 ℃（原版马铃薯 0~58 ℃）
+            - minGrowthTemperature / maxGrowthTemperature 是"到这就完全不生长"
+            - minOptimal / maxOptimal 是"这个区间内 100% 生长速度"
+            - 两者不能相等：PlantUtility.GrowthRateFactorFor_Temperature 用
+              Mathf.InverseLerp(minGrowth, minOptimal, temp)，两端相等时 Unity 返回 0，
+              会让作物永远不长。所以取 -100 / -95 / 195 / 200 这组"贴边"值。
+         ② 原版 10 倍产量（harvestYield ×10）
+         ③ 发光：CompProperties_Glower（照抄原版荧蕈 Glowstool 的写法，植物也能挂）
+         ④ 参考毒薯（Toxipotato）的"在任何土质/污染下都能种"的机制，
+            但去掉中毒负面：fertilitySensitivity = 0（产量与地力无关）、
+            fertilityMin 极低（贫瘠地也能活）、pollution = Any（干净地/污染地都行）
+         ⑤ dieIfLeafless / dropLeaves 关掉：冬天不会因为落叶而死
+         ⑥ 都需要"超限技术"研究才能播种（sowResearchPrerequisites）
+
+       关于"颜色纯白"：本机原版贴图打包在 Assets.zip 的 .dds.split 里且非标准 BC7，
+       解不出来也无法改色；graphicData 的 color 是**乘法**着色，白色 = 原图不变，
+       乘不出白色。所以这里贴图仍用原版（棉花/马铃薯），
+       辨识靠"发光"这一条 —— 详见交付说明。
+       ============================================================ -->
+
+  <!-- [ 1. 超极棉：原版棉花改，产物为超极布料 ] -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OT_Plant_SuperCotton</defName>
+    <label>超极棉</label>
+    <description>以普通棉花为底、被超限核心重新编码纤维结构的作物。零下百度的风雪和两百度的高温里都能照常生长，土质肥沃或贫瘠也几乎不影响收成，一夜之间长出的纤维就够织一整件衣服。
+
+夜里，棉铃会透出一层很淡的白光，远远看去田里白了一片。</description>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/OT/Plants/OT_SuperCotton</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <growDays>8</growDays>
+      <minGrowthTemperature>-100</minGrowthTemperature>
+      <minOptimalGrowthTemperature>-95</minOptimalGrowthTemperature>
+      <maxOptimalGrowthTemperature>195</maxOptimalGrowthTemperature>
+      <maxGrowthTemperature>200</maxGrowthTemperature>
+      <fertilityMin>0.01</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <pollution>Any</pollution>
+      <dieIfLeafless>false</dieIfLeafless>
+      <dropLeaves>false</dropLeaves>
+      <neverBlightable>true</neverBlightable>
+      <sowResearchPrerequisites>
+        <li>OT_OverlimitTech</li>
+      </sowResearchPrerequisites>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>OT_Cloth_Super</harvestedThingDef>
+      <harvestYield>100</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <topWindExposure>0.1</topWindExposure>
+      <immatureGraphicPath>Things/OT/Plants/OT_SuperCotton_Immature</immatureGraphicPath>
+      <visualSizeRange>0.3~1.05</visualSizeRange>
+      <wildOrder>2</wildOrder>
+    </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- [ 2. 高产土豆：原版马铃薯改，产物仍为普通土豆 ] -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OT_Plant_SuperPotato</defName>
+    <label>高产土豆</label>
+    <description>以普通马铃薯为底改造的作物。块茎被压到极限密度，一株能挖出十倍于原版的收成。它继承了超限作物的耐性，零下百度到两百度都能生长，贫瘠地和污染地也一样。
+
+地下的块茎会透出一层很淡的白光，让地面的土层也微微发亮。</description>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Nutrition>0.25</Nutrition>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/OT/Plants/OT_SuperPotato</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <immatureGraphicPath>Things/OT/Plants/OT_SuperPotato_Immature</immatureGraphicPath>
+      <growDays>5.8</growDays>
+      <minGrowthTemperature>-100</minGrowthTemperature>
+      <minOptimalGrowthTemperature>-95</minOptimalGrowthTemperature>
+      <maxOptimalGrowthTemperature>195</maxOptimalGrowthTemperature>
+      <maxGrowthTemperature>200</maxGrowthTemperature>
+      <fertilityMin>0.01</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <pollution>Any</pollution>
+      <dieIfLeafless>false</dieIfLeafless>
+      <dropLeaves>false</dropLeaves>
+      <neverBlightable>true</neverBlightable>
+      <sowResearchPrerequisites>
+        <li>OT_OverlimitTech</li>
+      </sowResearchPrerequisites>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>RawPotatoes</harvestedThingDef>
+      <harvestYield>110</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <topWindExposure>0.1</topWindExposure>
+      <visualSizeRange>0.5~1.05</visualSizeRange>
+      <wildOrder>2</wildOrder>
+      <purpose>Food</purpose>
+      <humanFoodPlant>true</humanFoodPlant>
+    </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- [ 3. 产肉土豆：收的不是块茎，是肉 ]
+       产物用 Core 的 Meat_Cow（牛肉；2026-12-14 作者要求把摩牛肉换成牛肉，产量 100）。
+       说明：原版肉类不是写在 XML 里的，而是 ThingDefGenerator_Meat 在加载期生成，
+       命名规则在 IL 里是明文 —— "Meat_" + 动物 Def.defName。
+       牛在 Races_Animal_CowGroup.xml 里的 defName 是 Cow，所以 Meat_Cow 必然存在。
+       （注意：DefLoadCache 那份缓存是控制符分隔的紧凑转储、且不含生成 def，
+        别拿 <defName> 去里面 grep，会得出"不存在"的错误结论。） ] -->
+  <ThingDef ParentName="PlantBase">
+    <defName>OT_Plant_MeatPotato</defName>
+    <label>产肉土豆</label>
+    <description>高产土豆的一个畸变株。块茎里的淀粉被整段改写成了肌肉纤维，刨开土挖出来的是一块块带着土腥味的牛肉。产量比纯淀粉的高产土豆略低，但一株的收成足以抵得上一整头牛。
+
+夜里它也会透出一层淡白的冷光，照在潮湿的肉块上，看上去有些瘆人。</description>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Nutrition>0.25</Nutrition>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/OT/Plants/OT_MeatPotato</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <immatureGraphicPath>Things/OT/Plants/OT_MeatPotato_Immature</immatureGraphicPath>
+      <growDays>6.5</growDays>
+      <minGrowthTemperature>-100</minGrowthTemperature>
+      <minOptimalGrowthTemperature>-95</minOptimalGrowthTemperature>
+      <maxOptimalGrowthTemperature>195</maxOptimalGrowthTemperature>
+      <maxGrowthTemperature>200</maxGrowthTemperature>
+      <fertilityMin>0.01</fertilityMin>
+      <fertilitySensitivity>0</fertilitySensitivity>
+      <pollution>Any</pollution>
+      <dieIfLeafless>false</dieIfLeafless>
+      <dropLeaves>false</dropLeaves>
+      <neverBlightable>true</neverBlightable>
+      <sowResearchPrerequisites>
+        <li>OT_OverlimitTech</li>
+      </sowResearchPrerequisites>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>Meat_Cow</harvestedThingDef>
+      <harvestYield>100</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <topWindExposure>0.1</topWindExposure>
+      <visualSizeRange>0.5~1.05</visualSizeRange>
+      <wildOrder>2</wildOrder>
+      <purpose>Food</purpose>
+      <humanFoodPlant>true</humanFoodPlant>
+    </plant>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限建筑栏（Architect 目录页签）
+       作者要求：把本 mod 的建筑收进一个独立的菜单栏。
+       做法：新增 DesignationCategoryDef，再让 5 个建筑/工作台的
+             <designationCategory> 指向它。
+       · order 350 —— 原版是 Power 400 / Security 300，插在两者之间。
+         （数字越大越靠右下，所以 350 就落在"电力"和"安全"之间。）
+       · researchPrerequisites 写 OT_OverlimitTech：没研究完这张卡，
+         这个页签不会出现在建筑菜单里（原版 Power / Ship 也是这么做的）。
+       · specialDesignatorClasses 给"取消 / 拆除"两个常规设计器，
+         否则在这个页签里没法右键取消建造或拆除。
+       · 页签按钮只显示 label（本机引擎的 IL 确认是 ButtonTextSubtle 画文字），
+         不需要准备图标贴图。
+       ============================================================ -->
+  <DesignationCategoryDef>
+    <defName>OT_Overlimit</defName>
+    <label>超限科技</label>
+    <description>超限技术的全部建筑与工作台。</description>
+    <order>350</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+    </specialDesignatorClasses>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </DesignationCategoryDef>
+
+</Defs>

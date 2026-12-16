@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超极布料 OT_Cloth_Super（2026-12-14 新增）
+       底子：原版 Cloth（Data/Core/Defs/ThingDefs_Items/Items_Resource_Stuff.xml）
+       产物作物：OT_Plant_SuperCotton（原版棉花改，见 Defs/Plants/OT_Plants.xml）
+
+       数值说明（护甲/绝缘这类"比率"不乘 100，乘了会被引擎截断、纯属浪费）：
+         - StuffPower_Armor_Sharp  0.36 → 4.0   （原版最好的恶魔丝 1.32，本布料约 3 倍）
+         - StuffPower_Armor_Blunt  0    → 1.5
+         - StuffPower_Armor_Heat   0.18 → 4.0
+         - StuffPower_Insulation_* 18   → 200   （约 ×11，一件衬衫就够顶极寒）
+         - MaxHitPoints            80   → 8000  （×100；这个值同时是"用它做的装备的
+                                                耐久倍率"，引擎按 /100 归一化）
+         - MarketValue             1.5  → 15    （×10）
+         - DeteriorationRate       4    → 0     （永不风化）
+         - Flammability            1.2  → 0     （不燃）
+       类别仍是 Fabric，所以原版所有"布料/皮革"衣服、床、沙发都能用它做，
+       我们自己的超限衬衫/裤子也在 stuffCategories 里列了 Fabric。
+       ============================================================ -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OT_Cloth_Super</defName>
+    <label>超极布料</label>
+    <description>由超极棉织成的布料。纤维被拉到分子级的极限长度，手感接近一块柔软的冷金属。它不燃烧，不会腐烂，也不怕风化，绝缘与抗切割性能都远超已知的其他织物。
+
+布面是干净的白，折痕深处压着一线很淡的冷光。</description>
+    <graphicData>
+      <!-- 沿用原版布料的堆叠贴图；texPath 必须是**文件夹**（Graphic_StackCount 的硬要求） -->
+      <texPath>Things/OT/Items/OT_Cloth</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <statBases>
+      <StuffPower_Armor_Sharp>4.0</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.5</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>4.0</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>200</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>200</StuffPower_Insulation_Heat>
+      <MaxHitPoints>8000</MaxHitPoints>
+      <MarketValue>15</MarketValue>
+      <Mass>0.026</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <burnableByRecipe>false</burnableByRecipe>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <minRewardCount>30</minRewardCount>
+    <stuffProps>
+      <statFactors>
+        <Flammability>0</Flammability>
+        <Beauty>1</Beauty>
+      </statFactors>
+      <categories>
+        <li>Fabric</li>
+      </categories>
+      <color>(255,255,255)</color>
+      <commonality>0.05</commonality>
+      <allowColorGenerators>true</allowColorGenerators>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+    </stuffProps>
+    <thingCategories>
+      <li>Textiles</li>
+    </thingCategories>
+    <comps>
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

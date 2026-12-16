@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ============================================================
+       2026-12-16：让原版工作台（以及本 mod 的超限工作台）也能连接
+       「超限工具柜」OT_ToolCabinet。
+
+       原版每个支持工具柜的工作台都在
+       comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities
+       里逐条列出 <li>ToolCabinet</li>，设施白名单按 def 精确匹配；
+       新柜子若不在白名单里，放在工作台旁不会产生任何连接与加成。
+
+       这里按同一特征匹配所有已列出 ToolCabinet 的工作台
+       （原版 12 张 + OT_Workbench，以及其它 mod 中同样支持工具柜的台子），
+       为其追加 <li>OT_ToolCabinet</li>；已追加过的不会再重复添加。
+       ============================================================ -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[text()="ToolCabinet"] and not(comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[text()="OT_ToolCabinet"])]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+    <value>
+      <li>OT_ToolCabinet</li>
+    </value>
+  </Operation>
+
+</Patch>

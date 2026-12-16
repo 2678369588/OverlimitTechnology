@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限之心 OT_BionicHeart100x —— 基于仿生心脏 BionicHeart
+       全能力加成数值 ×10（offset 5→50）；循环效率 partEfficiency 6.25→62.5。
+       2026-12-15：承伤归零机制（damageFactors 全 0）已剥离，单独做成「超限脊柱」OT_BionicSpine100x。
+       说明：此前把"1000%"误读成 1000 倍写入了 offset 5000 / partEfficiency 6250，
+       导致数值过大溢出；本版按作者澄清改为十倍（1000% = ×10）。
+       RimWorld 引擎仍会对 capacity 最终值做 clamp，面板数字可能封顶。
+       ============================================================ -->
+
+  <!-- 心脏本体（可制造、可安装） -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>OT_BionicHeart100x</defName>
+    <label>超限之心</label>
+    <description>一颗被百倍核心重构的仿生心脏。除了循环，它还接管并放大了意识、视觉、操作、行走、呼吸、消化、泌尿等几乎全部身体机能，各项加成数值是原先的十倍。它也会持续修补宿主：伤口以十倍速度自愈，疤痕与永久损伤被慢慢抹平；免疫系统被放大后，感染和疾病会很快退去。
+
+形体防护（承伤归零）已分到独立的「超限脊柱」植入物，两者可以分别安装。
+
+外形沿用原版仿生器官的通用样式，只有泵体之间泛起极淡的冷光。</description>
+    <descriptionHyperlinks><RecipeDef>OT_InstallBionicHeart100x</RecipeDef></descriptionHyperlinks>
+    <!-- 2026-12-14 成本重设：原版仿生心脏 15 玻璃钢 + 4 高级零部件 -->
+    <costList>
+      <OT_Plasteel100x>150</OT_Plasteel100x>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <graphicData>
+      <!-- 原版所有仿生器官共用 HealthItem 一张贴图（BodyPartBionicBase），没有独立的 BionicHeart 图；
+           原版着色是暖金 (189,169,118)，这里改成白色让它偏冷银。 -->
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False">
+        <li>OT_Workbench</li>
+      </recipeUsers>
+      <displayPriority>210</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 安装后的 Hediff：全能力加成 ×10（offset 50）+ 再生；承伤归零已剥离到超限脊柱 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>OT_BionicHeart100x</defName>
+    <label>超限之心</label>
+    <labelNoun>一颗超限之心</labelNoun>
+    <description>植入后的超限之心。所有身体能力的加成数值放大十倍，同时持续再生创伤、愈合永久伤，并让免疫系统以十倍速度清除疾病。</description>
+    <descriptionHyperlinks><ThingDef>OT_BionicHeart100x</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OT_BionicHeart100x</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>62.5</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <!-- 各能力 offset 由 5 改为 50（×10）。 -->
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>50</offset></li>
+          <li><capacity>Moving</capacity><offset>50</offset></li>
+          <li><capacity>Manipulation</capacity><offset>50</offset></li>
+          <li><capacity>Talking</capacity><offset>50</offset></li>
+          <li><capacity>Eating</capacity><offset>50</offset></li>
+          <li><capacity>Sight</capacity><offset>50</offset></li>
+          <li><capacity>Hearing</capacity><offset>50</offset></li>
+          <li><capacity>Breathing</capacity><offset>50</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>50</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>50</offset></li>
+          <li><capacity>Metabolism</capacity><offset>50</offset></li>
+        </capMods>
+        <!-- 再生类效果（2026-12-14 新增）：
+             2026-12-15：原 damageFactors 承伤归零整段已剥离到「超限脊柱」OT_BionicSpine100x。
+             - InjuryHealingFactor 默认 1，+9 = 自然愈合速度 ×10（伤口快速闭合、恢复 HP）
+             - ImmunityGainSpeed 默认 1，+9 = 免疫力增长 ×10 → 感染/流感/瘟疫等免疫型疾病迅速痊愈 -->
+        <statOffsets>
+          <InjuryHealingFactor>9</InjuryHealingFactor>
+          <ImmunityGainSpeed>9</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <!-- 永久性伤害（疤痕、慢性伤）也会被逐步愈合，取原版路西法合剂同款组件 -->
+      <li Class="HediffCompProperties_HealPermanentWounds"/>
+    </comps>
+  </HediffDef>
+
+  <!-- 手术安装配方 -->
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>OT_InstallBionicHeart100x</defName>
+    <label>植入超限之心</label>
+    <description>通过手术把超限之心植入宿主体内。</description>
+    <descriptionHyperlinks>
+      <ThingDef>OT_BionicHeart100x</ThingDef>
+      <HediffDef>OT_BionicHeart100x</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>正在植入超限之心。</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>OT_BionicHeart100x</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>OT_BionicHeart100x</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Heart</li></appliedOnFixedBodyParts>
+    <addsHediff>OT_BionicHeart100x</addsHediff>
+  </RecipeDef>
+
+  <!-- ============================================================
+       超限脊柱 OT_BionicSpine100x —— 基于 Core 原版仿生脊柱 BionicSpine
+       2026-12-15 新增：作者要求把「承伤 ×0%」这一项从超限之心剥离，
+       单独做成一件植入物，基底用仿生脊柱（已实测在 Core：Hediffs_BodyParts_Bionic.xml，
+       完整 ThingDef / HediffDef / RecipeDef 三件套）。
+       本 implant 只承载从心脏剪切过来的 damageFactors 全 0，不加能力、不加再生。
+       原版脊柱 solid=true / betterThanNatural=true 照抄，装在 Spine 部位。
+       ============================================================ -->
+
+  <!-- 脊柱本体（可制造、可安装） -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>OT_BionicSpine100x</defName>
+    <label>超限脊柱</label>
+    <description>一根被百倍核心重构的仿生脊柱。它不提供额外的感知或行动加成，作用只有一个：把宿主承受的所有伤害系数压到零，刀劈、枪弹、爆炸、烈焰、冻伤、EMP、毒素都一样。这道防护原本属于「超限之心」，后来独立出来，可以单独安装。
+
+外形沿用原版仿生器官的通用样式，椎节之间泛起极淡的冷光。</description>
+    <descriptionHyperlinks><RecipeDef>OT_InstallBionicSpine100x</RecipeDef></descriptionHyperlinks>
+    <!-- 成本：原版仿生脊柱 15 玻璃钢 + 4 高级零部件，按超限档位放大 -->
+    <costList>
+      <OT_Plasteel100x>150</OT_Plasteel100x>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>213</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 安装后的 Hediff：只有从心脏剥离的 damageFactors 全 0 -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>OT_BionicSpine100x</defName>
+    <label>超限脊柱</label>
+    <labelNoun>一根超限脊柱</labelNoun>
+    <description>植入后的超限脊柱。宿主承受的所有伤害类型系数都被压到零，几乎不会受伤。</description>
+    <descriptionHyperlinks><ThingDef>OT_BionicSpine100x</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>OT_BionicSpine100x</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <!-- 从超限之心剪切过来的承伤归零：所有伤害类型都设为 0 -->
+        <damageFactors>
+          <Flame>0</Flame><Burn>0</Burn><Frostbite>0</Frostbite>
+          <Cut>0</Cut><Crush>0</Crush><Blunt>0</Blunt><Poke>0</Poke>
+          <Stab>0</Stab><Scratch>0</Scratch><Bite>0</Bite>
+          <Bullet>0</Bullet><Arrow>0</Arrow><Bomb>0</Bomb><BombSuper>0</BombSuper>
+          <Beam>0</Beam><Nerve>0</Nerve><EMP>0</EMP><Stun>0</Stun>
+          <ToxicBite>0</ToxicBite><TornadoScratch>0</TornadoScratch>
+          <SurgicalCut>0</SurgicalCut><ExecutionCut>0</ExecutionCut>
+          <AcidBurn>0</AcidBurn><Thump>0</Thump><Demolish>0</Demolish>
+        </damageFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 手术安装配方：脊柱部位（照抄原版 InstallBionicSpine 的 appliedOnFixedBodyParts=Spine） -->
+  <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+    <defName>OT_InstallBionicSpine100x</defName>
+    <label>植入超限脊柱</label>
+    <description>通过手术把超限脊柱植入宿主体内。</description>
+    <descriptionHyperlinks>
+      <ThingDef>OT_BionicSpine100x</ThingDef>
+      <HediffDef>OT_BionicSpine100x</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>正在植入超限脊柱。</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>OT_BionicSpine100x</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>OT_BionicSpine100x</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Spine</li></appliedOnFixedBodyParts>
+    <addsHediff>OT_BionicSpine100x</addsHediff>
+  </RecipeDef>
+
+  <!-- ============================================================
+       超限带宽芯片 OT_MechlinkBandwidth —— 只加带宽的脑植入物
+       2026-12-14 重做（作者要求：只要"加 500 带宽"这一个效果）。
+
+       为什么不再用原生 Mechlink 那套：
+         ①原版判定「这个人是不是机械师」看的是 MechlinkImplant 这个 def
+           （HediffDefOf.MechlinkImplant），自定义 def 就算 hediffClass 写成 Hediff_Mechlink
+           也拿不到机械师身份 —— 这就是"直接装超限带宽芯片没有机械师作用"的根因；
+         ②原版 MechlinkImplant 只有 6 带宽 / 2 控制组，上一版照抄后写成 500 / 200；
+           在已经装了原生中枢的人身上再装一次，会触发机械师控制组重算（几百个控制组），
+           表现为极其卡顿。
+       现在的做法：普通脑植入物 + 一条 statOffsets（与 Biotech 机械师头盔加带宽的机制完全一致）。
+         不碰机械师身份、不碰控制组，因此不会再卡。
+       注意：带宽只有在「本人已是机械师」时才有意义；要成为机械师仍需原生机控中枢。
+       ============================================================ -->
+  <ThingDef ParentName="BodyPartBionicBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_MechlinkBandwidth</defName>
+    <label>超限带宽芯片</label>
+    <description>一枚可手术植入的脑机接口。它不会把人变成机械师，只负责把使用者的机械控制带宽撑开到五百，让已经是机械师的人可以同时统御一支规模大得多的机械军团。
+
+外形沿用原版仿生器官的通用样式，植入后神经接口在颅底展开。</description>
+    <descriptionHyperlinks><RecipeDef>OT_InstallMechlinkBandwidth</RecipeDef></descriptionHyperlinks>
+    <!-- 成本：原版机械连接器 15 玻璃钢 + 6 高级零部件；本芯片只是纯带宽 -->
+    <costList>
+      <OT_Plasteel100x>120</OT_Plasteel100x>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>10000</MaxHitPoints>
+      <Beauty>-4</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>50000</MarketValue>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>211</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 植入后的 hediff：只挂一条 MechBandwidth +500，没有控制组，没有 Hediff_Mechlink 逻辑 -->
+  <HediffDef ParentName="ImplantHediffBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_MechlinkBandwidthImplant</defName>
+    <label>超限带宽芯片</label>
+    <description>植入的脑机接口。机械控制带宽 +500。</description>
+    <descriptionShort>机械控制带宽 +500。</descriptionShort>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <stages>
+      <li>
+        <statOffsets>
+          <MechBandwidth>500</MechBandwidth>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 手术安装配方：脑部植入（和神精计算器同一条路径，Recipe_InstallImplant） -->
+  <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_InstallMechlinkBandwidth</defName>
+    <label>植入超限带宽芯片</label>
+    <description>通过手术把超限带宽芯片植入宿主体内。</description>
+    <descriptionHyperlinks>
+      <ThingDef>OT_MechlinkBandwidth</ThingDef>
+      <HediffDef>OT_MechlinkBandwidthImplant</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>正在植入超限带宽芯片。</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>OT_MechlinkBandwidth</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>OT_MechlinkBandwidth</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Brain</li></appliedOnFixedBodyParts>
+    <addsHediff>OT_MechlinkBandwidthImplant</addsHediff>
+  </RecipeDef>
+
+  <!-- ============================================================
+       情绪稳定芯片 OT_EmotionChip —— 仿生脑植入物（Core，不依赖 Biotech）
+       效果来源：Verse.HediffStage.blocksMentalBreaks（原版 Anomaly 同字段用法）
+         → 任何“情绪崩溃”事件都不会再触发。
+       另加 MentalBreakThreshold -0.34（0.35 → 0.01，StatDef minValue=0.01 会兜底），
+       把面板上的崩溃阈值也压到最低，作为双保险。
+       ============================================================ -->
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>OT_EmotionChip</defName>
+    <label>情绪稳定芯片</label>
+    <description>一枚可手术植入的脑部芯片。它持续监测边缘系统的放电，在情绪将要越界之前把波形压平，装上它的人不会再经历情绪崩溃。芯片不制造快乐，只负责压平越界的情绪波形。
+
+外形沿用原版仿生器官的通用样式，只有一道极细的冷光平波。</description>
+    <descriptionHyperlinks><RecipeDef>OT_InstallEmotionChip</RecipeDef></descriptionHyperlinks>
+    <!-- 成本：介于仿生心脏与带宽芯片之间 -->
+    <costList>
+      <OT_Plasteel100x>80</OT_Plasteel100x>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>6000</MaxHitPoints>
+      <Beauty>-2</Beauty>
+      <Mass>0.4</Mass>
+      <MarketValue>22000</MarketValue>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>212</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 植入后的 hediff：完全阻断情绪崩溃 -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>OT_EmotionChipImplant</defName>
+    <label>情绪稳定芯片</label>
+    <description>植入的情绪稳定芯片。它把情绪崩溃的可能性彻底抹平。</description>
+    <descriptionShort>不会情绪崩溃。</descriptionShort>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <stages>
+      <li>
+        <blocksMentalBreaks>true</blocksMentalBreaks>
+        <statOffsets>
+          <MentalBreakThreshold>-0.34</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 手术安装配方：脑部植入 -->
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>OT_InstallEmotionChip</defName>
+    <label>植入情绪稳定芯片</label>
+    <description>通过手术把情绪稳定芯片植入宿主体内。</description>
+    <descriptionHyperlinks>
+      <ThingDef>OT_EmotionChip</ThingDef>
+      <HediffDef>OT_EmotionChipImplant</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>正在植入情绪稳定芯片。</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>OT_EmotionChip</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>OT_EmotionChip</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Brain</li></appliedOnFixedBodyParts>
+    <addsHediff>OT_EmotionChipImplant</addsHediff>
+  </RecipeDef>
+
+</Defs>

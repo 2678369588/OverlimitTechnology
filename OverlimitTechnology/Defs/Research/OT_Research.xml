@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限技术 OT_OverlimitTech（2026-12-14 新增）
+       作者要求：新建一张研究卡，位置放在「电力」正上方，基础研究 1000，
+                 本 mod 的所有内容都挂在这张卡下面。
+
+       · researchViewX/Y 是研究树里的**画布坐标**（电力是 4.00 / 3.00）：
+         取 4.00 / 3.90 —— 同一列、往上 0.9 格，正上方。
+       · baseCost 1000（作者指定）。
+       · prerequisites 挂 Electricity：本 mod 的机台、炮塔、控温器都要通电，
+         而且研究树上的父节点必须存在；前置就是它正下方的电力。
+       · techLevel 写 Spacer：只影响研究卡的颜色/文献分级，不影响花费。
+       · generalRules.rulesStrings 是"研究完成时生成发现叙述"用的模板，
+         Core 里每张卡都有；这里给最小的一套，避免完成时叙述为空。
+       ============================================================ -->
+  <ResearchProjectDef>
+    <defName>OT_OverlimitTech</defName>
+    <label>超限技术</label>
+    <description>把已知的一切数值推到物理极限之上的技术路线。它没有发明新的原理，只是用超限核心把现有设备重铸到原本不可能达到的程度：一千万瓦的发电机、装进颅骨里的五百带宽、把房间温度锁定在任何刻度上的控温器，还有强度远超常规玻璃钢的超限钢。
+
+所有超限科技的产物，都是以驱动宇宙加速膨胀过程中的熵增为代价产生的。
+
+完成这张研究后，解锁超限工作台和全部超限物品。</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>Electricity</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>3.90</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->超限技术</li>
+        <li>subject_story->在电力研究的基础上，把每一条数值曲线都推过了断点</li>
+        <li>subject_story->拆开一台机械族遗骸，发现里面所有零件的规格都远超殖民地工艺</li>
+        <li>subject_gerund->研究超限技术</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+</Defs>

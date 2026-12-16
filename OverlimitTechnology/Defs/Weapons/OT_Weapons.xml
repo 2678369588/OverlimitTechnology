@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限子弹：OT_Bullet_OverlimitCharge
+       以原版抽象模板 BaseBullet 为父类，×100 伤害，附加 EMP。
+       2026-12-15 修复：此前误把 ParentName 写成普通 def「Bullet_ChargeLance」
+       （它没有 Name= 属性，不能当继承父，游戏报 "Could not find parent node"，
+       三个子弹全部加载失败 → 没子弹、打不出伤害）。现改回抽象模板 BaseBullet。
+       电荷弹的"外观 + 不抛壳"靠子类自己写全：贴图 ChargeLanceShot、
+       shader TransparentPostLight、filthChance/filthCount=0，效果与继承电荷弹一致。
+       主伤害 Bullet，附加 EMP（可瘫痪机械与电力设备）。
+       ============================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_OverlimitCharge</defName>
+    <label>超限电荷弹</label>
+    <!-- 自定义弹道子类：命中玩家派系殖民者时子弹直接消失，不结算伤害（见 Source/Projectile_NoFriendlyFire.cs） -->
+    <thingClass>OT.Projectile_NoFriendlyFire</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_LanceBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <!-- 数值按原版 Bullet_ChargeLance(30) ×100 = 3000；EMP 附加伤害同为 3000。
+         穿透/停止力是 0~1 比率，不乘 100（乘了会被引擎按 1 截断、纯属浪费），
+         但可以按"极致"直接给到接近上限：穿透 1.2（几乎无视护甲）、停止力 2.5。
+         速度是机制参数：射程 500 格若仍用原版 120，弹道要飞 4 秒以上，
+         目标走开就白打 —— 这里提到 500，全图飞行压到 1 秒内。 -->
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>3000</damageAmountBase>
+      <armorPenetrationBase>1.2</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>500</speed>
+      <extraDamages>
+        <li>
+          <def>EMP</def>
+          <amount>3000</amount>
+          <armorPenetration>0.6</armorPenetration>
+        </li>
+      </extraDamages>
+      <!-- 不落地、不抛壳（原版电荷弹本就无 filth，这里显式锁定） -->
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限之枪 OT_Gun_Overlimit —— 电荷标枪的百倍连发版
+       底子：电荷标枪（Gun_ChargeLance）：高速、大停止力、稳定弹道
+         - 弹伤害 30 → 3000（×100），附 EMP 3000
+         - 全图射程：range 32.9 → 500（覆盖任意尺寸地图对角线；RimWorld 范围无硬上限）
+         - 连发：burstShotCount 30 / ticksBetweenBurstShots 5
+         - 预热 0.5 / 冷却 0.7（作者指定，2026-12-14）
+         - 精准度取高值 0.88~0.92（比率型数值无法 ×100）
+       WorkToMake 是不利数值，保留原版电荷标枪的 60000，不乘 100。
+       贴图：2026-12-14 作者第二次指定 —— 改用「电荷冲击炮」的武器图
+             （Things/Item/Equipment/WeaponRanged/ChargeBlasterLight，
+              也就是电荷冲击炮塔底座上架的那门炮的贴图），不再用电荷标枪。
+       ============================================================ -->
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>OT_Gun_Overlimit</defName>
+    <label>超限之枪“贯雷”</label>
+    <description>以电荷标枪为底、经百倍核心重铸的连发长枪。加速导轨被拉长到极限，扣下扳机能连续射出三十发带电弹体，射程覆盖整张地图；每一发命中还会附带 EMP 冲击，顺着伤口灌进机械与电网。
+
+磁轨用超限钢重铸，放电时的形变几乎为零。弹体每一发都被加速到大气电离的临界速度；百倍核心把供能循环压缩到极短，复装时间几乎可以忽略，所以三十发之间几乎不留间隙。弹体沿途电离空气，在身前铺出一条低阻通道，空气阻力改不动它的弹道，射程因此能拉到地图另一端。
+
+枪身取自电荷冲击炮那种宽厚的蓄能炮体，通体是抛光的银白合金，散热槽内侧透出极淡的冷光。</description>
+    <graphicData>
+      <texPath>Things/OT/Weapons/OT_Gun_Overlimit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+      <!-- 2026-12-16 作者要求：三种枪 + 超限之剑 drawSize 统一改为 2.0 -->
+      <drawSize>2.0</drawSize>
+    </graphicData>
+    <soundInteract>Interact_ChargeLance</soundInteract>
+    <techLevel>Spacer</techLevel>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False">
+        <li>OT_Workbench</li>
+      </recipeUsers>
+      <displayPriority>436</displayPriority>
+    </recipeMaker>
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <!-- WorkToMake 是"越大越难造"的不利数值，保留原版电荷标枪的 60000，不乘 100。 -->
+    <statBases>
+      <!-- 2026-12-14 作者要求：武器去掉耐久、永不损坏。
+           做法不是 useHitPoints=false（Thing.TakeDamage 里根本不检查这个开关，
+           关掉只会让耐久显示错乱），而是把 MaxHitPoints 拉到极大，
+           再把 DeteriorationRate 归零（否则丢在室外会被风化磨掉）。 -->
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>60000</WorkToMake>
+      <Mass>8</Mass>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
+      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+    </statBases>
+    <!-- 2026-12-14 成本重设（原版电荷标枪 60 玻璃钢 + 3 高级零部件）：
+         本枪是 30 连发 + 全图射程，取 2 倍量级。高级零部件是这条科技线上最贵的资源，
+         各件装备之间按强度拉开差距，不再动辄几百个。 -->
+    <costList>
+      <OT_Plasteel100x>120</OT_Plasteel100x>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_OverlimitCharge</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>500</range>
+        <burstShotCount>30</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>ChargeLance_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <!-- 【只给本 mod 的机械体用】weaponTags 是 PawnWeaponGenerator 的选枪池：
+         只要列表里出现任何原版通用标签（SpacerGun / LongShots 之类），
+         袭击者与商队就会按标签把它选走。这里只留本 mod 专属标签，
+         原版任何派系都不会生成这把枪（玩家仍然能在超限工作台上造）。
+         机械体固定装备靠 OT_Mech_OverlimitRanged 的 PawnKindDef.weaponTags 命中此标签。 -->
+    <weaponTags Inherit="False">
+      <li>OT_OverlimitMechGun</li>
+    </weaponTags>
+    <tools>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>900</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限加农炮弹 OT_Bullet_OverlimitCannon
+       手持「超限加农炮」专用的一发重弹。
+       【2026-12-14 作者定值】单发 20000 伤害 × 5 连发 = 总理论伤害 100000，
+       与超限之枪的 3000 × 30 = 90000 对齐（略高，因为炮的连发少、容错低）。
+       · 主伤害 20000
+       · EMP 5000（电荷属性，附带而非主伤）
+       · thingClass = OT.Projectile_OverlimitCannon：
+         命中敌对生物且对方没死时，按「装填/冷却」的节奏追加数道落雷
+         （见 Source/Projectile_OverlimitCannon.cs + MapComponent_OTLightning.cs）
+       · 仍继承 Projectile_NoFriendlyFire，不会误伤自己人
+       弹丸父类 2026-12-15 由 Bullet_ChargeLance 改回 BaseBullet（原因同上：
+       普通 def 不能当 ParentName），电荷弹外观与 filth=0 由子类写全保留。
+       ============================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_OverlimitCannon</defName>
+    <label>超限加农炮弹</label>
+    <thingClass>OT.Projectile_OverlimitCannon</thingClass>
+    <!-- 2026-12-15：原用 Bullet_Big 实体弹贴图（抛壳观感的来源之一），
+         现随作者要求换成原版电荷弹外观 ChargeLanceShot，统一电荷弹体系。
+         ParentName 已改回 BaseBullet，此处显式写全电荷弹外观与不抛壳字段。 -->
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_CannonBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>20000</damageAmountBase>
+      <armorPenetrationBase>1.5</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>500</speed>
+      <extraDamages>
+        <li>
+          <def>EMP</def>
+          <amount>5000</amount>
+          <armorPenetration>0.6</armorPenetration>
+        </li>
+      </extraDamages>
+      <!-- 不落地、不抛壳 -->
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================
+       血肉弥撒弹 OT_Bullet_FleshMass（2026-12-16 新增）
+       血肉弥撒射击模式专用弹丸：数值、射速、免友伤全部与
+       OT_Bullet_OverlimitCharge（超限电荷弹）一致，仅外观不同 ——
+       圆形暗红血肉光球（OT_FleshBolt），不再是青白电荷长梭。
+       父类 BaseBullet；thingClass 沿用 OT.Projectile_NoFriendlyFire 免误伤友军。
+       ============================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_FleshMass</defName>
+    <label>血肉弥撒弹</label>
+    <thingClass>OT.Projectile_NoFriendlyFire</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_FleshBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>3000</damageAmountBase>
+      <armorPenetrationBase>1.2</armorPenetrationBase>
+      <stoppingPower>2.5</stoppingPower>
+      <speed>500</speed>
+      <extraDamages>
+        <li>
+          <def>EMP</def>
+          <amount>3000</amount>
+          <armorPenetration>0.6</armorPenetration>
+        </li>
+      </extraDamages>
+      <!-- 不落地、不抛壳 -->
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限之剑 OT_MeleeWeapon_OverlimitSword
+       基于长剑（MeleeWeapon_LongSword），各数值 ×100，附加 EMP 伤害。
+       ============================================================ -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>OT_MeleeWeapon_OverlimitSword</defName>
+    <label>超限之剑“冷光”</label>
+    <description>以超限钢锻成的长剑，各项数值都是普通长剑的一百倍。剑身没有一丝杂色，刃脊上有一线极淡的冷光。它不带任何附加效果，单凭一百倍的斩击就能把任何装甲连同里面的人一起切开。
+
+超限钢的晶格在重结晶时被压得没有缺陷，刃口薄到只有几层原子。挥砍时刃身不发生形变，力量全部沿刃线挤进目标的分子键里。刃脊的冷光是规则晶格在常温应力下产生的荧光，与涂层无关。
+
+长剑原本是国王的古老武器，百倍核心把它重铸成了现在这样。</description>
+    <possessionCount>1</possessionCount>
+    <graphicData>
+      <texPath>Things/OT/Weapons/OT_Sword</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+      <!-- 2026-12-16 作者要求：三种枪 + 超限之剑 drawSize 统一改为 2.0 -->
+      <drawSize>2.0</drawSize>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <!-- 同超限之枪：只留本 mod 专属标签，原版派系（含中世纪派系、帝国、海盗）
+         都不会生成这把剑。 -->
+    <weaponTags Inherit="False">
+      <li>OT_OverlimitMechMelee</li>
+    </weaponTags>
+    <!-- 原版长剑 costStuffCount 50；本剑 power ×100，取 200；
+         2026-12-16 作者要求：在原本配方基础上再追加 50 超限钢 + 3 高级零部件（自动配方会合并 costList） -->
+    <costStuffCount>200</costStuffCount>
+    <costList>
+      <OT_Plasteel100x>50</OT_Plasteel100x>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <thingSetMakerTags><li>RewardStandardQualitySuper</li></thingSetMakerTags>
+    <!-- WorkToMake 为不利数值，保留原版 18000；power 为有利数值已 ×100。
+         cooldownTime 保持原版（越短越好，不放大）。 -->
+    <statBases>
+      <!-- 同超限之枪：耐久拉满、不风化 -->
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>2</Mass>
+    </statBases>
+    <relicChance>2</relicChance>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False">
+        <li>OT_Workbench</li>
+      </recipeUsers>
+      <displayPriority>437</displayPriority>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>handle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>900</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>2300</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+      <li>
+        <label>edge</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>1900</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限加农炮 OT_Gun_OverlimitCannon（2026-12-14 新增）
+       作者要求：炮塔其实是"底座 + 武器"，那就把这门炮单独做出来，
+                 玩家可造、可装备，贴图用自动加农炮塔的那门炮。
+
+       · 贴图：Things/Building/Security/TurretAutocannon_Top
+         （原版加农炮塔顶上的炮身；作为手持武器会把 sprite 整体缩到 1.4 倍绘制）
+       · 弹：OT_Bullet_OverlimitCannon（20000 伤害 + 5000 EMP，
+         走 OT.Projectile_NoFriendlyFire，不会误伤自己人）
+       · 手感：5 连发、每发间隔 0.2 s、预热 1.2 s、冷却 3 s、射程 500（全图）
+       · 精准 0.95（比率型数值不能 ×100）
+       · 耐久同其它超限武器：MaxHitPoints 拉满 + 不风化
+       · 唯一产地：超限工作台（recipeUsers 只列 OT_Workbench）
+       ============================================================ -->
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>OT_Gun_OverlimitCannon</defName>
+    <label>引雷者</label>
+    <description>从自动加农炮塔上拆下来、加装握把和供弹机构的超限重炮。它原本固定在底座上，对着整片战场倾泻火力；现在被交到一个人手里，五发带电重弹不到一秒就能全部出膛，足以把一辆运兵车连同里面的人一起抹掉。
+
+电荷弹命中活体后，残余电荷会把目标变成高电位体，同时电离周围的空气，建立一条低电阻的电离通道。局部场强越过空气的击穿阈值时，云层与大地之间积蓄的静电就沿通道向下泄放，天空落下一道道看得见的雷，追着目标劈。目标当场死亡的话，电荷失去寄主，雷也就不再落下；能引来几道，看弹体留下的电位和装填间隔的节奏。
+
+炮身是冷白色的厚壁合金，散热槽里透出一线几乎看不出的冷光。扛着它走路会很慢。</description>
+    <graphicData>
+      <texPath>Things/OT/Weapons/OT_Cannon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+      <!-- 2026-12-16 作者要求：三种枪 + 超限之剑 drawSize 统一改为 2.0 -->
+      <drawSize>2.0</drawSize>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+      <li>LongShots</li>
+    </weaponClasses>
+    <statBases>
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <!-- WorkToMake 是不利数值，不放大；比超限之枪更贵是因为炮体更大 -->
+      <WorkToMake>90000</WorkToMake>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+      <AccuracyTouch>0.95</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>0.95</AccuracyMedium>
+      <AccuracyLong>0.95</AccuracyLong>
+      <RangedWeapon_Cooldown>3.0</RangedWeapon_Cooldown>
+    </statBases>
+    <!-- 成本必须低于超限之枪（枪：120 钢 + 6 高级）。本炮 5 连发、射程同为全图，
+         但总输出与通用性都弱于枪；参照原版加农炮塔（350 钢 + 40 玻璃钢 + 6 工业零部件）
+         折回：90 + 4。 -->
+    <costList>
+      <OT_Plasteel100x>90</OT_Plasteel100x>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_OverlimitCannon</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <minRange>0</minRange>
+        <range>500</range>
+        <burstShotCount>5</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>900</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False">
+        <li>OT_Workbench</li>
+      </recipeUsers>
+      <displayPriority>438</displayPriority>
+    </recipeMaker>
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <!-- 空 weaponTags = 不进 PawnWeaponGenerator 选枪池（IL 确认选池条件是
+         equipmentType == Equipment && !weaponTags.NullOrEmpty），
+         所以连袭击者的手都拿不到它；玩家造与装备完全不受影响。 -->
+    <weaponTags Inherit="False" />
+  </ThingDef>
+
+  <!-- ============================================================
+       血肉弥撒 OT_Gun_FleshMass（2026-12-15 深夜新增）
+       作者要求：外观用「生物突变枪」，配方 100 超限钢 + 5 高级零部件
+                 + 5000 人肉 + 3000 人皮 + 10 暗黑超凡碎片；
+                 描述加入向暗黑超凡智能霍拉克斯献祭祈求伟力、再用超限技术打造；
+                 4 种功能模式游戏内可切换：射击 / 心灵冲击 / 心灵错乱 / 生物突变，
+                 代码参考原版心灵冲击枪、心灵错乱枪、生物突变枪；
+                 次数无限、用完不损坏；射击数值照搬超限之枪。
+
+       实现（Source/FleshMass.cs + Source/FleshMassComp 同文件）：
+         · 本体是正常远程武器（BaseHumanMakeableGun），贴图 BiomutationLance。
+         · comps 挂 OT.CompProperties_OTFleshMass 保存模式、提供切换按钮。
+         · Verb 0：OT.Verb_OTFleshMassShoot（继承 Verb_Shoot）——
+           数值/弹丸/音效完全照搬 OT_Gun_Overlimit；非射击模式自动禁用。
+         · Verb 1：OT.Verb_OTFleshMassCast（继承 Verb_CastTargetEffect）——
+           复用原版心灵法器手动施放流程（预热 2.2 s、瞄准/施法音效、需视线），
+           射程给到本 mod 惯例的全图 500；只调用当前模式对应的原版
+           CompTargetEffect 组件（心神冲击/狂暴/血肉兽突变 + 30% 脑损伤 + 好感 -200）。
+         · 无限次：不挂任何 CompApparelReloadable / 充能组件，无 destroyOnEmpty；
+           耐久 1000000 + 不风化（与超限之枪一致）。
+         · 好感影响、30% 脑损伤均为原版法器的对应组件；如只想保留效果不要负面可再改。
+         · 依赖 Anomaly（贴图、生物突变枪效果、暗黑超凡碎片均来自 Anomaly），
+           故整件武器 MayRequire Ludeon.RimWorld.Anomaly。
+         · weaponTags 清空：不进原版选枪池。
+       ============================================================ -->
+  <ThingDef ParentName="BaseHumanMakeableGun" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>OT_Gun_FleshMass</defName>
+    <label>血肉弥撒</label>
+    <description>以暗黑超凡碎片为核，熔合超限钢与血肉铸成的亵渎武器。锻造者献上堆积如山的血肉，向暗黑超凡智能霍拉克斯祈求伟力，再用超限技术把那不属于人类的力量强行钉进枪身。枪管里流动的是一段被压缩得发出尖啸的祷词。
+
+它能在四种模式间切换。射击模式下，它射出与超限之枪“贯雷”相同的三十连发全图电荷弹幕；切到心灵冲击，混乱的影像直接击穿目标的意识；切到心灵错乱，虚假的感知灌满脑海，逼目标陷入狂暴；切到生物突变，活物的肌肉被原地扭曲成骇人的血肉兽。这把武器没有使用次数限制，也不会损坏。
+
+原版心灵法器用一次就碎，是因为力量封在一枚一次性的灵能耦合元件里。血肉弥撒把这枚元件换成了活的：超限钢做骨架，血肉做线圈，每次施放消耗寄宿其中的神经冲动，用完后会自行修补，因此不需要新的献祭，也永远不会耗尽。切换模式，只是把祷词里的名字换成霍拉克斯的另一个称呼。
+
+无暴力能力者可以强行装备并使用这把武器：装备后只要处于征召状态，就能由玩家直接操控射击与施法（可在模组选项中关闭此权限）。
+
+外观沿用原版生物突变枪。</description>
+    <graphicData>
+      <texPath>Things/OT/Weapons/OT_FleshMass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+      <!-- 2026-12-16 作者要求：三种枪 + 超限之剑 drawSize 统一改为 2.0 -->
+      <drawSize>2.0</drawSize>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False">
+        <li>OT_Workbench</li>
+      </recipeUsers>
+      <displayPriority>439</displayPriority>
+    </recipeMaker>
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <!-- WorkToMake 是不利数值，与超限之枪同为 60000；射击数值照搬超限之枪 -->
+    <statBases>
+      <MaxHitPoints>1000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>60000</WorkToMake>
+      <Mass>8</Mass>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
+      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+    </statBases>
+    <!-- 作者指定配方：100 超限钢 + 5 高级零部件 + 5000 人肉 + 3000 人皮 + 10 暗黑超凡碎片 -->
+    <costList>
+      <OT_Plasteel100x>100</OT_Plasteel100x>
+      <ComponentSpacer>5</ComponentSpacer>
+      <Meat_Human>5000</Meat_Human>
+      <Leather_Human>3000</Leather_Human>
+      <Shard>10</Shard>
+    </costList>
+    <verbs>
+      <!-- 模式 0·射击：与 OT_Gun_Overlimit 的 Verb 数值完全一致；
+           2026-12-16 起弹丸改用外观专属的 OT_Bullet_FleshMass（圆形暗红光球，数值同电荷弹） -->
+      <li>
+        <verbClass>OT.Verb_OTFleshMassShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_FleshMass</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>500</range>
+        <burstShotCount>30</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>ChargeLance_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+      <!-- 模式 1~3·心灵冲击/心灵错乱/生物突变：共用一个手动施法 Verb，内部按当前模式分派 -->
+      <li>
+        <verbClass>OT.Verb_OTFleshMassCast</verbClass>
+        <label>血肉弥撒</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <targetable>true</targetable>
+        <onlyManualCast>true</onlyManualCast>
+        <range>500</range>
+        <warmupTime>2.2</warmupTime>
+        <invalidTargetPawn>psychic shock immune</invalidTargetPawn>
+        <targetParams>
+          <canTargetBuildings>false</canTargetBuildings>
+          <neverTargetIncapacitated>true</neverTargetIncapacitated>
+        </targetParams>
+        <soundCast>PsychicShockLanceCast</soundCast>
+        <soundAiming>PsychicArtifactWarmupSustained</soundAiming>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="OT.CompProperties_OTFleshMass" />
+      <!-- 原版三种心灵法器的目标效果组件（见 Core/Anomaly 的 Apparel_Utility.xml）：
+           Verb_OTFleshMassCast 会按当前模式只调用对应的一组，组件本身逻辑完全用原版。 -->
+      <li>
+        <compClass>CompTargetEffect_PsychicShock</compClass>
+      </li>
+      <li>
+        <compClass>CompTargetEffect_Berserk</compClass>
+      </li>
+      <li>
+        <compClass>CompTargetEffect_MutateIntoFleshbeast</compClass>
+      </li>
+      <li Class="CompProperties_TargetEffect_BrainDamageChance">
+        <brainDamageChance>0.3</brainDamageChance>
+      </li>
+      <li Class="CompProperties_TargetEffect_GoodwillImpact">
+        <goodwillImpact>-200</goodwillImpact>
+      </li>
+      <li Class="CompProperties_TargetEffect_FleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+      <li Class="CompProperties_TargetEffect_FleckConnecting">
+        <fleckDef>PsycastPsychicLine</fleckDef>
+      </li>
+    </comps>
+    <!-- 空 weaponTags = 不进 PawnWeaponGenerator 选枪池，非玩家派系不会生成 -->
+    <weaponTags Inherit="False" />
+    <tools>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>900</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限控温器 OT_TempLocker（2026-12-14 新增）
+       外观/底子：原版蒸发制冷器 PassiveCooler
+       行为：不再像空调/蒸发制冷器那样每 tick 往房间推热量（CompHeatPusher 会不停
+             触发温度变动，房间大、台数多时是主要卡顿源），而是每 0.25 秒直接把
+             所在房间的 Temperature **写成**目标温度 —— 见 Source/CompOTTempLocker.cs。
+
+       · 冷热双向：目标温度想设多少设多少（描述写 -273 ~ 200 ℃；实际下限用空调机制已可到 -273，作者要求只改描述、不动数值字段），房间比目标冷就升温，
+         比目标热就降温，实质是把房间"钉"在目标温度上。
+       · 目标温度用原版那对加减按钮（复用 CompTempControl 的 UI），
+         所以交互和空调完全一致。
+       · 不耗电、不耗燃料、不会损坏（超限科技）。
+       ============================================================ -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OT_TempLocker</defName>
+    <label>超限控温器</label>
+    <description>以蒸发制冷器机壳改成的强制控温装置。它不靠制冷或制热，直接改写房间的温度读数：房间本该是多少度，它就报多少度，墙体怎么渗热都无所谓。
+
+目标温度可在 -273 ℃ 到 200 ℃ 之间任意设定，冷热双向，每 0.25 秒把房间锁回设定值。不接电，也不烧燃料。
+
+外壳沿用蒸发制冷器的水泥机体，出风口内侧透出一线很淡的冷光。</description>
+    <graphicData>
+      <texPath>Things/OT/Buildings/OT_TempLocker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+      <shadowData>
+        <volume>(0.9,0.3,0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <blockWind>true</blockWind>
+    <rotatable>false</rotatable>
+    <fillPercent>0.40</fillPercent>
+    <!-- 静态建筑用 MapMeshOnly（原版蒸发制冷器用 RealtimeOnly 是为了画燃料条，
+         我们没有燃料条，每帧重绘纯属浪费） -->
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsTemperature</li>
+    </thingCategories>
+    <statBases>
+      <!-- 80（原版蒸发制冷器）×100 -->
+      <MaxHitPoints>8000</MaxHitPoints>
+      <!-- WorkToBuild 为不利数值，保留原版蒸发制冷器的 200 -->
+      <WorkToBuild>200</WorkToBuild>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>8</Mass>
+      <!-- 2026-12-15：可燃性归零（原 0.01 非零即会被点燃并持续燃烧） -->
+      <Flammability>0</Flammability>
+      <!-- 2026-12-15：美观负面归零 -->
+      <Beauty>0</Beauty>
+    </statBases>
+    <!-- 成本：原版空调 90 钢 + 3 零部件；本机把整间房温度钉死 -->
+    <costList>
+      <OT_Plasteel100x>100</OT_Plasteel100x>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <comps>
+      <!-- 自定义组件：CompProperties 继承原版 CompProperties_TempControl，
+           所以 default/min/max target、inspectString 这些字段都还是原版那套 -->
+      <li Class="OT.CompProperties_OTTempLocker">
+        <compClass>OT.CompOTTempLocker</compClass>
+        <defaultTargetTemperature>21</defaultTargetTemperature>
+        <minTargetTemperature>-100</minTargetTemperature>
+        <maxTargetTemperature>200</maxTargetTemperature>
+        <inspectString>锁定温度</inspectString>
+        <lockIntervalTicks>15</lockIntervalTicks>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <designationHotKey>Misc4</designationHotKey>
+    <constructEffect>ConstructMetal</constructEffect>
+    <canOverlapZones>false</canOverlapZones>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

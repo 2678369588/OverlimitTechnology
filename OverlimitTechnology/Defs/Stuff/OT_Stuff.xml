@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限钢 OT_Plasteel100x（2026-12-14 由“超限玻璃钢”改名；defName 不变以免破坏存档）
+       基于原版 Plasteel（Data/Core/Defs/ThingDefs_Items/Items_Resource_Stuff.xml）
+       强度相关数值 ×100；可用于造墙（Metallic stuff）与武器装备，不设限。
+       贴图：沿用原版 Steel 钢锭图标（冷银灰，与原版淡蓝玻璃钢区分）
+       ============================================================ -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>OT_Plasteel100x</defName>
+    <label>超限钢</label>
+    <description>以玻璃钢为基底重结晶而成的超限结构材料。分子结构被重构到极限，强度是普通玻璃钢的一百倍。它可以像普通金属一样用来建造墙壁、武器与装备，只是造出来的东西几乎无法被摧毁。
+
+锭体沿用普通玻璃钢的淡蓝色外观，断口处透出极淡的冷光。</description>
+    <graphicData>
+      <!-- 2026-12-14 作者指定：贴图改用原版玻璃钢（Plasteel）。
+           Graphic_StackCount 的 texPath 必须指向**文件夹**，原版玻璃钢正是
+           Things/OT/Items/OT_Plasteel/Plasteel_a(_b/_c).png 这套结构。 -->
+      <texPath>Things/OT/Items/OT_Plasteel</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>900</MarketValue>
+      <Mass>0.25</Mass>
+      <StuffPower_Armor_Sharp>114</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>55</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>65</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>300</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>110</SharpDamageMultiplier>
+      <BluntDamageMultiplier>90</BluntDamageMultiplier>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <deepCommonality>1</deepCommonality>
+    <deepCountPerPortion>10</deepCountPerPortion>
+    <deepLumpSizeRange>2~10</deepLumpSizeRange>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>true</smeltable>
+    <stuffProps>
+      <categories>
+        <li>Metallic</li>
+      </categories>
+      <appearance>Metal</appearance>
+      <commonality>0.05</commonality>
+      <constructEffect>ConstructMetal</constructEffect>
+      <isAirtight>true</isAirtight>
+      <color>(255,255,255)</color>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+      <statFactors>
+        <MaxHitPoints>280</MaxHitPoints>
+        <Beauty>1</Beauty>
+        <Flammability>0</Flammability>
+        <WorkToMake>2.2</WorkToMake>
+        <WorkToBuild>2.2</WorkToBuild>
+        <MeleeWeapon_CooldownMultiplier>0.8</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+    </stuffProps>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <allowedArchonexusCount>80</allowedArchonexusCount>
+  </ThingDef>
+
+</Defs>

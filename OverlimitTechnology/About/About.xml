@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>超限科技：百倍核心 (Overlimit Technology: 100× Core)</name>
+  <author>Albinoctilux</author>
+  <packageId>Albinoctilux.OverlimitTechnology.Core100x</packageId>
+  <description>超限科技：百倍核心
+Overlimit Technology: 100× Core
+作者：Albinoctilux ｜ 游戏版本：RimWorld 1.7 ｜ 必需依赖：Harmony ｜ 可选：Biotech
+
+【简介】
+在原版核心内容之上追加一条“百倍”科技线：超限技术。一切超限造物都以驱动宇宙加速膨胀的熵增为代价。从超限钢、控温器、发电储能到覆盖全图的重型武器、四模式“血肉弥撒”与超限机械体，所有有利数值推到原版同族物件的 100 倍（比率型直接拉满）；制作与建造工作量保留原版，故障、EMP 瘫痪、自爆、短路与风化等负面机制一律拆除。
+
+【主要内容】
+· 研究：新增研究卡“超限技术”（电力正上方，1000 点），解锁本 mod 全部内容。
+· 材料与制作：超限钢可开采地表矿脉、深钻井钻取，也可在超限工作台（以精密装配台为底，占地 5×2）批量冶炼；所有超限配方只能在这张工作台制作。
+· 建筑：超限发电机（默认 10,000,000 W）、超限蓄电池（默认 10,000,000 Wd）、超限控温器（-273～200 ℃ 任意设定，不耗电不耗燃料，每 0.25 秒锁定房间温度）、超限炮塔（自供电、50 连发、全图射程、不被 EMP 瘫痪、不自爆）、超限工作台、超限工具柜（放在工作台旁提供 +500% 工作速度系数，每台工作台最多连接 1 个）。
+· 武器：
+  - 超限之枪“贯雷”：30 连发、全图射程，单发 3000 伤害 + 3000 EMP，理论总伤 90000。
+  - 引雷者：大口径 5 连发加农，单发 20000 伤害 + 5000 EMP，理论总伤 100000；命中敌对目标且未死亡时，按装填节奏追加 5 道落雷。
+  - 超限之剑“冷光”：各项数值 ×100，近战不伤友军。
+  - 血肉弥撒：以超限材料与暗黑超凡碎片制成的邪异法枪，四种模式可随时切换——贯雷射击 / 心灵冲击 / 心灵错乱 / 生物突变；无限次使用、永不损坏，不能行使暴力的殖民者也可装备，并在征召后由玩家操控。
+  全部武器不会误伤己方，不抛壳也不落地。
+· 植入物：超限之心（全能力加成 ×10，持续再生与治愈）、超限脊柱（各类承伤系数归零）、超限带宽芯片（机械体带宽 +500，需 Biotech）、情绪稳定芯片（彻底阻断情绪崩溃）。
+· 装备：超限头盔、超限装甲、超限衬衫、超限裤子，以及儿童专用的“超限装甲（儿童）”“超限连衫裤（儿童）”。数值为原版同款的 100 倍，全部不带社交加成。
+· 农业：超极棉（耐 -100～200 ℃、10 倍产量、夜间发光）可织成超极布料；高产土豆（10 倍产量）；产肉土豆（收获牛肉，产量 100）。三者均冬夏皆可生长、几乎不受沃土与污染影响，夜间发光。
+· 机械体（需 Biotech）：超限远程机（固定装备超限之枪）与超限近战机（固定装备超限之剑）。保留全部工作类型，自带护盾（10 点、每点吸收 1000 伤害、10 秒回充，且不阻碍开火），承伤仅 1%、生命倍率 ×30，体型与外观均已增大；只能由玩家在机械体孕育器中孕育，不会被当作野生机械族生成。
+· 选项：独立的“超限科技”设置页——超限发电机功率（1,000～100,000,000 W）、超限蓄电池容量（10,000～100,000,000 Wd）、超限建筑发光、允许无暴力能力者持有血肉弥撒、超限机械体自动索敌，均可实时调整或开关。
+· 派系隔离：本 mod 的武器、装备、植入物、建筑与作物不会被非玩家派系生成——袭击者不会持有超限武器或装备，敌对机械族集群、远古遗迹与敌营也不会生成超限炮塔或超限机械体。
+
+【贴图更新】
+本版（2026-12-16）已重绘本 mod 全部专属贴图：冷白合金与青蓝冷光风格的武器、弹丸、建筑、机械体、作物、材料与专属矿脉图标；服装与植入物保留原版贴图以贴合角色身形；超限钢矿脉沿用原版矿脉图集并调亮。
+
+【兼容与依赖】
+· 必需：Harmony（近战友军保护等运行期补丁依赖它）。
+· 可选：Biotech（超限带宽芯片、两种超限机械体；未启用时相关内容自动隐藏）。其余主体只依赖 Core。
+· 支持游戏版本：RimWorld 1.7。
+
+Overlimit Technology: 100× Core
+By Albinoctilux | RimWorld 1.7 | Requires Harmony | Optional: Biotech
+
+[Overview]
+A "100×" tech branch layered on top of vanilla RimWorld: Overlimit Technology. Every Overlimit construct runs on the entropy released by accelerating the universe's expansion. From Overlimit Steel, the temperature locker, power generation and storage to full-map heavy weapons, the four-mode "Flesh Mass" and Overlimit mechanoids, all beneficial stats are pushed to 100× of their vanilla counterparts (ratio stats are maxed out), while work to make/build stays vanilla and all drawbacks are stripped: no breakdowns, EMP stuns, self-detonation, short circuits or rot.
+
+[Highlights]
+• Research: the "Overlimit Technology" project (1000 points, directly above Electricity) unlocks everything.
+• Material &amp; crafting: Overlimit Steel can be mined from surface veins, deep-drilled, or batch-smelted at the Overlimit Workbench (a 5×2 refit of the Fabrication Bench). All Overlimit recipes are made there only.
+• Buildings: Overlimit Generator (10,000,000 W default), Overlimit Battery (10,000,000 Wd default), Overlimit Temperature Locker (set anywhere from -273 to 200°C; no power or fuel; pins the room temperature every 0.25 s), Overlimit Turret (self-powered, 50-round burst, map-wide range, EMP-immune, never self-detonates), Overlimit Workbench, Overlimit Tool Cabinet (+500% work-speed factor to an adjacent workbench, max 1 per bench).
+• Weapons:
+  - Overlimit Gun "Thunderpiercer": 30-round burst, map-wide range; 3000 damage + 3000 EMP per shot, 90000 theoretical total.
+  - Thunderbringer: heavy 5-round cannon; 20000 damage + 5000 EMP per shot, 100000 theoretical total. Enemies hit but left alive are struck by 5 follow-up lightning bolts.
+  - Overlimit Sword "Coldlight": stats ×100; melee never hurts allies.
+  - Flesh Mass: a sinister focus built from Overlimit materials and dark archotech shards. Four switchable modes — Thunderpiercer shot, psychic shock, psychic insanity, biomutation. Unlimited uses, never breaks, and even colonists incapable of violence can carry it and operate it once drafted.
+  All weapons never hurt friendlies and leave no shells or filth.
+• Implants: Overlimit Heart (all capacities ×10, constant regeneration and healing), Overlimit Spine (incoming damage factor reduced to zero), Overlimit Bandwidth Chip (+500 mech bandwidth; requires Biotech), Emotional Stabilizer Chip (prevents mental breaks).
+• Apparel: Overlimit Helmet, Armor, Shirt and Pants, plus the child-only "Overlimit Armor (Child)" and "Overlimit Romper (Child)". Vanilla-tier stats ×100, no social penalties.
+• Agriculture: Super Cotton (-100–200°C tolerant, 10× yield, glows at night) becomes Super Cloth; High-Yield Potato (10× yield); Meat Potato (harvest yields beef, yield 100). All grow in any weather, glow at night, and ignore fertility and pollution.
+• Mechanoids (Biotech): Overlimit Ranged Mech (armed with the Overlimit Gun) and Overlimit Melee Mech (armed with the Overlimit Sword). Keep every work type, carry a shield (10 points, absorbs 1000 damage per point, 10 s recharge, doesn't block firing), take only 1% damage and have ×30 health; body and artwork enlarged. They can only be player-gestated and will never spawn as wild mechanoids.
+• Options: a dedicated "Overlimit Technology" settings page — generator power (1,000–100,000,000 W), battery capacity (10,000–100,000,000 Wd), building glow, allow violence-incapable colonists to carry Flesh Mass, and mech auto-engage; adjustable live.
+• Faction isolation: other factions never spawn this mod's weapons, apparel, implants, buildings or crops. Raiders won't carry them, and hostile mech clusters, ancient ruins and enemy bases will never roll Overlimit turrets or mechanoids.
+
+[Texture Update]
+This release (2026-12-16) repaints every custom texture: cold-white alloy with cyan glow for weapons, projectiles, buildings, mechanoids, crops, materials and the dedicated ore icon. Apparel and implants intentionally keep vanilla-style art so they fit pawn bodies; the Overlimit Steel vein uses the vanilla ore atlas, brightened.
+
+[Requirements]
+• Required: Harmony (runtime patches such as melee ally-protection depend on it).
+• Optional: Biotech (Overlimit Bandwidth Chip and the two Overlimit mechanoids; automatically hidden if disabled). Everything else only needs Core.
+• Game version: RimWorld 1.7.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <!-- Biotech 不设为强制依赖：主体内容全部基于 Core。
+       机控中枢与两种机械体使用 MayRequire 条件加载；没有 Biotech 时这些 Biotech 内容自动不出现，
+       但带宽/机械体机制本身就在 Biotech 内，实际游玩这些功能需启用 Biotech。 -->
+  <!-- Harmony 为强制依赖：两把武器的「近战不伤友军」靠 Harmony 补丁实现，
+       必须保证 Harmony 先于本 mod 加载。 -->
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+</ModMetaData>

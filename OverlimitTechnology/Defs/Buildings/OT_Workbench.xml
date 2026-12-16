@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限工作台 OT_Workbench
+       2026-12-15 重做：以原版精密装配台 FabricationBench（5×2）为底子
+         · 起因：旧版按机械加工台 3×1 拉成 6×2，drawSize 7×3 与占格比例不符，
+           建成后玩家点不开订单/殖民者找不到可用操作位。作者判断是尺寸问题，
+           指定改用原版验证可正常工作的 5×2 精密装配台规格。
+         · 尺寸 5×2、贴图 texPath=Things/Building/Production/FabricationBench
+           照搬原版，drawSize 7×4 也照搬；<color>(255,255,255)</color> 纯白处理。
+         · 交互字段（hasInteractionCell / interactionCellOffset(0,0,-1) /
+           placeWorkers）完全照抄精密装配台，保证操作位与下单逻辑与原版一致。
+         · 去除建造技能门槛（不再写 constructionSkillPrerequisite）。
+         · 去掉一切负面：可燃性 0、卫生负值归零、不接雨短路、不故障、不风化。
+         · defName 保持 OT_Workbench 不变——所有配方靠 recipeUsers 指向它，
+           名字一改配方全失效，故绝不改名。
+         · 本 mod 全部可合成物品只在这里制作（各 RecipeDef 的 recipeUsers
+           只列 OT_Workbench）；本台不写 <recipes>，靠 ITab_Bills 动态生成。
+       ============================================================ -->
+  <ThingDef ParentName="BenchBase">
+    <defName>OT_Workbench</defName>
+    <label>超限工作台</label>
+    <description>以精密装配台为骨架、按超限核心规格重铸的工作台。导轨与夹具一路延伸到两端，从一把连发三十发的枪，到一颗能替换心脏的泵体，所有超限造物都只能在这张台子上成形。
+
+台面是抛光过的纯白合金，接缝里透出一线几乎看不出的冷光。加工时，整条台沿会一起亮起来。</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <!-- 2026-12-15：照搬原版精密装配台贴图，纯白着色 -->
+      <texPath>Things/OT/Buildings/OT_Workbench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <!-- 5×2 占格对应原版 drawSize 7×4，照抄不拉伸 -->
+      <drawSize>(7,4)</drawSize>
+      <color>(255,255,255)</color>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <!-- 成本沿用旧版（300 超限钢 + 6 高级零部件），不动成本口径 -->
+    <costList>
+      <OT_Plasteel100x>300</OT_Plasteel100x>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>True</useHitPoints>
+    <statBases>
+      <WorkToBuild>12000</WorkToBuild>
+      <MaxHitPoints>40000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <Cleanliness>0</Cleanliness>
+    </statBases>
+    <!-- 2026-12-15：6×2 → 5×2，改用原版精密装配台规格 -->
+    <size>(5,2)</size>
+    <!-- 2026-12-15 第十四轮补：无电也能干活。
+         Building_WorkTable.CurrentlyUsableForBills 实测：台子有 CompPowerTrader 且
+         unpoweredWorkTableWorkSpeedFactor<=0 时，没电就完全拒绝接单（殖民者不来）。
+         原版机械加工台写 0.5（没电半速），这里照设，确保未接电也能正常工作。 -->
+    <building>
+      <unpoweredWorkTableWorkSpeedFactor>1</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <uiOrder>2521</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <!-- 交互字段照抄精密装配台（原版本来就这几行），保证操作位/下单逻辑一致 -->
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <!-- 2026-12-15 第十四轮补：BenchBase 父定义带 noRightClickDraftAttack=true，
+         导致"选中殖民者右键台子没反应"。覆盖为 false，允许右键交互。 -->
+    <noRightClickDraftAttack>false</noRightClickDraftAttack>
+    <!-- 2026-12-15：去除建造技能门槛（原 constructionSkillPrerequisite=6），已删除该行 -->
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1200</basePowerConsumption>
+        <!-- 不写 shortCircuitInRain：原版精密装配台带 true（淋雨短路），本版不留负面 -->
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <!-- 纯白发光，半径 7 -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(120,138,158,0)</glowColor>
+      </li>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+          <li>OT_ToolCabinet</li>
+        </linkableFacilities>
+      </li>
+      <!-- 不写 CompProperties_Breakdownable：不会故障（超限科技不留负面） -->
+    </comps>
+    <!-- 照抄精密装配台：Heavy 地面要求 -->
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ============================================================
+       2026-12-15：把超限工作台 OT_Workbench 注册进原版做工 WorkGiver 的
+       fixedBillGiverDefs 白名单。
+
+       根因：RimWorld 的 WorkGiver_DoBill.JobOnThing → ThingIsUsableBillGiver
+       第一判定是 WorkGiverDef.fixedBillGiverDefs.Contains(thing.def)。原版每个
+       做工 WorkGiver（锻造/缝制/制作/艺术/医生手术）都用这个白名单绑定具体台子，
+       订单面板(ITab_Bills)不查此项所以能开，但殖民者的工种扫描不认本台 → 不下单、
+       不去干活。此前只改了工作台 ThingDef，从未注册 WorkGiver，故一直无效。
+
+       本 mod 配方覆盖武器(Smithing)、装备(Tailoring)、材料/植入物制作(Crafting)、
+       以及植入手术(Doctor)，故把这些工种的 WorkGiver 全部追加 OT_Workbench。
+       用 PatchOperationAdd 追加到 <li> 列表末尾，不动原版任何既有台子。
+       ============================================================ -->
+
+  <!-- 锻造：武器 / 机械加工 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMakeWeapons"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMachiningTable"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsFabricationBench"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+
+  <!-- 缝制：防具 / 衣物 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsMakeApparel"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+
+  <!-- 制作：材料 / 植入物 / 通用合成 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsUseCraftingSpot"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsStonecut"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsSmelter"]/fixedBillGiverDefs</xpath>
+    <value><li>OT_Workbench</li></value>
+  </Operation>
+
+  <!-- 注：植入手术（OT_Install*）走 DoBillsMedicalHumanOperation，它用
+       billGiversAllHumanlikes=true（病人本人即 bill giver），不依赖工作台白名单，
+       故无需也不能给它加 fixedBillGiverDefs。植入物本身的"制造"配方已由上面
+       锻造/制作 workgiver 覆盖。 -->
+
+</Patch>
