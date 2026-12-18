@@ -16,7 +16,7 @@ Overlimit Technology: 100× Core
 
 订阅后启用 Harmony 与本模组；机械体、带宽芯片与帝王业火炮需要 Biotech。次元收纳器不依赖 Adaptive Storage，熵提机不依赖 Mines 2.0。
 
-完整说明与逐轮改动见 GitHub：
+更多说明与逐轮改动见 GitHub：
 https://github.com/2678369588/OverlimitTechnology
 
 [English]
@@ -35,5 +35,5 @@ One research project unlocks the whole branch: materials, a dedicated workbench,
 
 Subscribe, then enable Harmony and this mod; Biotech is needed for mechanoids, the bandwidth chip and the Hellsphere Cannon mode. No Adaptive Storage or Mines 2.0 dependency.
 
-Full notes and changelog: GitHub.
+More notes and changelog: GitHub.
 https://github.com/2678369588/OverlimitTechnology
