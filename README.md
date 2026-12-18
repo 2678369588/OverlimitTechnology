@@ -97,7 +97,7 @@ A single research project, *Overlimit Technology*, unlocks the whole branch: mat
 - **Buildings that stay out of the way**: generous power and storage; a climate locker that needs no power or fuel; a self-powered, map-wide turret that ignores EMP and never self-detonates.
 - **Dimensional Storage**: the shelf always looks empty — items are real, but their sprites, stack numbers, quality labels and clicks are all hidden, with cold storage, a searchable Contents tab and two switchable skins.
 - **Entropy Extractor**: no ore and no ingredients; energy condenses straight into matter, with bills covering every minable product in the game.
-- **Weapons with character**: Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm, where each shot deals one point of true damage that ignores armor and mitigation while lightning keeps falling; Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
+- **Weapons with character**: Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm, and in Storm mode each shot deals one point of true damage that ignores armor and mitigation while lightning keeps falling; Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
 - **Wear the set**: helmet and armor fit adults and children and hide the body and inner layers underneath; the shield belt takes no apparel layer, so you can keep shooting.
 - **Mechanoids are gestated only**: never spawned in the wild, EMP-immune, with armor matching the Overlimit Armor.
 

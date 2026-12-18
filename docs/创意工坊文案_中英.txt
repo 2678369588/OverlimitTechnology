@@ -29,7 +29,7 @@ One research project unlocks the whole branch: materials, a dedicated workbench,
 · Hassle-free buildings — generous power and storage, a climate locker that needs no power or fuel, and a self-powered map-wide turret that ignores EMP and never self-detonates.
 · Dimensional Storage — the shelf always looks empty: real items, fully hidden from view and clicks, with cold storage, a searchable Contents tab and two switchable skins.
 · Entropy Extractor — no ore, no ingredients: energy condenses straight into minerals.
-· Weapons with character — Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm (one point of true damage per shot, ignoring all mitigation, while lightning keeps falling); Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
+· Weapons with character — Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm, and in Storm mode each shot deals one point of true damage that ignores all mitigation while lightning keeps falling; Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
 · Helmet and armor fit adults and children and hide the body and inner layers; the shield belt takes no apparel layer.
 · Overlimit mechanoids are gestated only, never spawned in the wild.
 
