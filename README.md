@@ -19,9 +19,9 @@
 
 ### 这是什么
 
-《超限科技：百倍核心》给 RimWorld 加了一条“超限”科技线：所有超限造物，消耗的都是驱动宇宙加速膨胀的熵。
+《超限科技：百倍核心》给 RimWorld 加了一条“超限”科技线。所有超限科技的产物，都是以驱动宇宙加速膨胀过程中的熵增为代价产生的：机器不烧燃料，靠加速宇宙膨胀、推高熵值换来的时空能完成转化与提取，再凝成一件件造物。
 
-一项研究「超限技术」解锁整条线——材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。设计取向很简单：把原版里那些“要是再强一点就好了”的地方做到头，同时拆掉故障、EMP 瘫痪、自爆、短路、风化这些拖后腿的机制。所有内容也都有对齐原版尺度的市场价值，不会因为身价虚高把袭击点数一起推上去。
+一项研究「超限技术」解锁整条线：材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。设计取向很简单：把原版里那些“要是再强一点就好了”的地方做到头，同时拆掉故障、EMP 瘫痪、自爆、短路、风化这些拖后腿的机制。所有内容也都有对齐原版尺度的市场价值，不会因为身价虚高把袭击点数一起推上去。
 
 ### 里面有什么
 
@@ -41,7 +41,7 @@
 - **材料自己造**：超限钢能从地表矿脉挖、深钻井钻，也能在工作台批量冶炼；超极布料可以种，也可以拿任意布料、皮革或毛料批量纺织。
 - **一张工作台管全部**：所有超限配方都在专用工作台上，顺带能把有毒垃圾变成中性胺。
 - **建筑不添麻烦**：发电机与蓄电池给足余量；控温器不耗电、不耗燃料；炮塔自供电、全图射程、免疫 EMP、不会自爆。
-- **次元收纳器**：箱子看上去永远是空的——物品真实存在，但本体、堆叠数字、品质文字和点选全部隐藏；会腐烂的东西进去就是冷藏，还带可搜索的「内容」页签与两套可切换外观。
+- **次元收纳器**：箱子看上去永远是空的，物品真实存在，但本体、堆叠数字、品质文字和点选全部隐藏；会腐烂的东西进去就是冷藏，还带可搜索的「内容」页签与两套可切换外观。
 - **熵提机**：不用矿、不用原料，直接把能量凝成物质；订单自动覆盖全游戏所有可开采矿脉的产物。
 - **武器各有玩法**：贯雷负责全覆盖压制；引雷者能在标准与雷暴之间切换，雷暴模式每发只扣一点真实伤害、无视护甲与减伤，边打边落雷；冷光永远保持贴图原貌；血肉弥撒有五种模式，其中帝王业火炮就是原版炼狱魔王那门攻城炮。
 - **穿上就是一整套**：头盔与装甲成人儿童通用，穿上后身体与内层衣物不再显示，只剩装备本身；护盾腰带不占衣物层，可以边开枪边挨打。
@@ -73,7 +73,7 @@
 
 ### What it is
 
-Overlimit Technology adds a tech line that runs on entropy — every overlimit construct is powered by the accelerating expansion of the universe.
+Overlimit Technology adds a RimWorld 1.7 tech line. Every overlimit creation is produced at the cost of driving the entropy increase of an accelerating universe: the machines burn no fuel, instead speeding up cosmic expansion and raising entropy to convert and extract spacetime energy, then condensing it into matter.
 
 A single research project, *Overlimit Technology*, unlocks the whole branch: materials, a dedicated workbench, power and climate control, a turret, weapons, implants, armor, crops and two mechanoids you can only gestate yourself. The goal is simple: take the “if only it were a bit stronger” parts of vanilla all the way, while removing the annoyances — breakdowns, EMP stuns, self-detonation, short circuits and deterioration. Every item also carries a market value on the vanilla scale, so wealth and raid points stay sane.
 

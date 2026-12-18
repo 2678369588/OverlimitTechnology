@@ -3,12 +3,12 @@ Overlimit Technology: 100× Core
 
 作者 Albinoctilux ｜ RimWorld 1.7 ｜ 需要 Harmony ｜ 可选 Biotech、MonolynRace
 
-一条把“强”写进世界观的科技线：所有超限造物，烧的都是宇宙加速膨胀的熵。一项研究「超限技术」解锁全部内容——材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。
+所有超限科技的产物，都是以驱动宇宙加速膨胀过程中的熵增为代价产生的：装置不烧燃料，靠加速宇宙膨胀、推高熵值换来的时空能完成转化与提取，再凝成一件件造物。一项研究「超限技术」解锁全部内容：材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。
 
 · 材料自给：超限钢可挖、可钻、可炼；超极布料可种、可批量纺织。
 · 一张工作台做全部超限配方，顺手把有毒垃圾变成中性胺。
 · 建筑省心：发电储能余量充足；控温器不耗电、不耗燃料；炮塔自供电、全图射程、免疫 EMP、不会自爆。
-· 次元收纳器：箱子看上去永远是空的——物品真实存在，但本体、堆叠数字与点选全部隐藏；带冷藏、可搜索的「内容」页签和两套可切换外观。
+· 次元收纳器：箱子看上去永远是空的，物品真实存在，但本体、堆叠数字与点选全部隐藏；带冷藏、可搜索的「内容」页签和两套可切换外观。
 · 熵提机：不用矿、不用原料，直接把能量凝成矿物。
 · 武器各有玩法：贯雷负责全覆盖连射；引雷者能在标准与雷暴之间切换，雷暴每发只扣一点真实伤害、无视一切减伤并持续落雷；冷光永远保持贴图原貌；血肉弥撒有五种模式，其中帝王业火炮是原版炼狱魔王那门攻城炮。
 · 头盔与装甲成人儿童通用，穿上后身体与内层衣物隐藏；护盾腰带不占衣物层。
@@ -20,7 +20,7 @@ Overlimit Technology: 100× Core
 https://github.com/2678369588/OverlimitTechnology
 
 [English]
-Overlimit Technology: 100× Core — a RimWorld 1.7 tech line by Albinoctilux: every overlimit construct runs on the entropy of an accelerating universe. Requires Harmony; Biotech and MonolynRace optional.
+Overlimit Technology: 100× Core is a RimWorld 1.7 tech line by Albinoctilux. Every overlimit creation is produced at the cost of driving the entropy increase of an accelerating universe: the machines burn no fuel, instead speeding up cosmic expansion and raising entropy to convert and extract spacetime energy, then condensing it into matter. Requires Harmony; Biotech and MonolynRace optional.
 
 One research project unlocks the whole branch: materials, a dedicated workbench, power and climate control, a turret, weapons, implants, armor, crops and two gestated-only mechanoids.
 
