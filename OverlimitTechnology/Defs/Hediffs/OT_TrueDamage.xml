@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       引雷者“雷暴”模式的真实伤害计数器（2026-12-16 新增）
+       · 每发子弹 / 每道落雷固定给目标 +1 点 Severity，不吃任何伤害加成；
+       · 完全绕过 armor / shield / 承伤系数 / IncomingDamageFactor（不经过 DamageWorker）；
+       · 生命条按原版 Injury 公式下降，Severity 达到原版致命伤害阈值（150 × HealthScale）即死亡；
+       · 只有这一条 hediff，不会像普通伤害那样堆出成百上千条伤势，也不会流血/疼痛/毁肢。
+       ============================================================ -->
+  <HediffDef>
+    <defName>OT_TrueDamage</defName>
+    <label>真实损伤</label>
+    <description>由雷暴模式的固定 1 点真实伤害累计而成的损伤计数。每次命中使计数 +1，达到原版致命伤害阈值时目标死亡。</description>
+    <hediffClass>OT.Hediff_OTTrueDamage</hediffClass>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1000000</maxSeverity>
+  </HediffDef>
+</Defs>

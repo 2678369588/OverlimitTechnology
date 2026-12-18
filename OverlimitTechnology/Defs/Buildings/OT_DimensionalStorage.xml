@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       次元收纳器 OT_DimensionalStorage（2026-12-17 第五十五轮新增）
+       作者想法：用原版小型物品架做一个「次元收纳器」——不依赖 Adaptive Storage 框架。
+       做法：ParentName="StorageShelfBase"（原版小型物品架的抽象父类，含原版储存筛选、
+             默认过滤、储存组、蓝图类等），只改下面几处：
+       · 容量：building/maxItemsInCell 由原版 3 改为 2000（第五十九轮由 1000 提高；原版 1.7 的容量判定
+         GridsUtility.GetMaxItemsAllowedInCell → Building.MaxItemsInCell 直接读它）。
+       · 隐藏：物品本体 / 堆叠数字 / 品质文字 / 禁选红叉 / 点选，由 Source/DimensionalStorage.cs
+         里的 Harmony Prefix 隐藏；物品仍是真实 Thing，搬运、腐烂、财富统计全沿用原版。
+       · 搜索列表：inspectorTabs 在原版 ITab_Storage 旁追加 OT.ITab_OTDimensionalStorage
+         （Source/ITab_OTDimensionalStorage.cs），带原版 QuickSearchWidget 搜索框与按定义分组的清单。
+       · stuffCategories 清空（不选材料，固定用 costList 建造）；
+         storageGroupTag 用独立标签，避免与普通物品架并组共享设置。
+       · 贴图（第六十轮重做）：两套四方向贴图，均 256×256 透明底（去白底与右下角水印）。
+         金属面 Things/OT/Buildings/OT_DimensionalStorage_{north,east,south,west}.png（常态，
+         走 def.graphicData 的 Graphic_Multi）；宇宙面 OT_DimensionalStorageCosmos_{...}.png
+         （按钮切换态，由 ThingClass 缓存的 Graphic_Multi）。rotatable=true，建造时可旋转，
+         四方向贴图随朝向切换。第五十六~五十九轮的单张不旋转贴图历史到此为止。
+       · 交互（第六十轮）：thingClass=OT.Building_OTDimensionalStorage，自定义类实现
+         IThingGlower + CompGlower（无电力需求），「切换宇宙面（发光）」按钮翻转状态并存档；
+         宇宙面发光、金属面不发光。检查面板显示「次元形态：金属面 / 宇宙面（发光）」。
+       · 第五十七轮：DimensionalStorage.cs 过滤原版 Building_Storage.GetGizmos 为每堆已存物品
+         生成的 Command_SelectStorage（「选择{物品}」）按钮，并在检查面板追加
+         「次元容量：已存 / 2000 组（已满）」；内容页签「全部丢出」不再弹确认框。
+         自定义 GetGizmos 在 base.GetGizmos()（仍经该补丁过滤）之后追加切换按钮。
+       · 成本 200 超限钢 + 4 高级零部件；耐久 1000、WorkToBuild 2500；显式市场价值 1000。
+       · 第六十七轮（2026-12-18）：次元冷藏——收进箱内的会腐烂物品（CompRottable 且 Active）按 0 ℃ 计：
+         Source/DimensionalStorage.cs 新增 Thing.get_AmbientTemperature Postfix（0 ℃ 时原版
+         GenTemperature.RotRateAtTemperature(0)=0，腐烂停止、检查文本显示“当前已冷冻”；取 0 ℃ 而非零下，
+         受精蛋等 minSafeTemperature=0 的温度敏感物不会被冻坏）与 CompRottable.TickInterval Prefix
+         （直接跳过，第二道保险）；检查面板追加「次元冷藏：…」行；内容页签会腐烂物品的悬停提示追加
+         「次元冷藏：已冷冻（不会腐烂）」。
+       · 第六十八轮（2026-12-18）：内容页签行可点击（仿 ASF ContentsITab）：点击某一行（丢出 / 信息卡按钮以外）
+         即选中该组代表物品（ITab_Pawn_FormingCaravan.SelectNow）并切到原版检查栏，会腐烂物品
+         直接显示「冷冻（不会腐烂）」。
+       ============================================================ -->
+  <ThingDef ParentName="StorageShelfBase">
+    <thingClass>OT.Building_OTDimensionalStorage</thingClass>
+    <defName>OT_DimensionalStorage</defName>
+    <label>次元收纳器</label>
+    <description>外壳可切换外观的空间折叠箱，常态为冷白金属面，点「切换宇宙面（发光）」按钮后展开宇宙星空面板并放出青蓝色辉光。建造时可旋转，四个朝向各有一张贴图。箱内自成一格次元，可收纳 2000 组物品（按物品组/Thing 实体计，与每组堆叠数量无关）：东西放进去后不再显示在箱子里，堆叠数字与品质文字一并隐去，箱子看上去永远是空的。
+
+选中后检查面板会显示「次元形态：金属面」或「宇宙面（发光）」以及「次元容量：已存 / 2000 组」，存满时标出「已满」。可在「内容」页签里按名称搜索已存物品，并可随时丢出一部分或全部（「全部丢出」不再弹确认框）。储存筛选、优先度与搬运规则与原版物品架完全相同，也不影响财富统计。箱内自带「次元冷藏」：会腐烂的物品（食物、肉类、草药、蛋等）一放进去就进入冷冻状态，腐烂进度停止并保持进箱时的新鲜度，拿出来后才按所在环境继续腐烂；检查面板会显示「次元冷藏：食物等会腐烂的物品存入后自动冷冻，不会腐烂」。「内容」页签中点击某一行已存物品（丢出 / 信息卡按钮以外）即可选中该物品并切到原版检查栏，直接看到它的状态（会腐烂物品显示「冷冻（不会腐烂）」）。</description>
+    <graphicData>
+      <!-- 2026-12-17 第六十轮：两套四方向贴图。metal 为常态走 def.graphicData，cosmos 态由
+           Building_OTDimensionalStorage.cs 缓存在 Things/OT/Buildings/OT_DimensionalStorageCosmos。
+           各有 _north/_east/_south/_west 四个方向，随 rotatable 一起转向。 -->
+      <texPath>Things/OT/Buildings/OT_DimensionalStorage</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <!-- 2026-12-17 第六十轮：建造时可旋转，四方向各一张贴图 -->
+    <rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <statBases>
+      <!-- 2026-12-17 第五十五轮：显式市场价值 1000（按第五十三轮原版量级口径，介于工具柜 800 与发电机 1200 之间） -->
+      <MarketValue>1000</MarketValue>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Mass>15</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <!-- 不用材料建造（MadeFromStuff 只看 stuffCategories 是否为空；ShelfBase 原带 Metallic/Woody/Stony，这里清空） -->
+    <stuffCategories Inherit="False" />
+    <costList>
+      <OT_Plasteel100x>200</OT_Plasteel100x>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <building>
+      <!-- 原版小型物品架 maxItemsInCell=3；次元收纳器 2000 组（第五十九轮由 1000 提到 2000，与 C# Capacity 常量一致） -->
+      <maxItemsInCell>2000</maxItemsInCell>
+      <!-- 独立储存组标签，不与普通物品架并组 -->
+      <storageGroupTag>OT_DimensionalStorage</storageGroupTag>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <!-- 原版储存筛选页签 + 自研「内容」搜索页签 -->
+    <inspectorTabs Inherit="False">
+      <li>ITab_Storage</li>
+      <li>OT.ITab_OTDimensionalStorage</li>
+    </inspectorTabs>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <uiOrder>2523</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <!-- 2026-12-17 第六十轮：宇宙面发光组件。无电力需求，亮灭由 ThingClass 的
+         IThingGlower.ShouldBeLitNow()（cosmicMode）驱动；不写 Inherit=False，
+         以保留 ShelfBase 继承来的 CompProperties_Styleable。 -->
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(120,200,235,0)</glowColor>
+      </li>
+    </comps>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <researchPrerequisites Inherit="False">
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,10 @@
+第六十五/六十六轮熵提机旧贴图（2026-12-17）MD5 清单
+归档日期：2026-12-18（第六十九轮更换新贴图时归档）
+76882d0d7548dbf22b0f1f1381944203  OT_EntropyExtractor_north.png  104327 bytes
+46b4dc412f761bd9ee0ce87568e88a01  OT_EntropyExtractor_east.png  104313 bytes
+ce6c876690efb775d4743d97474f8641  OT_EntropyExtractor_south.png  103876 bytes
+c4ffc51c3d3b5ee7dd070d1a8ba1ebf1  OT_EntropyExtractor_west.png  104527 bytes
+5146b93250f76979259b965b0600a40a  OT_EntropyExtractorCosmos_north.png  112207 bytes
+27edb14ec609bbd0171a6447f9b2a2d4  OT_EntropyExtractorCosmos_east.png  111765 bytes
+c3074d5fec16c42cf97195665cbe2236  OT_EntropyExtractorCosmos_south.png  112442 bytes
+7c6da0e222cfecd6cf0582b8d752ee69  OT_EntropyExtractorCosmos_west.png  111828 bytes

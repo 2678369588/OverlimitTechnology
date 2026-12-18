@@ -3,18 +3,20 @@
 
   <!-- ============================================================
        超限之心 OT_BionicHeart100x —— 基于仿生心脏 BionicHeart
-       全能力加成数值 ×10（offset 5→50）；循环效率 partEfficiency 6.25→62.5。
        2026-12-15：承伤归零机制（damageFactors 全 0）已剥离，单独做成「超限脊柱」OT_BionicSpine100x。
-       说明：此前把"1000%"误读成 1000 倍写入了 offset 5000 / partEfficiency 6250，
-       导致数值过大溢出；本版按作者澄清改为十倍（1000% = ×10）。
-       RimWorld 引擎仍会对 capacity 最终值做 clamp，面板数字可能封顶。
+       2026-12-17 第五十一轮·平衡（参照天工铸造植入物：部件效率 1.75、能力 offset 0.1~1.5、
+       天枢芯片承伤 -50%、开元芯片带宽 +72）：
+         · 全能力 offset 50 → 0.2（全部 11 项，旧值 ×10 的 50 远超原版量级）
+         · partEfficiency 62.5 → 2.0
+         · InjuryHealingFactor 9 → 1.5（愈合速度 2.5 倍）、ImmunityGainSpeed 9 → 1.5
+         · 成本 150 超限钢 + 8 高级零部件不变（按作者要求成本不动）
        ============================================================ -->
 
   <!-- 心脏本体（可制造、可安装） -->
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>OT_BionicHeart100x</defName>
     <label>超限之心</label>
-    <description>一颗被百倍核心重构的仿生心脏。除了循环，它还接管并放大了意识、视觉、操作、行走、呼吸、消化、泌尿等几乎全部身体机能，各项加成数值是原先的十倍。它也会持续修补宿主：伤口以十倍速度自愈，疤痕与永久损伤被慢慢抹平；免疫系统被放大后，感染和疾病会很快退去。
+    <description>一颗被超限核心重构的仿生心脏。除了循环，它还接管并放大了意识、视觉、操作、行走、呼吸、消化、泌尿等几乎全部身体机能，各项加成数值远超常人。它也会持续修补宿主：伤口以远快于常人的速度自愈，疤痕与永久损伤被慢慢抹平；免疫系统被放大后，感染和疾病会很快退去。
 
 形体防护（承伤归零）已分到独立的「超限脊柱」植入物，两者可以分别安装。
 
@@ -25,6 +27,10 @@
       <OT_Plasteel100x>150</OT_Plasteel100x>
       <ComponentSpacer>8</ComponentSpacer>
     </costList>
+    <statBases>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 2800，对齐原版顶级植入物（archotech 2800；原版仿生器官约 1029；旧自动折算约 10,694） -->
+      <MarketValue>2800</MarketValue>
+    </statBases>
     <graphicData>
       <!-- 原版所有仿生器官共用 HealthItem 一张贴图（BodyPartBionicBase），没有独立的 BionicHeart 图；
            原版着色是暖金 (189,169,118)，这里改成白色让它偏冷银。 -->
@@ -43,42 +49,42 @@
     </recipeMaker>
   </ThingDef>
 
-  <!-- 安装后的 Hediff：全能力加成 ×10（offset 50）+ 再生；承伤归零已剥离到超限脊柱 -->
+  <!-- 安装后的 Hediff：全能力 offset 0.2 + 再生；承伤归零已剥离到超限脊柱 -->
   <HediffDef ParentName="AddedBodyPartBase">
     <defName>OT_BionicHeart100x</defName>
     <label>超限之心</label>
     <labelNoun>一颗超限之心</labelNoun>
-    <description>植入后的超限之心。所有身体能力的加成数值放大十倍，同时持续再生创伤、愈合永久伤，并让免疫系统以十倍速度清除疾病。</description>
+    <description>植入后的超限之心。所有身体能力都得到大幅强化，同时持续再生创伤、愈合永久伤，并让免疫系统以数倍速度清除疾病。</description>
     <descriptionHyperlinks><ThingDef>OT_BionicHeart100x</ThingDef></descriptionHyperlinks>
     <spawnThingOnRemoved>OT_BionicHeart100x</spawnThingOnRemoved>
     <addedPartProps>
       <solid>true</solid>
-      <partEfficiency>62.5</partEfficiency>
+      <partEfficiency>2.0</partEfficiency>
       <betterThanNatural>true</betterThanNatural>
     </addedPartProps>
     <stages>
       <li>
-        <!-- 各能力 offset 由 5 改为 50（×10）。 -->
+        <!-- 各能力 offset：第五十一轮平衡后统一为 0.2（旧 50）。 -->
         <capMods>
-          <li><capacity>Consciousness</capacity><offset>50</offset></li>
-          <li><capacity>Moving</capacity><offset>50</offset></li>
-          <li><capacity>Manipulation</capacity><offset>50</offset></li>
-          <li><capacity>Talking</capacity><offset>50</offset></li>
-          <li><capacity>Eating</capacity><offset>50</offset></li>
-          <li><capacity>Sight</capacity><offset>50</offset></li>
-          <li><capacity>Hearing</capacity><offset>50</offset></li>
-          <li><capacity>Breathing</capacity><offset>50</offset></li>
-          <li><capacity>BloodFiltration</capacity><offset>50</offset></li>
-          <li><capacity>BloodPumping</capacity><offset>50</offset></li>
-          <li><capacity>Metabolism</capacity><offset>50</offset></li>
+          <li><capacity>Consciousness</capacity><offset>0.2</offset></li>
+          <li><capacity>Moving</capacity><offset>0.2</offset></li>
+          <li><capacity>Manipulation</capacity><offset>0.2</offset></li>
+          <li><capacity>Talking</capacity><offset>0.2</offset></li>
+          <li><capacity>Eating</capacity><offset>0.2</offset></li>
+          <li><capacity>Sight</capacity><offset>0.2</offset></li>
+          <li><capacity>Hearing</capacity><offset>0.2</offset></li>
+          <li><capacity>Breathing</capacity><offset>0.2</offset></li>
+          <li><capacity>BloodFiltration</capacity><offset>0.2</offset></li>
+          <li><capacity>BloodPumping</capacity><offset>0.2</offset></li>
+          <li><capacity>Metabolism</capacity><offset>0.2</offset></li>
         </capMods>
         <!-- 再生类效果（2026-12-14 新增）：
              2026-12-15：原 damageFactors 承伤归零整段已剥离到「超限脊柱」OT_BionicSpine100x。
-             - InjuryHealingFactor 默认 1，+9 = 自然愈合速度 ×10（伤口快速闭合、恢复 HP）
-             - ImmunityGainSpeed 默认 1，+9 = 免疫力增长 ×10 → 感染/流感/瘟疫等免疫型疾病迅速痊愈 -->
+             - InjuryHealingFactor 默认 1，+1.5 = 自然愈合速度 ×2.5（伤口快速闭合、恢复 HP）
+             - ImmunityGainSpeed 默认 1，+1.5 = 免疫力增长 ×2.5 → 感染/流感/瘟疫等免疫型疾病更快痊愈 -->
         <statOffsets>
-          <InjuryHealingFactor>9</InjuryHealingFactor>
-          <ImmunityGainSpeed>9</ImmunityGainSpeed>
+          <InjuryHealingFactor>1.5</InjuryHealingFactor>
+          <ImmunityGainSpeed>1.5</ImmunityGainSpeed>
         </statOffsets>
       </li>
     </stages>
@@ -114,15 +120,18 @@
        2026-12-15 新增：作者要求把「承伤 ×0%」这一项从超限之心剥离，
        单独做成一件植入物，基底用仿生脊柱（已实测在 Core：Hediffs_BodyParts_Bionic.xml，
        完整 ThingDef / HediffDef / RecipeDef 三件套）。
-       本 implant 只承载从心脏剪切过来的 damageFactors 全 0，不加能力、不加再生。
-       原版脊柱 solid=true / betterThanNatural=true 照抄，装在 Spine 部位。
+       本 implant 承载从心脏剪切过来的伤害减免，并补上仿生脊柱应有的部件效率，不加再生。
+       2026-12-17 第五十一轮·平衡：damageFactors 由全 0 改为 0.3（承受 30% 伤害；
+       参照天工天枢芯片承伤 -50%），不再完全无敌。
+       2026-12-17 第五十二轮：按作者要求加上部件效率 1.25（与原版仿生心脏 / 仿生肢体同档；
+       原版 BionicSpine 未写 partEfficiency、默认 1.0），solid=true / betterThanNatural=true 照抄原版。
        ============================================================ -->
 
   <!-- 脊柱本体（可制造、可安装） -->
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>OT_BionicSpine100x</defName>
     <label>超限脊柱</label>
-    <description>一根被百倍核心重构的仿生脊柱。它不提供额外的感知或行动加成，作用只有一个：把宿主承受的所有伤害系数压到零，刀劈、枪弹、爆炸、烈焰、冻伤、EMP、毒素都一样。这道防护原本属于「超限之心」，后来独立出来，可以单独安装。
+    <description>一根被超限核心重构的仿生脊柱。它的脊柱部件效率高于常人（1.25 倍），并把宿主承受的所有伤害压到三成，刀劈、枪弹、爆炸、烈焰、冻伤、EMP、毒素都一样。这道防护原本属于「超限之心」，后来独立出来，可以单独安装。
 
 外形沿用原版仿生器官的通用样式，椎节之间泛起极淡的冷光。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallBionicSpine100x</RecipeDef></descriptionHyperlinks>
@@ -132,6 +141,8 @@
       <ComponentSpacer>8</ComponentSpacer>
     </costList>
     <statBases>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 2800，对齐原版顶级植入物（archotech 2800；原版仿生脊柱约 1029；旧自动折算约 10,694） -->
+      <MarketValue>2800</MarketValue>
       <Mass>2</Mass>
     </statBases>
     <graphicData>
@@ -148,30 +159,31 @@
     </recipeMaker>
   </ThingDef>
 
-  <!-- 安装后的 Hediff：只有从心脏剥离的 damageFactors 全 0 -->
+  <!-- 安装后的 Hediff：部件效率 1.25 + 从心脏剥离的 damageFactors 0.3（承受 30% 伤害） -->
   <HediffDef ParentName="AddedBodyPartBase">
     <defName>OT_BionicSpine100x</defName>
     <label>超限脊柱</label>
     <labelNoun>一根超限脊柱</labelNoun>
-    <description>植入后的超限脊柱。宿主承受的所有伤害类型系数都被压到零，几乎不会受伤。</description>
+    <description>植入后的超限脊柱。脊柱的部件效率提升至 125%，同时把宿主承受的所有伤害类型系数压到三成，极难受伤。</description>
     <descriptionHyperlinks><ThingDef>OT_BionicSpine100x</ThingDef></descriptionHyperlinks>
     <spawnThingOnRemoved>OT_BionicSpine100x</spawnThingOnRemoved>
     <addedPartProps>
       <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
       <betterThanNatural>true</betterThanNatural>
     </addedPartProps>
     <stages>
       <li>
-        <!-- 从超限之心剪切过来的承伤归零：所有伤害类型都设为 0 -->
+        <!-- 从超限之心剪切过来的伤害减免：所有伤害类型都设为 0.3（承受 30%） -->
         <damageFactors>
-          <Flame>0</Flame><Burn>0</Burn><Frostbite>0</Frostbite>
-          <Cut>0</Cut><Crush>0</Crush><Blunt>0</Blunt><Poke>0</Poke>
-          <Stab>0</Stab><Scratch>0</Scratch><Bite>0</Bite>
-          <Bullet>0</Bullet><Arrow>0</Arrow><Bomb>0</Bomb><BombSuper>0</BombSuper>
-          <Beam>0</Beam><Nerve>0</Nerve><EMP>0</EMP><Stun>0</Stun>
-          <ToxicBite>0</ToxicBite><TornadoScratch>0</TornadoScratch>
-          <SurgicalCut>0</SurgicalCut><ExecutionCut>0</ExecutionCut>
-          <AcidBurn>0</AcidBurn><Thump>0</Thump><Demolish>0</Demolish>
+          <Flame>0.3</Flame><Burn>0.3</Burn><Frostbite>0.3</Frostbite>
+          <Cut>0.3</Cut><Crush>0.3</Crush><Blunt>0.3</Blunt><Poke>0.3</Poke>
+          <Stab>0.3</Stab><Scratch>0.3</Scratch><Bite>0.3</Bite>
+          <Bullet>0.3</Bullet><Arrow>0.3</Arrow><Bomb>0.3</Bomb><BombSuper>0.3</BombSuper>
+          <Beam>0.3</Beam><Nerve>0.3</Nerve><EMP>0.3</EMP><Stun>0.3</Stun>
+          <ToxicBite>0.3</ToxicBite><TornadoScratch>0.3</TornadoScratch>
+          <SurgicalCut>0.3</SurgicalCut><ExecutionCut>0.3</ExecutionCut>
+          <AcidBurn>0.3</AcidBurn><Thump>0.3</Thump><Demolish>0.3</Demolish>
         </damageFactors>
       </li>
     </stages>
@@ -211,12 +223,24 @@
            表现为极其卡顿。
        现在的做法：普通脑植入物 + 一条 statOffsets（与 Biotech 机械师头盔加带宽的机制完全一致）。
          不碰机械师身份、不碰控制组，因此不会再卡。
+       2026-12-17 第五十一轮·平衡：物品耐久 10000 → 300、市场价值 50000 → 6000（天工芯片 6000），成本不变；
+       2026-12-17 第五十三轮：按作者要求把价值改回原版量级，市场价值 6000 → 1500（原版机械链接器 500、
+       仿生器官约 1029、archotech 2800）。
+       带宽 500 → 80 后，2026-12-17 第五十二轮按作者要求恢复为 +500。
        注意：带宽只有在「本人已是机械师」时才有意义；要成为机械师仍需原生机控中枢。
+       2026-12-18 第七十二轮·全图控制：植入者若已是机械师，指挥范围不再受原版 24.9 格限制，
+       同一张地图上任意位置的机械体都能照常下达移动 / 攻击等指令，且不再画那条 24.9 格半径圈。
+       思路参考 Glitterworld Destroyer 5 - Mechanoid Addon 的机械师控制芯片
+       （GD_ControlRangelink / GD_ControlRangelinkImplant，满级时控制距离不受地图限制）：
+       原版指令范围由 MechanitorUtility.InMechanitorCommandRange（先比对主从同图，再调
+       Pawn_MechanitorTracker.CanCommandTo 判定 24.9 格）与 Pawn_MechanitorTracker.DrawCommandRadius 控制，
+       本 mod 用 Harmony 补丁在宿主拥有 OT_MechlinkBandwidthImplant 时放行同图任意目标并隐藏半径圈，
+       见 Source/OverlimitMechCommandRange.cs。跨地图仍按原版处理（不跨图指挥）。
        ============================================================ -->
   <ThingDef ParentName="BodyPartBionicBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_MechlinkBandwidth</defName>
     <label>超限带宽芯片</label>
-    <description>一枚可手术植入的脑机接口。它不会把人变成机械师，只负责把使用者的机械控制带宽撑开到五百，让已经是机械师的人可以同时统御一支规模大得多的机械军团。
+    <description>一枚可手术植入的脑机接口。它不会把人变成机械师，只负责把使用者的机械控制带宽撑开到五百，并让机械师的指挥范围覆盖整张地图，让已经是机械师的人可以同时统御一支规模大得多的机械军团，机械体走到地图任何角落都仍听号令。
 
 外形沿用原版仿生器官的通用样式，植入后神经接口在颅底展开。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallMechlinkBandwidth</RecipeDef></descriptionHyperlinks>
@@ -226,10 +250,11 @@
       <ComponentSpacer>6</ComponentSpacer>
     </costList>
     <statBases>
-      <MaxHitPoints>10000</MaxHitPoints>
+      <MaxHitPoints>300</MaxHitPoints>
       <Beauty>-4</Beauty>
       <Mass>1</Mass>
-      <MarketValue>50000</MarketValue>
+            <!-- 2026-12-17 第五十三轮：6000 → 1500（对齐原版植入物：仿生器官约 1029、archotech 2800） -->
+      <MarketValue>1500</MarketValue>
       <DeteriorationRate>0</DeteriorationRate>
     </statBases>
     <graphicData>
@@ -246,12 +271,13 @@
     </recipeMaker>
   </ThingDef>
 
-  <!-- 植入后的 hediff：只挂一条 MechBandwidth +500，没有控制组，没有 Hediff_Mechlink 逻辑 -->
+  <!-- 植入后的 hediff：只挂一条 MechBandwidth +500（第五十一轮曾下调为 80，第五十二轮恢复），没有控制组，没有 Hediff_Mechlink 逻辑；
+       第七十二轮起另由 Source/OverlimitMechCommandRange.cs 的补丁识别本 hediff，给机械师提供全图指挥范围 -->
   <HediffDef ParentName="ImplantHediffBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_MechlinkBandwidthImplant</defName>
     <label>超限带宽芯片</label>
-    <description>植入的脑机接口。机械控制带宽 +500。</description>
-    <descriptionShort>机械控制带宽 +500。</descriptionShort>
+    <description>植入的脑机接口。机械控制带宽 +500；机械师的指挥范围不再受距离限制，同一张地图上任意位置的机械体都能照常指挥。</description>
+    <descriptionShort>机械控制带宽 +500；指挥范围覆盖全图。</descriptionShort>
     <duplicationAllowed>false</duplicationAllowed>
     <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
     <stages>
@@ -298,16 +324,18 @@
 
 外形沿用原版仿生器官的通用样式，只有一道极细的冷光平波。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallEmotionChip</RecipeDef></descriptionHyperlinks>
-    <!-- 成本：介于仿生心脏与带宽芯片之间 -->
+    <!-- 成本：介于仿生心脏与带宽芯片之间（第五十一轮按作者要求成本不变） -->
     <costList>
       <OT_Plasteel100x>80</OT_Plasteel100x>
       <ComponentSpacer>4</ComponentSpacer>
     </costList>
     <statBases>
-      <MaxHitPoints>6000</MaxHitPoints>
+      <!-- 2026-12-17 第五十一轮·平衡：物品耐久 6000 → 300、市场价值 22000 → 4000；
+           第五十三轮市场价值 4000 → 800（原版 joywire / painstopper 220、仿生器官约 1029） -->
+      <MaxHitPoints>300</MaxHitPoints>
       <Beauty>-2</Beauty>
       <Mass>0.4</Mass>
-      <MarketValue>22000</MarketValue>
+      <MarketValue>800</MarketValue>
       <DeteriorationRate>0</DeteriorationRate>
     </statBases>
     <graphicData>

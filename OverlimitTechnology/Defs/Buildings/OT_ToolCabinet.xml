@@ -5,10 +5,11 @@
        超限工具柜 OT_ToolCabinet（2026-12-16 新增）
        作者要求：按原版工具柜改，沿用原版代码与贴图（1×2 占格），贴图冷灰，
                  工作系数加成 500%，其余数值按本 mod 口径改成极致。
+                 （第五十一轮曾按天工铸造工具柜调为 +15%，第五十二轮按作者要求恢复 +500%。）
        · 规格照抄原版 ToolCabinet（2×1、Graphic_Multi、可旋转、可包装搬运），
          仅换 defName / 标签 / 描述 / 成本 / 数值 / 页签与研究门槛。
        · 工作台工作速度系数：原版每台 +6%（0.06）；本柜 +500%（5.0），
-         一台工作台实际系数为 1 + 5 = 6.0（600%）。
+         一台工作台实际系数为 1 + 5 = 6.0（600%）。（第五十一轮曾调为 +15%，第五十二轮恢复。）
        · maxSimultaneous：作者要求改为 1（每台工作台最多连接 1 个超限工具柜）。
        · 贴图沿用 Things/Building/Misc/ToolCabinet，color 设为冷灰 (150,155,160)（纯白太刺眼，2026-12-16 调暗）。
        · 需把 OT_ToolCabinet 追加进各工作台的 linkableFacilities，
@@ -40,9 +41,11 @@
     <canOverlapZones>false</canOverlapZones>
     <pathCost>42</pathCost>
     <statBases>
-      <!-- 100（原版工具柜）×100 -->
-      <MaxHitPoints>10000</MaxHitPoints>
-      <!-- WorkToBuild 为不利数值，保留原版 1800，不乘 100 -->
+      <!-- 2026-12-17 第五十三轮：显式市场价值 800（原版工具柜 387；旧自动折算 12,134） -->
+      <MarketValue>800</MarketValue>
+      <!-- 2026-12-17 平衡：旧 10000 → 1000（天工 CMCCabinet 1000、原版工具柜 100） -->
+      <MaxHitPoints>1000</MaxHitPoints>
+      <!-- WorkToBuild 保留原版 1800 -->
       <WorkToBuild>1800</WorkToBuild>
       <Mass>20</Mass>
       <DeteriorationRate>0</DeteriorationRate>
@@ -51,7 +54,7 @@
     </statBases>
     <size>(2,1)</size>
     <costList>
-      <!-- 原版 200 钢铁 → 200 超限钢，另加 4 工业零部件 -->
+      <!-- 2026-12-17 第五十一轮：按作者要求恢复原成本 200 超限钢 + 4 工业零部件。 -->
       <OT_Plasteel100x>200</OT_Plasteel100x>
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
@@ -67,7 +70,7 @@
     <comps>
       <li Class="CompProperties_Facility">
         <statOffsets>
-          <!-- 原版 0.06（+6%）；本柜 +500% -->
+          <!-- 原版 0.06（+6%）；本柜 +500%（第五十一轮曾调为 +15%，第五十二轮恢复） -->
           <WorkTableWorkSpeedFactor>5</WorkTableWorkSpeedFactor>
         </statOffsets>
         <!-- 作者要求：每台工作台最多连接 1 个 -->

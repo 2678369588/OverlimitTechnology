@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       熵提机的工作分配（2026-12-17 第六十五轮新增）
+       照 Mines 2.0 的 DoBillsMine：
+         · giverClass=WorkGiver_DoBill，走原版做单流程；
+         · workType=Mining：殖民者在「采矿」工作类型里开关，订单本身用采矿技能与采矿速度；
+         · fixedBillGiverDefs 只列 OT_EntropyExtractor，不会把别的订单台卷进来。
+       ============================================================ -->
+  <WorkGiverDef>
+    <defName>OT_DoBillsEntropyExtractor</defName>
+    <label>在熵提机作业</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Mining</workType>
+    <priorityInType>300</priorityInType>
+    <fixedBillGiverDefs>
+      <li>OT_EntropyExtractor</li>
+    </fixedBillGiverDefs>
+    <verb>作业</verb>
+    <gerund>在熵提机作业中</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+</Defs>

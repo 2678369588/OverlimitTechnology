@@ -119,4 +119,158 @@
     </products>
   </RecipeDef>
 
+  <!-- ============================================================
+       有毒垃圾转化中性胺（2026-12-16 作者指定）
+       10 有毒垃圾（Wastepack，Biotech）→ 1 中性胺（Neutroamine，Core）。
+       放在超限工作台，研究 OT_OverlimitTech 后解锁；无制造技能门槛，
+       沿用本 mod 其它工作台配方的写法。
+       第七十四轮（作者要求）：不与医药生产联动——researchPrerequisite 只写
+       OT_OverlimitTech，全 mod XML / C# 都没有 MedicineProduction / DrugProduction
+       引用；研究完超限技术即可直接下单，描述里也写明不需要医药生产。
+       ============================================================ -->
+  <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_MakeNeutroamineFromWastepack</defName>
+    <label>有毒垃圾转化为中性胺</label>
+    <description>把有毒垃圾压进超限工作台的分解腔，拆掉其中的毒性官能团，剩下的合成前体重新结晶成中性胺。十包垃圾出一份。研究超限技术后即可在超限工作台直接下单，不需要医药生产研究。</description>
+    <jobString>正在转化有毒垃圾。</jobString>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <skillRequirements Inherit="False" />
+    <recipeUsers>
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Wastepack</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Wastepack</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Neutroamine>1</Neutroamine>
+    </products>
+  </RecipeDef>
+
+  <!-- ============================================================
+       批量纺织超极布料 x10 / x100（2026-12-18 第七十一轮新增；第七十二轮去掉超限钢）
+       作者要求：在超限工作台加入批量纺织超极布料的 x10 与 x100 两档配方，
+       原料为任意布料 / 皮革 / 毛料（人皮除外）。
+       第七十二轮按作者要求：去掉超限钢原料，只用纤维；工作量参考原版杂皮
+       （Make_Patchleather：50 份原料 → 50 份杂皮，工作量 900，即 18 / 份）：
+       x10 = 180，x100 = 1800。
+
+       x10：20 任意纤维 → 10 超极布料（工作量 180）
+       x100：200 任意纤维 → 100 超极布料（工作量 1800）
+
+       · 纤维用原版 Textiles 分类（含子分类 Leathers、Wools，也自动覆盖其它模组
+         注册进这些分类的纺织物），在 ingredients 与 fixedIngredientFilter 两处都用
+         disallowedThingDefs 排除人皮（Leather_Human）与超极布料自身（避免成品被当成原料吃掉）。
+       · allowMixingIngredients=true：允许一次混用多种布料 / 皮革 / 毛料凑够数量（同原版制作拼布皮革）。
+       · 技能 Crafting、速度 GeneralLaborSpeed、裁缝特效 Tailor 与音效 Recipe_Tailor（同原版裁缝台配方）。
+       · 研究 OT_OverlimitTech 解锁，无技能门槛。
+       · 唯一产地：超限工作台（recipeUsers 只列 OT_Workbench）。
+       ============================================================ -->
+  <RecipeDef>
+    <defName>OT_WeaveSuperClothx10</defName>
+    <label>批量纺织超极布料x10</label>
+    <description>把任意布料、皮革或毛料送进超限工作台的织机，纤维被拆散、拉长，再重新排成分子级的长链，织出来的就是超极布料。一次出十份，人皮与超极布料自身不能作原料。</description>
+    <jobString>正在纺织超极布料。</jobString>
+    <workAmount>180</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <skillRequirements Inherit="False" />
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <recipeUsers>
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>布料、皮革或毛料</customSummary>
+          <categories>
+            <li>Textiles</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>Leather_Human</li>
+            <li>OT_Cloth_Super</li>
+          </disallowedThingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Textiles</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>Leather_Human</li>
+        <li>OT_Cloth_Super</li>
+      </disallowedThingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OT_Cloth_Super>10</OT_Cloth_Super>
+    </products>
+  </RecipeDef>
+
+  <!-- 批量纺织超极布料x100：200 任意纤维 → 100 超极布料（工作量 1800） -->
+  <RecipeDef>
+    <defName>OT_WeaveSuperClothx100</defName>
+    <label>批量纺织超极布料x100</label>
+    <description>一次织出整批超极布料：大批布料、皮革或毛料一起过织机，纤维重排成分子级的长链，出布一百份。适合给整支队伍换装时备料，人皮与超极布料自身不能作原料。</description>
+    <jobString>正在大批量纺织超极布料。</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <skillRequirements Inherit="False" />
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <recipeUsers>
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>布料、皮革或毛料</customSummary>
+          <categories>
+            <li>Textiles</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>Leather_Human</li>
+            <li>OT_Cloth_Super</li>
+          </disallowedThingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Textiles</li>
+      </categories>
+      <disallowedThingDefs>
+        <li>Leather_Human</li>
+        <li>OT_Cloth_Super</li>
+      </disallowedThingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <OT_Cloth_Super>100</OT_Cloth_Super>
+    </products>
+  </RecipeDef>
+
 </Defs>

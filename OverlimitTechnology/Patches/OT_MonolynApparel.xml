@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 2026-12-18 第七十六轮：墨诺灵（MonolynRace，HAR 2.0 种族，defName = MNRace）
+       穿戴超限头盔 / 超限装甲时，外观自动改用该种族自己的海军头盔 / 海军装甲贴图。
+
+       原理：墨诺灵（工坊 3742031864，packageId asel.monolynrace）在
+       1.6/1.7 Defs/Races/GeneralRace.xml 里通过 HAR 2.0 的
+       alienRace.graphicPaths.apparel.individualPaths
+       （AlienRace.ApparelGraphics.ApparelGraphicsOverrides.individualPaths，
+        Dictionary<ThingDef, ExtendedGraphicTop>，按服饰 ThingDef 查找）为原版服饰指定种族专用贴图。
+       原版海军头盔 / 海军装甲（Apparel_PowerArmorHelmet / Apparel_PowerArmor）的条目是：
+         Things/Races/Monolyn/Apparel/Vanilla/MarineHelmet
+         Things/Races/Monolyn/Apparel/Vanilla/MarineArmor
+       这里给本 mod 的 OT_Apparel_Helmet / OT_Apparel_Armor 追加同样的两条映射，
+       由 HAR 的 ApparelGraphicUtility.GetPath → GetOverride 在绘制穿戴服饰时自动命中，
+       于是墨诺灵穿上它们就会换成自己的海军头盔 / 海军装甲贴图，与穿原版海军装甲完全一致。
+
+       安全措施：
+       - 外层用 PatchOperationFindMod 按墨诺灵 mod 的显示名 "Monolyn Race" 包住；
+         未启用墨诺灵时整段补丁不执行，对其它存档与种族零影响。
+       - 只往 MNRace 的 individualPaths 追加 / 更新两条映射，不改墨诺灵原文件，
+         也不改本 mod 服饰的数值、配方与可用性。
+       - 配套 Source/HideBodyForOTApparel.cs：对 MNRace 跳过「隐藏身体/头部底图与内层衣物」，
+         让这两套贴图按原版海军装甲的叠层显示（头盔露脸、护甲罩在身体与内层衣物外）。 -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Monolyn Race</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths/li[key="OT_Apparel_Helmet"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths</xpath>
+            <value>
+              <li>
+                <key>OT_Apparel_Helmet</key>
+                <value>Things/Races/Monolyn/Apparel/Vanilla/MarineHelmet</value>
+              </li>
+            </value>
+          </nomatch>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths/li[key="OT_Apparel_Helmet"]</xpath>
+            <value>
+              <li>
+                <key>OT_Apparel_Helmet</key>
+                <value>Things/Races/Monolyn/Apparel/Vanilla/MarineHelmet</value>
+              </li>
+            </value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths/li[key="OT_Apparel_Armor"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths</xpath>
+            <value>
+              <li>
+                <key>OT_Apparel_Armor</key>
+                <value>Things/Races/Monolyn/Apparel/Vanilla/MarineArmor</value>
+              </li>
+            </value>
+          </nomatch>
+          <match Class="PatchOperationReplace">
+            <xpath>/Defs/AlienRace.ThingDef_AlienRace[defName="MNRace"]/alienRace/graphicPaths/apparel/individualPaths/li[key="OT_Apparel_Armor"]</xpath>
+            <value>
+              <li>
+                <key>OT_Apparel_Armor</key>
+                <value>Things/Races/Monolyn/Apparel/Vanilla/MarineArmor</value>
+              </li>
+            </value>
+          </match>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

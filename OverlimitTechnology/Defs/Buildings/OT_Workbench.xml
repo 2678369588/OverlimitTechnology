@@ -42,17 +42,22 @@
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
-    <!-- 成本沿用旧版（300 超限钢 + 6 高级零部件），不动成本口径 -->
+    <!-- 2026-12-17 第六十一轮：按作者要求改为 400 玻璃钢 + 10 高级零部件。 -->
     <costList>
-      <OT_Plasteel100x>300</OT_Plasteel100x>
-      <ComponentSpacer>6</ComponentSpacer>
+      <Plasteel>400</Plasteel>
+      <ComponentSpacer>10</ComponentSpacer>
     </costList>
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.5</fillPercent>
+    <!-- 2026-12-16 作者要求：超限建筑可卸载/重新安装（Minifiable = minifiedDef != null） -->
+    <minifiedDef>MinifiedThing</minifiedDef>
     <useHitPoints>True</useHitPoints>
     <statBases>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 1500（原版精密装配台 1182、高级研究台 828；旧自动折算 19,243） -->
+      <MarketValue>1500</MarketValue>
+      <!-- 2026-12-17 平衡：耐久 40000 → 3000（天工 CMC_FacBench 2500；原版精密装配台 300），建造工作量 12000 保留 -->
       <WorkToBuild>12000</WorkToBuild>
-      <MaxHitPoints>40000</MaxHitPoints>
+      <MaxHitPoints>3000</MaxHitPoints>
       <DeteriorationRate>0</DeteriorationRate>
       <Flammability>0</Flammability>
       <Cleanliness>0</Cleanliness>

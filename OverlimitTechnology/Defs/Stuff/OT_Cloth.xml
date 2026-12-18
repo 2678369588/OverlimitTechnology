@@ -6,23 +6,30 @@
        底子：原版 Cloth（Data/Core/Defs/ThingDefs_Items/Items_Resource_Stuff.xml）
        产物作物：OT_Plant_SuperCotton（原版棉花改，见 Defs/Plants/OT_Plants.xml）
 
-       数值说明（护甲/绝缘这类"比率"不乘 100，乘了会被引擎截断、纯属浪费）：
-         - StuffPower_Armor_Sharp  0.36 → 4.0   （原版最好的恶魔丝 1.32，本布料约 3 倍）
-         - StuffPower_Armor_Blunt  0    → 1.5
-         - StuffPower_Armor_Heat   0.18 → 4.0
-         - StuffPower_Insulation_* 18   → 200   （约 ×11，一件衬衫就够顶极寒）
-         - MaxHitPoints            80   → 8000  （×100；这个值同时是"用它做的装备的
-                                                耐久倍率"，引擎按 /100 归一化）
-         - MarketValue             1.5  → 15    （×10）
-         - DeteriorationRate       4    → 0     （永不风化）
-         - Flammability            1.2  → 0     （不燃）
+       数值说明（2026-12-17 第五十二轮：按作者要求，参照 Milira Faction: Milira Imperium 的
+       零素织物 Milira_NeutroniumFabric：护甲 2.5/2.4/5.0、绝缘 50/50、耐久 10000、
+       statFactors 耐久 ×3、+0.20 精神力恢复；逐项定得略低一档）：
+         - StuffPower_Armor_Sharp  2.4   （零素织物 2.5）
+         - StuffPower_Armor_Blunt  2.3   （零素织物 2.4）
+         - StuffPower_Armor_Heat   4.8   （零素织物 5）
+         - StuffPower_Insulation_* 48    （零素织物 50）
+         - MaxHitPoints            9000  （零素织物 10000；这个值同时是"用它做的装备的
+                                          耐久倍率"，引擎按 /100 归一化）
+         - 不带零素织物的 statFactors 耐久 ×3 与精神力恢复加成；
+           MarketValue 第五十三轮由 15 改为 10（对齐原版顶级织物：原版超织物 9、魔鬼素布 5.5、
+           超细纤维 4、布 1.5；超极布料取略高于超织物的 10）；DeteriorationRate 0（永不风化）、Flammability 0（不燃）保留。
        类别仍是 Fabric，所以原版所有"布料/皮革"衣服、床、沙发都能用它做，
        我们自己的超限衬衫/裤子也在 stuffCategories 里列了 Fabric。
+       2026-12-18 第七十一轮：新增两条来源，可在超限工作台用超限钢加任意布料 / 皮革 / 毛料
+       （人皮与超极布料自身除外）批量纺织，见 Defs/Recipes/OT_Recipes.xml 的
+       OT_WeaveSuperClothx10 与 OT_WeaveSuperClothx100。
+       2026-12-18 第七十二轮：两条配方去掉超限钢，只用纤维；工作量参考原版杂皮
+       （900 工作量产 50 份，即 18 / 份）：x10 = 180，x100 = 1800。
        ============================================================ -->
   <ThingDef ParentName="ResourceBase">
     <defName>OT_Cloth_Super</defName>
     <label>超极布料</label>
-    <description>由超极棉织成的布料。纤维被拉到分子级的极限长度，手感接近一块柔软的冷金属。它不燃烧，不会腐烂，也不怕风化，绝缘与抗切割性能都远超已知的其他织物。
+    <description>由超极棉织成的布料。纤维被拉到分子级的极限长度，手感接近一块柔软的冷金属。它不燃烧，不会腐烂，也不怕风化，绝缘与抗切割性能逼近米莉拉帝国的零素织物，只略低一线。除了种超极棉，也可以在超限工作台上用任意布料、皮革或毛料（人皮与超极布料自身除外）批量纺织出来。
 
 布面是干净的白，折痕深处压着一线很淡的冷光。</description>
     <graphicData>
@@ -32,13 +39,14 @@
       <color>(255,255,255)</color>
     </graphicData>
     <statBases>
-      <StuffPower_Armor_Sharp>4.0</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>1.5</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>4.0</StuffPower_Armor_Heat>
-      <StuffPower_Insulation_Cold>200</StuffPower_Insulation_Cold>
-      <StuffPower_Insulation_Heat>200</StuffPower_Insulation_Heat>
-      <MaxHitPoints>8000</MaxHitPoints>
-      <MarketValue>15</MarketValue>
+      <StuffPower_Armor_Sharp>2.4</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>2.3</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>4.8</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>48</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>48</StuffPower_Insulation_Heat>
+      <MaxHitPoints>9000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：市场价值 15 → 10，对齐原版顶级织物量级（原版超织物 9） -->
+      <MarketValue>10</MarketValue>
       <Mass>0.026</Mass>
       <Flammability>0</Flammability>
       <DeteriorationRate>0</DeteriorationRate>

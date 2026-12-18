@@ -28,11 +28,13 @@
          ③ comps 挂 OT.CompProperties_OTMultishot：周围敌人≥2 时每 0.5 秒
             额外向最多 4 个不同目标各发一发免友伤弹，等效"多点齐射"。
 
-       【数值口径】仍是本 mod 的「有利数值 = 原版同族 ×100」：
-         · 弹伤 = 电荷炮弹 15 ×100 = 1500；EMP 附加 1500
-         · HP = 电荷塔 180 ×100 = 18000
-         · 弹速 / 连发 / 冷却 / 射程按全图火力配置（见弹丸与主炮注释）
-       WorkToBuild 是不利数值，保留原版，不乘 100。
+       【数值口径（2026-12-17 第五十轮·平衡，第五十一轮修正）】
+         · 弹伤 20 + EMP 15（天工 3×3 炮塔弹 24、EMP 炮 90）；旧 1500 + 1500
+         · HP 6000（第五十一轮作者指定；旧 18000、第五十轮 2500）
+         · 9 连发 / 5 tick、冷却 1.0 s、射程 500（全图，第五十一轮恢复旧射程）
+         · 多路齐射：每 1.0 秒最多 2 个额外目标（旧 0.5 秒 4 个）
+         · 成本恢复原值 350 超限钢 + 8 高级零部件（第五十一轮）
+       WorkToBuild 是不利数值，保留原版 15000。
 
        【两条引擎坑（此前日志证实，务必保留规避）】
        ① 不能移动的建筑不要写 <thingCategories>（"not minifiable yet has
@@ -40,10 +42,10 @@
        ② PlaceWorker_ShowTurretRadius 画半径圈、AvoidGrid 用 verb.range+4
           填危险区，两者都会撞 GenRadial ~79.8 格上限 → 本塔不写
           <ai_combatDangerous>true</ai_combatDangerous>，也不用那个 placeWorker。
-          代价：敌方小人不会主动绕开本塔火力区（对全图炮塔本就无意义）。
+          代价：敌方小人不会主动绕开本塔火力区（射程 500 全图的固定炮塔）。
        ============================================================ -->
 
-  <!-- [ 炮塔弹：电荷炮弹外观的百倍子类，父类为抽象模板 BaseBullet ]
+  <!-- [ 炮塔弹：电荷炮弹外观的超限子类，父类为抽象模板 BaseBullet ]
        2026-12-15 修复：此前 ParentName 误写成普通 def「Bullet_ChargeBlasterHeavy」
        （无 Name= 属性，不能当继承父 → 游戏报 Could not find parent node，
        弹丸加载失败 → 炮塔没子弹、打不出伤害）。现改回抽象模板 BaseBullet。
@@ -65,15 +67,15 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>1500</damageAmountBase>
-      <armorPenetrationBase>1.2</armorPenetrationBase>
-      <stoppingPower>2.5</stoppingPower>
-      <speed>500</speed>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>1.0</armorPenetrationBase>
+      <stoppingPower>2.0</stoppingPower>
+      <speed>300</speed>
       <extraDamages>
         <li>
           <def>EMP</def>
-          <amount>1500</amount>
-          <armorPenetration>0.6</armorPenetration>
+          <amount>15</amount>
+          <armorPenetration>0.5</armorPenetration>
         </li>
       </extraDamages>
       <!-- 不产生任何落地脏污/弹壳，三重保险 -->
@@ -88,12 +90,12 @@
 
   <!-- [ 炮塔上的炮：电荷炮塔的那门炮（ChargeBlasterLight 贴图）]
        旧版这里用的是自动加农炮贴图 TurretAutocannon_Top，现按作者要求
-       换成电荷炮塔同款炮身贴图。verb 仍是全图火力配置：
-         50 连发 / 每发 5 tick / 冷却 1.0 s / 射程 500 / 无声波依附。 -->
+       换成电荷炮塔同款炮身贴图。verb 配置（2026-12-17 平衡）：
+         9 连发 / 每发 5 tick / 冷却 1.0 s / 射程 500（全图，第五十一轮恢复）/ 无声波依附。 -->
   <ThingDef ParentName="BaseWeaponTurret">
     <defName>OT_Gun_OverlimitTurret</defName>
     <label>超限炮塔主炮</label>
-    <description>装在超限炮塔底座上的主炮，炮身取自自动电荷炮塔。供弹与冷却经过重构，一次能连吐五十发带电弹体，也不需要更换炮管。炮口泛着冷白的光，出膛的是不落地、不留壳的纯能量弹。</description>
+    <description>装在超限炮塔底座上的主炮，炮身取自自动电荷炮塔。供弹与冷却经过重构，一次能连吐九发带电弹体，也不需要更换炮管。炮口泛着冷白的光，出膛的是不落地、不留壳的纯能量弹。</description>
     <graphicData>
       <texPath>Things/OT/Weapons/OT_TurretGun</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -104,8 +106,8 @@
       <AccuracyShort>1</AccuracyShort>
       <AccuracyMedium>1</AccuracyMedium>
       <AccuracyLong>1</AccuracyLong>
-      <!-- 2026-12-15 防群改造：冷却 1.0→0.5，换目标更快 -->
-      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+      <!-- 2026-12-17 平衡：冷却回到 1.0（旧 0.5 过快） -->
+      <RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
       <DeteriorationRate>0</DeteriorationRate>
       <Mass>40</Mass>
       <Flammability>0</Flammability>
@@ -117,8 +119,8 @@
         <warmupTime>0</warmupTime>
         <minRange>0</minRange>
         <range>500</range>
-        <!-- 2026-12-15 防群改造：50→9 连发。原 50 发全锁一个目标、约 4 秒不能换目标，
-             群敌围塔时严重浪费；9 发既能秒杀单体又快速回到 re-target。 -->
+        <!-- 2026-12-15 防群改造：50→9 连发，快速回到 re-target。
+             2026-12-17 第五十一轮：射程恢复 500（全图）。 -->
         <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
         <burstShotCount>9</burstShotCount>
         <soundCast>Shot_ChargeBlaster</soundCast>
@@ -166,10 +168,19 @@
     <fillPercent>0.5</fillPercent>
     <hasTooltip>true</hasTooltip>
     <tickerType>Normal</tickerType>
+    <!-- 2026-12-16 作者要求：超限建筑可卸载/重新安装（Minifiable = minifiedDef != null） -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <!-- 2026-12-16 第二轮：游戏实跑 Config error "is minifiable but not in any thing category"。
+         可卸载炮塔必须归属物品分类，原版炮塔归 BuildingsSecurity。 -->
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
     <canOverlapZones>false</canOverlapZones>
     <statBases>
-      <!-- 180（原版电荷炮塔）×100；WorkToBuild 15000 为不利数值，保持原版 -->
-      <MaxHitPoints>18000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 1800（原版自动炮塔 1271、狙击炮塔 1446；旧自动折算 22,654） -->
+      <MarketValue>1800</MarketValue>
+      <!-- 2026-12-17 第五十一轮：作者指定 HP 6000（旧 18000、第五十轮 2500）；WorkToBuild 15000 保留 -->
+      <MaxHitPoints>6000</MaxHitPoints>
       <WorkToBuild>15000</WorkToBuild>
       <Flammability>0</Flammability>
       <DeteriorationRate>0</DeteriorationRate>
@@ -191,15 +202,15 @@
     <comps>
       <li Class="CompProperties_Forbiddable"/>
       <li Class="CompProperties_Flickable"/>
-      <!-- 2026-12-15 新增：多路齐射。周围敌人≥2 时额外向多个目标发射免友伤电荷弹，
+      <!-- 2026-12-15 新增：多路齐射。2026-12-17 平衡：每轮 4→2 个目标、周期 0.5→1.0 秒（见 CompOTMultishot.cs）。
            解决群敌围塔时 burst 锁单目标导致的防卫失效。不生成实体，无占位冲突。 -->
       <li Class="OT.CompProperties_OTMultishot"/>
     </comps>
     <building>
       <combatPower>300</combatPower>
       <turretGunDef>OT_Gun_OverlimitTurret</turretGunDef>
-      <!-- 连发间冷却 1.0→0.5，配合 9 连发快速换目标 -->
-      <turretBurstCooldownTime>0.5</turretBurstCooldownTime>
+      <!-- 2026-12-17 平衡：连发间冷却回到 1.0（旧 0.5） -->
+      <turretBurstCooldownTime>1.0</turretBurstCooldownTime>
       <!-- 炮顶绘制相对原版电荷塔 1.75 放大到 3.5 -->
       <turretTopDrawSize>3.5</turretTopDrawSize>
       <turretTopOffset>(0, 0.05)</turretTopOffset>

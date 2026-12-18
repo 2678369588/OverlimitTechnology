@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       熵提机 OT_EntropyExtractor（2026-12-17 第六十五轮新增）
+       作者要求：参考 Mines 2.0 获取矿物的机制（矿洞功能）做一个「熵提机」；
+                 描述写明「通过增加宇宙的熵来实现能量利用，通过能质转化的原理，将能量变为物质提取出来」；
+                 外观与「宇宙面更换」功能仿照次元收纳器（两套四方向贴图 + 切换按钮 + 发光）。
+
+       · 玩法（与 Mines 2.0 的矿洞同一套原版机制）：
+         - thingClass=OT.Building_OTEntropyExtractor : Building_WorkTable，走原版订单页签 ITab_Bills；
+         - 订单由 Source/OT_EntropyRecipes.cs 在 [StaticConstructorOnStartup] 时按全游戏「可开采资源矿岩」
+           动态生成（每块矿岩一条 RecipeDef，同一产物只留一条，产量=矿岩 mineableYield，
+           工作量=max(1,ceil(矿岩基础耐久/80))×60 tick，采矿技能 / MiningSpeed / MiningYield /
+           EffecterDefOf.Mine / PickHit——与 Mines 2.0 的公式与口径一致）；
+         - 订单不需要任何原料，也不要求地图上真有该矿床（能量→物质）；
+         - Defs/WorkGivers/OT_WorkGivers.xml 里新增 DoBills 工作类型 Mining 的 OT_DoBillsEntropyExtractor。
+       · 外观（仿照第六十轮次元收纳器）：
+         - 两套四方向贴图（256×256 透明底）：常态金属顶面 Things/OT/Buildings/OT_EntropyExtractor_{north,east,south,west}.png
+           （走 def.graphicData 的同名 Graphic_Multi）；宇宙面 OT_EntropyExtractorCosmos_{...}.png
+           （ThingClass 缓存的 Graphic_Multi）；
+         - thingClass 实现 IThingGlower + CompGlower（无电力需求）：手动按钮「切换宇宙面（发光）」切换并
+           存档（OT_cosmicMode）；有殖民者在此作业时自动展开宇宙面并发光，停手后自动落回金属面；
+         - rotatable=true，建造时可旋转，四方向贴图随朝向切换。
+       · 数值：占地 2×2，耐久 2000，WorkToBuild 6000，显式市场价值 2000，质量 30，
+         造价 250 超限钢 + 8 高级零部件，不耗电不耗燃料，完成 OT_OverlimitTech 解锁。
+       · 2026-12-17 第六十六轮（作者反馈修复）：
+         - 可连接工具柜：comps 增加 CompProperties_AffectedByFacilities，白名单
+           ToolCabinet + OT_ToolCabinet（与超限工作台一致），placeWorkers 补
+           PlaceWorker_ShowFacilitiesConnections；作业速度 = 殖民者 MiningSpeed ×
+           机台系数 WorkTableWorkSpeedFactor（超限工具柜 +500%，每台熵提机最多 1 个；原版工具柜 +6%）；
+         - 南北贴图对调：OT_EntropyExtractor_{north,south}.png 与
+           OT_EntropyExtractorCosmos_{north,south}.png 互换（原先 north/south 朝向反了）。
+       ============================================================ -->
+  <ThingDef ParentName="BenchBase">
+    <defName>OT_EntropyExtractor</defName>
+    <label>熵提机</label>
+    <description>通过增加宇宙的熵来实现能量利用，通过能质转化的原理，将能量变为物质提取出来。它的作业方式如同一座矿洞：在「订单」页签里下达提取某种矿物的订单后，殖民者会站到机台前，以采矿技能把熵增中释放的能量一步步凝结成对应的矿物：钢铁、玻璃钢、白银、黄金、铀、翡翠、零部件，以及超限钢和其他模组加入的矿脉产物，都会自动出现在订单列表里。提取不需要任何原料，也不要求地图上真有对应矿床；每批产量与手挖一格矿相同，所需工时按原矿的硬度折算。
+
+常态下顶面是冷白金属面板，带青蓝发光边条与中央同心圆核心；点「切换宇宙面（发光）」按钮，或有殖民者正在作业时，顶面会切换成黑洞漩涡星系面板并放出青蓝色辉光；停手后自动落回金属面。建造时可旋转，四个朝向各有一张贴图。机台旁可以像其它工作台一样连接工具柜：超限工具柜提供 +500% 工作台速度系数（每台熵提机最多连接 1 个），原版工具柜 +6%。
+
+完成“超限技术”研究后即可建造：250 超限钢 + 8 高级零部件，耐久 2000，不耗电也不耗燃料。</description>
+    <thingClass>OT.Building_OTEntropyExtractor</thingClass>
+    <graphicData>
+      <!-- 常态金属顶面：四方向贴图（_north/_east/_south/_west）随 rotatable 转向；
+           宇宙面由 Building_OTEntropyExtractor.cs 缓存在 Things/OT/Buildings/OT_EntropyExtractorCosmos。 -->
+      <texPath>Things/OT/Buildings/OT_EntropyExtractor</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2.4,2.4)</drawSize>
+      <color>(255,255,255)</color>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <!-- 建造时可旋转，四方向各一张贴图 -->
+    <rotatable>true</rotatable>
+    <!-- 作业自动切换宇宙面/停手落回金属面需要 Tick（ThingWithComps.Tick 在 tickerType=Normal 时驱动） -->
+    <tickerType>Normal</tickerType>
+    <size>(2,2)</size>
+    <statBases>
+      <!-- 显式市场价值 2000（第五十三轮原版量级口径：介于炮塔 1800 与顶级物品之间） -->
+      <MarketValue>2000</MarketValue>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>30</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <OT_Plasteel100x>250</OT_Plasteel100x>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.6</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <!-- 交互位照抄原版 3×2 / 5×2 工作台（如精密装配台、生物燃料精炼器）的 (0,0,-1) 写法 -->
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <!-- BenchBase 默认 noRightClickDraftAttack=true，覆盖为 false 允许右键交互（同超限工作台） -->
+    <noRightClickDraftAttack>false</noRightClickDraftAttack>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.2</staticSunShadowHeight>
+    <building>
+      <!-- 无电力组件；照超限工作台写 1，确保订单可用性判定永远通过 -->
+      <unpoweredWorkTableWorkSpeedFactor>1</unpoweredWorkTableWorkSpeedFactor>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <!-- 宇宙面发光组件：无电力需求，亮灭由 ThingClass 的 IThingGlower.ShouldBeLitNow() 驱动
+           （cosmicMode 手动开关 或 正在作业）。颜色与半径同次元收纳器。 -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(120,200,235,0)</glowColor>
+      </li>
+      <!-- 2026-12-17 第六十六轮：可连接工具柜。设施白名单按 def 精确匹配（与超限工作台一致）；
+           原版 Toils_Recipe 每 tick 的工作速度 = 殖民者 MiningSpeed × 机台 WorkTableWorkSpeedFactor
+           （订单 workTableSpeedStat 默认即 StatDefOf.WorkTableWorkSpeedFactor；超限工具柜偏移 5 → 系数 6.0）。 -->
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+          <li>OT_ToolCabinet</li>
+        </linkableFacilities>
+      </li>
+    </comps>
+    <designationCategory>OT_Overlimit</designationCategory>
+    <uiOrder>2524</uiOrder>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <!-- BenchBase 已带 PlaceWorker_ReportWorkSpeedPenalties；第六十六轮补设施连线显示 -->
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>OT_OverlimitTech</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

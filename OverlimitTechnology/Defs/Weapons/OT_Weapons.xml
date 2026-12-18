@@ -3,12 +3,14 @@
 
   <!-- ============================================================
        超限子弹：OT_Bullet_OverlimitCharge
-       以原版抽象模板 BaseBullet 为父类，×100 伤害，附加 EMP。
+       以原版抽象模板 BaseBullet 为父类，附加 EMP。
+       【2026-12-17 第五十轮·平衡】不再 ×100，改为与天工铸造（CeleTech MKIII）顶级武器同档：
+         单发 15 伤害 + 10 EMP、AP 1.0、停止力 2.0、弹速 250（旧 3000 / 3000 / 1.2 / 500）。
        2026-12-15 修复：此前误把 ParentName 写成普通 def「Bullet_ChargeLance」
        （它没有 Name= 属性，不能当继承父，游戏报 "Could not find parent node"，
        三个子弹全部加载失败 → 没子弹、打不出伤害）。现改回抽象模板 BaseBullet。
-       电荷弹的"外观 + 不抛壳"靠子类自己写全：贴图 ChargeLanceShot、
-       shader TransparentPostLight、filthChance/filthCount=0，效果与继承电荷弹一致。
+       电荷弹的"外观 + 不抛壳"靠子类自己写全：shader TransparentPostLight、
+       filthChance/filthCount=0，效果与继承电荷弹一致。
        主伤害 Bullet，附加 EMP（可瘫痪机械与电力设备）。
        ============================================================ -->
   <ThingDef ParentName="BaseBullet">
@@ -22,22 +24,20 @@
       <shaderType>TransparentPostLight</shaderType>
       <drawSize>1.5</drawSize>
     </graphicData>
-    <!-- 数值按原版 Bullet_ChargeLance(30) ×100 = 3000；EMP 附加伤害同为 3000。
-         穿透/停止力是 0~1 比率，不乘 100（乘了会被引擎按 1 截断、纯属浪费），
-         但可以按"极致"直接给到接近上限：穿透 1.2（几乎无视护甲）、停止力 2.5。
-         速度是机制参数：射程 500 格若仍用原版 120，弹道要飞 4 秒以上，
-         目标走开就白打 —— 这里提到 500，全图飞行压到 1 秒内。 -->
+    <!-- 2026-12-17 平衡：单发 15 伤害 + 10 EMP（天工顶级步枪/机枪 11~20 伤害、玄冥 EMP 15），
+         AP 1.0（天工重机枪 1.0~1.24）、停止力 2.0、弹速 250。
+         旧值 3000 伤害 / 3000 EMP / AP 1.2 / 速度 500 已全部下调。 -->
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>3000</damageAmountBase>
-      <armorPenetrationBase>1.2</armorPenetrationBase>
-      <stoppingPower>2.5</stoppingPower>
-      <speed>500</speed>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>1.0</armorPenetrationBase>
+      <stoppingPower>2.0</stoppingPower>
+      <speed>250</speed>
       <extraDamages>
         <li>
           <def>EMP</def>
-          <amount>3000</amount>
-          <armorPenetration>0.6</armorPenetration>
+          <amount>10</amount>
+          <armorPenetration>0.5</armorPenetration>
         </li>
       </extraDamages>
       <!-- 不落地、不抛壳（原版电荷弹本就无 filth，这里显式锁定） -->
@@ -47,14 +47,16 @@
   </ThingDef>
 
   <!-- ============================================================
-       超限之枪 OT_Gun_Overlimit —— 电荷标枪的百倍连发版
+       超限之枪 OT_Gun_Overlimit —— 电荷标枪的超限连发版
        底子：电荷标枪（Gun_ChargeLance）：高速、大停止力、稳定弹道
-         - 弹伤害 30 → 3000（×100），附 EMP 3000
-         - 全图射程：range 32.9 → 500（覆盖任意尺寸地图对角线；RimWorld 范围无硬上限）
-         - 连发：burstShotCount 30 / ticksBetweenBurstShots 5
-         - 预热 0.5 / 冷却 0.7（作者指定，2026-12-14）
-         - 精准度取高值 0.88~0.92（比率型数值无法 ×100）
-       WorkToMake 是不利数值，保留原版电荷标枪的 60000，不乘 100。
+         【2026-12-17 第五十轮·平衡】对齐天工铸造顶级步枪/机枪后定为：
+         - 弹伤害 15 + EMP 10（旧 3000 / 3000）
+         - 连发：burstShotCount 30 / ticksBetweenBurstShots 5（保留）
+         - 预热 0.8 / 冷却 1.2（旧 0.5 / 0.7；天工同档冷却 1.3~2.4）
+         - 精准 2026-12-17 第六十一轮按作者要求恢复全满 1.0 / 1.0 / 1.0 / 1.0
+         【2026-12-17 第五十一轮】按作者要求：射程恢复 500（全图）、成本恢复 120 超限钢 + 6 高级零部件；
+         另将耐久由 1,000,000 下调为 300（原版武器 100 的 3 倍）。
+       WorkToMake 是不利数值，保留原版电荷标枪的 60000，不放大。
        贴图：2026-12-14 作者第二次指定 —— 改用「电荷冲击炮」的武器图
              （Things/Item/Equipment/WeaponRanged/ChargeBlasterLight，
               也就是电荷冲击炮塔底座上架的那门炮的贴图），不再用电荷标枪。
@@ -62,9 +64,9 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>OT_Gun_Overlimit</defName>
     <label>超限之枪“贯雷”</label>
-    <description>以电荷标枪为底、经百倍核心重铸的连发长枪。加速导轨被拉长到极限，扣下扳机能连续射出三十发带电弹体，射程覆盖整张地图；每一发命中还会附带 EMP 冲击，顺着伤口灌进机械与电网。
+    <description>以电荷标枪为底、经超限核心重铸的连发长枪。加速导轨被拉长到极限，扣下扳机能连续射出三十发带电弹体，射程覆盖整张地图；每一发命中还会附带 EMP 冲击，顺着伤口灌进机械与电网。
 
-磁轨用超限钢重铸，放电时的形变几乎为零。弹体每一发都被加速到大气电离的临界速度；百倍核心把供能循环压缩到极短，复装时间几乎可以忽略，所以三十发之间几乎不留间隙。弹体沿途电离空气，在身前铺出一条低阻通道，空气阻力改不动它的弹道，射程因此能拉到地图另一端。
+磁轨用超限钢重铸，放电时的形变几乎为零。弹体每一发都被加速到大气电离的临界速度；超限核心把供能循环压缩到极短，复装时间几乎可以忽略，所以三十发之间几乎不留间隙。弹体沿途电离空气，在身前铺出一条低阻通道，空气阻力改不动它的弹道，射程因此能拉到地图另一端。
 
 枪身取自电荷冲击炮那种宽厚的蓄能炮体，通体是抛光的银白合金，散热槽内侧透出极淡的冷光。</description>
     <graphicData>
@@ -91,25 +93,25 @@
     <thingSetMakerTags>
       <li>RewardStandardQualitySuper</li>
     </thingSetMakerTags>
-    <!-- WorkToMake 是"越大越难造"的不利数值，保留原版电荷标枪的 60000，不乘 100。 -->
+    <!-- WorkToMake 是"越大越难造"的不利数值，保留原版电荷标枪的 60000，不放大。 -->
     <statBases>
-      <!-- 2026-12-14 作者要求：武器去掉耐久、永不损坏。
-           做法不是 useHitPoints=false（Thing.TakeDamage 里根本不检查这个开关，
-           关掉只会让耐久显示错乱），而是把 MaxHitPoints 拉到极大，
-           再把 DeteriorationRate 归零（否则丢在室外会被风化磨掉）。 -->
-      <MaxHitPoints>1000000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 1500（原版电荷步枪 1012、电荷长矛 1356、加特林 1160；旧自动折算 8616） -->
+      <MarketValue>1500</MarketValue>
+      <!-- 2026-12-17 第五十一轮·平衡：耐久 1,000,000 → 300（原版武器 100 的 3 倍）。
+           不写 useHitPoints=false（Thing.TakeDamage 里根本不检查这个开关，
+           关掉只会让耐久显示错乱）；DeteriorationRate 归零保留（不风化）。 -->
+      <MaxHitPoints>300</MaxHitPoints>
       <DeteriorationRate>0</DeteriorationRate>
       <WorkToMake>60000</WorkToMake>
       <Mass>8</Mass>
+      <!-- 2026-12-17 第六十一轮：按作者要求，全部武器的近/短/中/远精度一律拉满 1.0（100%）。 -->
       <AccuracyTouch>1</AccuracyTouch>
       <AccuracyShort>1</AccuracyShort>
       <AccuracyMedium>1</AccuracyMedium>
       <AccuracyLong>1</AccuracyLong>
-      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
     </statBases>
-    <!-- 2026-12-14 成本重设（原版电荷标枪 60 玻璃钢 + 3 高级零部件）：
-         本枪是 30 连发 + 全图射程，取 2 倍量级。高级零部件是这条科技线上最贵的资源，
-         各件装备之间按强度拉开差距，不再动辄几百个。 -->
+    <!-- 2026-12-17 第五十一轮：按作者要求恢复原成本 120 超限钢 + 6 高级零部件。 -->
     <costList>
       <OT_Plasteel100x>120</OT_Plasteel100x>
       <ComponentSpacer>6</ComponentSpacer>
@@ -119,7 +121,7 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>OT_Bullet_OverlimitCharge</defaultProjectile>
-        <warmupTime>0.5</warmupTime>
+        <warmupTime>0.8</warmupTime>
         <range>500</range>
         <burstShotCount>30</burstShotCount>
         <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
@@ -143,7 +145,7 @@
           <li>Blunt</li>
           <li>Poke</li>
         </capacities>
-        <power>900</power>
+        <power>12</power>
         <cooldownTime>2</cooldownTime>
       </li>
     </tools>
@@ -151,14 +153,15 @@
 
   <!-- ============================================================
        超限加农炮弹 OT_Bullet_OverlimitCannon
-       手持「超限加农炮」专用的一发重弹。
-       【2026-12-14 作者定值】单发 20000 伤害 × 5 连发 = 总理论伤害 100000，
-       与超限之枪的 3000 × 30 = 90000 对齐（略高，因为炮的连发少、容错低）。
-       · 主伤害 20000
-       · EMP 5000（电荷属性，附带而非主伤）
+       手持「引雷者」标准模式专用的一发重弹。
+       【2026-12-17 第五十轮·平衡】对齐天工铸造重武器（重机枪 19~24、狙击 24~32、
+         重火箭 200~300、电磁炮 90~180）后定为：
+       · 主伤害 100（旧 20000）× 5 连发 = 每轮 500
+       · EMP 60（旧 5000，电荷属性，附带而非主伤）
+       · AP 1.5、停止力 2.0、弹速 250（旧 500）
        · thingClass = OT.Projectile_OverlimitCannon：
-         命中敌对生物且对方没死时，按「装填/冷却」的节奏追加数道落雷
-         （见 Source/Projectile_OverlimitCannon.cs + MapComponent_OTLightning.cs）
+         命中敌对生物且对方没死时，按「装填/冷却」的节奏追加 5 道落雷，
+         每道 75 伤害（见 Source/Projectile_OverlimitCannon.cs + MapComponent_OTLightning.cs）
        · 仍继承 Projectile_NoFriendlyFire，不会误伤自己人
        弹丸父类 2026-12-15 由 Bullet_ChargeLance 改回 BaseBullet（原因同上：
        普通 def 不能当 ParentName），电荷弹外观与 filth=0 由子类写全保留。
@@ -178,15 +181,15 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>20000</damageAmountBase>
+      <damageAmountBase>100</damageAmountBase>
       <armorPenetrationBase>1.5</armorPenetrationBase>
-      <stoppingPower>2.5</stoppingPower>
-      <speed>500</speed>
+      <stoppingPower>2.0</stoppingPower>
+      <speed>250</speed>
       <extraDamages>
         <li>
           <def>EMP</def>
-          <amount>5000</amount>
-          <armorPenetration>0.6</armorPenetration>
+          <amount>60</amount>
+          <armorPenetration>0.5</armorPenetration>
         </li>
       </extraDamages>
       <!-- 不落地、不抛壳 -->
@@ -214,15 +217,15 @@
     </graphicData>
     <projectile>
       <damageDef>Bullet</damageDef>
-      <damageAmountBase>3000</damageAmountBase>
-      <armorPenetrationBase>1.2</armorPenetrationBase>
-      <stoppingPower>2.5</stoppingPower>
-      <speed>500</speed>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>1.0</armorPenetrationBase>
+      <stoppingPower>2.0</stoppingPower>
+      <speed>250</speed>
       <extraDamages>
         <li>
           <def>EMP</def>
-          <amount>3000</amount>
-          <armorPenetration>0.6</armorPenetration>
+          <amount>10</amount>
+          <armorPenetration>0.5</armorPenetration>
         </li>
       </extraDamages>
       <!-- 不落地、不抛壳 -->
@@ -232,22 +235,60 @@
   </ThingDef>
 
   <!-- ============================================================
+       血肉弥撒·帝王业火炮弹 OT_Bullet_FleshMassHellsphere（2026-12-16 新增）
+       血肉弥撒“帝王业火炮”模式专用弹丸，逐项照搬原版炼狱魔王的
+       Bullet_HellsphereCannonGun：Vaporize 气化伤害（800，100% 穿甲）、
+       爆炸半径 4.9、弹速 75、屏幕震动 1.5、BlastMark 痕迹并引燃周围。
+       thingClass 用 OT.Projectile_OTFleshMassHellsphere：爆炸参数与原版一致，
+       只把玩家派系的己方小人/动物/机械体放进 ignoredThings，实现本 mod 一贯的免友伤。
+       外观沿用原版 HellsphereCannon 炮弹贴图与 MoteGlow 着色。
+       ============================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_FleshMassHellsphere</defName>
+    <label>帝王业火炮弹</label>
+    <thingClass>OT.Projectile_OTFleshMassHellsphere</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/HellsphereCannon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.5, 3)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Vaporize</damageDef>
+      <speed>75</speed>
+      <explosionRadius>4.9</explosionRadius>
+      <screenShakeFactor>1.5</screenShakeFactor>
+      <filth>Filth_BlastMark</filth>
+      <filthCount>1</filthCount>
+      <explosionSpawnsSingleFilth>true</explosionSpawnsSingleFilth>
+    </projectile>
+  </ThingDef>
+
+  <!-- ============================================================
        超限之剑 OT_MeleeWeapon_OverlimitSword
-       基于长剑（MeleeWeapon_LongSword），各数值 ×100，附加 EMP 伤害。
+       基于长剑（MeleeWeapon_LongSword，power 9 / 23 / 23）。
+       【2026-12-17 第五十轮·平衡】power 改为 80 / 150 / 130（约原版 3.5~6.5 倍；
+         天工顶级近战 EMPSword power 54×2），冷却保留 2 / 2.6 / 2.6；
+         2026-12-17 第五十一轮：按作者要求恢复原成本 100 超限钢 + 3 高级零部件；耐久 1,000,000 → 300。
        ============================================================ -->
   <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
     <defName>OT_MeleeWeapon_OverlimitSword</defName>
     <label>超限之剑“冷光”</label>
-    <description>以超限钢锻成的长剑，各项数值都是普通长剑的一百倍。剑身没有一丝杂色，刃脊上有一线极淡的冷光。它不带任何附加效果，单凭一百倍的斩击就能把任何装甲连同里面的人一起切开。
+    <description>以超限钢锻成的长剑，各项数值是普通长剑的数倍。剑身没有一丝杂色，刃脊上有一线极淡的冷光。它不带任何附加效果，单凭这份远超凡铁的斩击就能劈开最厚重的装甲。
 
 超限钢的晶格在重结晶时被压得没有缺陷，刃口薄到只有几层原子。挥砍时刃身不发生形变，力量全部沿刃线挤进目标的分子键里。刃脊的冷光是规则晶格在常温应力下产生的荧光，与涂层无关。
 
-长剑原本是国王的古老武器，百倍核心把它重铸成了现在这样。</description>
+长剑原本是国王的古老武器，超限核心把它重铸成了现在这样。</description>
     <possessionCount>1</possessionCount>
     <graphicData>
       <texPath>Things/OT/Weapons/OT_Sword</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <color>(255,255,255)</color>
+      <!-- 2026-12-16 第二轮：ignoreThingDrawColor 单独用挡不住材料染色
+           （该旗标只管 GraphicColoredFor，材料色还会从别的着色路径进来），
+           故按作者要求改走原版"敲击兽角"的路子：整把剑不再是可锻造材料物品。
+           材料来源被彻底移除后 DrawColor 恒为纯白，剑身永远就是这张贴图的原貌。 -->
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
       <!-- 2026-12-16 作者要求：三种枪 + 超限之剑 drawSize 统一改为 2.0 -->
       <drawSize>2.0</drawSize>
     </graphicData>
@@ -257,28 +298,30 @@
     <weaponTags Inherit="False">
       <li>OT_OverlimitMechMelee</li>
     </weaponTags>
-    <!-- 原版长剑 costStuffCount 50；本剑 power ×100，取 200；
-         2026-12-16 作者要求：在原本配方基础上再追加 50 超限钢 + 3 高级零部件（自动配方会合并 costList） -->
-    <costStuffCount>200</costStuffCount>
+    <!-- 2026-12-16 第二轮：作者要求去掉"用其他材料 ×200"这项通用材料消耗（原 costStuffCount 200）。
+         改成敲击兽角那种"固定配方"武器：不再吃 Metallic 通用材料，只留下面的固定成本。 -->
     <costList>
-      <OT_Plasteel100x>50</OT_Plasteel100x>
+      <OT_Plasteel100x>100</OT_Plasteel100x>
       <ComponentSpacer>3</ComponentSpacer>
     </costList>
     <thingSetMakerTags><li>RewardStandardQualitySuper</li></thingSetMakerTags>
-    <!-- WorkToMake 为不利数值，保留原版 18000；power 为有利数值已 ×100。
+    <!-- WorkToMake 为不利数值，保留原版 18000；power 为 2026-12-17 平衡后的数值。
          cooldownTime 保持原版（越短越好，不放大）。 -->
     <statBases>
-      <!-- 同超限之枪：耐久拉满、不风化 -->
-      <MaxHitPoints>1000000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 2000（原版顶级近战 单分子剑 / 等离子剑 / 雷电锤 2000；旧自动折算 6665） -->
+      <MarketValue>2000</MarketValue>
+      <!-- 同超限之枪：耐久 300（第五十一轮由 1,000,000 下调）、不风化 -->
+      <MaxHitPoints>300</MaxHitPoints>
       <DeteriorationRate>0</DeteriorationRate>
       <WorkToMake>18000</WorkToMake>
       <Mass>2</Mass>
     </statBases>
     <relicChance>2</relicChance>
     <equippedAngleOffset>-65</equippedAngleOffset>
-    <stuffCategories>
-      <li>Metallic</li>
-    </stuffCategories>
+    <!-- 2026-12-16 第二轮：清空继承来的 Metallic 材料类别（原版 ResourceVerbBase/武器基类不带，
+         但显式写 Inherit="False" 空节点最稳）。没有 stuffCategories + 没有 costStuffCount
+         = 固定配方物品，和原版敲击兽角同机制，材料再也无法给它上色。 -->
+    <stuffCategories Inherit="False" />
     <recipeMaker>
       <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
       <skillRequirements Inherit="False" />
@@ -293,7 +336,7 @@
         <capacities>
           <li>Blunt</li>
         </capacities>
-        <power>900</power>
+        <power>80</power>
         <cooldownTime>2</cooldownTime>
       </li>
       <li>
@@ -301,7 +344,7 @@
         <capacities>
           <li>Stab</li>
         </capacities>
-        <power>2300</power>
+        <power>150</power>
         <cooldownTime>2.6</cooldownTime>
       </li>
       <li>
@@ -309,7 +352,7 @@
         <capacities>
           <li>Cut</li>
         </capacities>
-        <power>1900</power>
+        <power>130</power>
         <cooldownTime>2.6</cooldownTime>
       </li>
     </tools>
@@ -322,12 +365,21 @@
 
        · 贴图：Things/Building/Security/TurretAutocannon_Top
          （原版加农炮塔顶上的炮身；作为手持武器会把 sprite 整体缩到 1.4 倍绘制）
-       · 弹：OT_Bullet_OverlimitCannon（20000 伤害 + 5000 EMP，
+       · 弹：OT_Bullet_OverlimitCannon（100 伤害 + 60 EMP，
          走 OT.Projectile_NoFriendlyFire，不会误伤自己人）
-       · 手感：5 连发、每发间隔 0.2 s、预热 1.2 s、冷却 3 s、射程 500（全图）
-       · 精准 0.95（比率型数值不能 ×100）
-       · 耐久同其它超限武器：MaxHitPoints 拉满 + 不风化
+       · 手感：5 连发、每发间隔 0.2 s、预热 1.2 s、冷却 3 s、射程 500（全图；2026-12-17 第五十一轮恢复）
+       · 精准 2026-12-17 第六十一轮按作者要求拉满 1.0（100%）
+       · 耐久同其它超限武器：MaxHitPoints 300 + 不风化（第五十一轮由 1,000,000 下调）
        · 唯一产地：超限工作台（recipeUsers 只列 OT_Workbench）
+       2026-12-16 新增第二模式「雷暴」（作者要求：不间断射击、固定 1 点真实伤害、
+         无视目标承伤系数直接从 HP 扣、射击过程中不断落雷并优化性能）：
+         · comps 挂 OT.CompProperties_OTThunderCaller 保存模式、提供切换按钮；
+         · Verb 0 换成 OT.Verb_OTThunderStandard（仅标准模式可用，数值/弹丸完全照旧）；
+         · Verb 1 是 OT.Verb_OTThunderStorm：预热 0、冷却由 Harmony 压到 2 tick（第五十二轮恢复；第五十一轮曾为 6 tick），
+           每发不走弹丸与伤害管线，直接由 OT.OTTrueDamage 给目标加 1 点真实损伤
+           （OT_TrueDamage hediff 累计计数，绕过护甲/护盾/承伤系数/一切加成），
+           并通知 MapComponent_OTLightning 以 12 tick 节流投放轻量落雷
+           （WeatherEvent_OTStormBolt：无爆炸、无引燃、每秒最多约 5 道，雷声 1.2 秒一次）。
        ============================================================ -->
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>OT_Gun_OverlimitCannon</defName>
@@ -335,6 +387,8 @@
     <description>从自动加农炮塔上拆下来、加装握把和供弹机构的超限重炮。它原本固定在底座上，对着整片战场倾泻火力；现在被交到一个人手里，五发带电重弹不到一秒就能全部出膛，足以把一辆运兵车连同里面的人一起抹掉。
 
 电荷弹命中活体后，残余电荷会把目标变成高电位体，同时电离周围的空气，建立一条低电阻的电离通道。局部场强越过空气的击穿阈值时，云层与大地之间积蓄的静电就沿通道向下泄放，天空落下一道道看得见的雷，追着目标劈。目标当场死亡的话，电荷失去寄主，雷也就不再落下；能引来几道，看弹体留下的电位和装填间隔的节奏。
+
+这把炮有两种模式，可随时切换。标准模式下它是原本的五连发重炮；切到“雷暴”模式后，预热与装填停顿全部消失，它会不间断地连续倾泻电流。每一发只造成固定 1 点真实伤害，不受任何伤害加成，也无视护甲、护盾与目标的承伤系数，直接从生命值里扣。射击不停，天空的雷就不会停：一道道落雷会追着目标周围的敌人往下劈，攻击墙体等建筑时则直接劈在被攻击的那一格上；每道同样只扣 1 点真实伤害，却不会点燃地面、也不会波及任何人。为照顾光敏人群，雷暴模式去掉了所有枪口闪光、电光、发光与亮度渐变，只保留闪电本身。
 
 炮身是冷白色的厚壁合金，散热槽里透出一线几乎看不出的冷光。扛着它走路会很慢。</description>
     <graphicData>
@@ -350,28 +404,30 @@
       <li>LongShots</li>
     </weaponClasses>
     <statBases>
-      <MaxHitPoints>1000000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 2000（原版顶级重武器 1000～2000；旧自动折算 6524） -->
+      <MarketValue>2000</MarketValue>
+      <MaxHitPoints>300</MaxHitPoints>
       <DeteriorationRate>0</DeteriorationRate>
       <!-- WorkToMake 是不利数值，不放大；比超限之枪更贵是因为炮体更大 -->
       <WorkToMake>90000</WorkToMake>
       <Mass>20</Mass>
       <Flammability>0</Flammability>
-      <AccuracyTouch>0.95</AccuracyTouch>
-      <AccuracyShort>0.95</AccuracyShort>
-      <AccuracyMedium>0.95</AccuracyMedium>
-      <AccuracyLong>0.95</AccuracyLong>
+      <!-- 2026-12-17 第六十一轮：精度拉满 1.0（100%）。 -->
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
       <RangedWeapon_Cooldown>3.0</RangedWeapon_Cooldown>
     </statBases>
-    <!-- 成本必须低于超限之枪（枪：120 钢 + 6 高级）。本炮 5 连发、射程同为全图，
-         但总输出与通用性都弱于枪；参照原版加农炮塔（350 钢 + 40 玻璃钢 + 6 工业零部件）
-         折回：90 + 4。 -->
+    <!-- 2026-12-17 第五十一轮：按作者要求恢复原成本 90 超限钢 + 4 高级零部件。 -->
     <costList>
       <OT_Plasteel100x>90</OT_Plasteel100x>
       <ComponentSpacer>4</ComponentSpacer>
     </costList>
     <verbs>
       <li>
-        <verbClass>Verb_Shoot</verbClass>
+        <!-- 标准模式 Verb：数值 / 弹丸 / 音效与原版完全一致，仅多一层“当前必须为标准模式”的开关 -->
+        <verbClass>OT.Verb_OTThunderStandard</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>OT_Bullet_OverlimitCannon</defaultProjectile>
         <warmupTime>1.2</warmupTime>
@@ -383,6 +439,21 @@
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>12</muzzleFlashScale>
       </li>
+      <li>
+        <!-- 雷暴模式 Verb：warmupTime=0、无 soundCast（引擎会每发都放，改由 Verb 内限流播放）、
+             muzzleFlashScale=0（雷暴模式不再产生任何枪口闪光/电光/发光，只保留落雷的闪电图形）；defaultProjectile 只是为了
+             满足原版 Verb_LaunchProjectile.Available() 的 Projectile != null 检查，实际不发射。 -->
+        <verbClass>OT.Verb_OTThunderStorm</verbClass>
+        <label>雷暴</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_OverlimitCannon</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <minRange>0</minRange>
+        <range>500</range>
+        <burstShotCount>1</burstShotCount>
+        <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
+        <muzzleFlashScale>0</muzzleFlashScale>
+      </li>
     </verbs>
     <tools>
       <li>
@@ -391,7 +462,7 @@
           <li>Blunt</li>
           <li>Poke</li>
         </capacities>
-        <power>900</power>
+        <power>12</power>
         <cooldownTime>2</cooldownTime>
       </li>
     </tools>
@@ -410,6 +481,9 @@
          equipmentType == Equipment && !weaponTags.NullOrEmpty），
          所以连袭击者的手都拿不到它；玩家造与装备完全不受影响。 -->
     <weaponTags Inherit="False" />
+    <comps>
+      <li Class="OT.CompProperties_OTThunderCaller" />
+    </comps>
   </ThingDef>
 
   <!-- ============================================================
@@ -419,7 +493,12 @@
                  描述加入向暗黑超凡智能霍拉克斯献祭祈求伟力、再用超限技术打造；
                  4 种功能模式游戏内可切换：射击 / 心灵冲击 / 心灵错乱 / 生物突变，
                  代码参考原版心灵冲击枪、心灵错乱枪、生物突变枪；
-                 次数无限、用完不损坏；射击数值照搬超限之枪。
+                 次数无限、用完不损坏；射击数值照搬超限之枪（2026-12-17 第五十轮起两者同为
+                 30 连发、单发 15 伤害 + 10 EMP；第五十一轮按作者要求射程恢复 500 格全图，见 OT_Gun_Overlimit 注）。
+       2026-12-16 追加第 5 种模式「帝王业火炮」：照搬原版炼狱魔王的
+         Gun_HellsphereCannon（7.5 秒蓄能、最小射程 5.9、全图 500 只可瞄准地面、红色瞄准圈、
+         半径 4.9 的 800 气化爆炸）；弹丸换成本 mod 的 OT_Bullet_FleshMassHellsphere
+         （爆炸不伤己方殖民者/动物/机械体）。
 
        实现（Source/FleshMass.cs + Source/FleshMassComp 同文件）：
          · 本体是正常远程武器（BaseHumanMakeableGun），贴图 BiomutationLance。
@@ -428,10 +507,10 @@
            数值/弹丸/音效完全照搬 OT_Gun_Overlimit；非射击模式自动禁用。
          · Verb 1：OT.Verb_OTFleshMassCast（继承 Verb_CastTargetEffect）——
            复用原版心灵法器手动施放流程（预热 2.2 s、瞄准/施法音效、需视线），
-           射程给到本 mod 惯例的全图 500；只调用当前模式对应的原版
+           2026-12-17 第五十一轮：按作者要求施法距离恢复全图 500 格；只调用当前模式对应的原版
            CompTargetEffect 组件（心神冲击/狂暴/血肉兽突变 + 30% 脑损伤 + 好感 -200）。
          · 无限次：不挂任何 CompApparelReloadable / 充能组件，无 destroyOnEmpty；
-           耐久 1000000 + 不风化（与超限之枪一致）。
+           耐久 300 + 不风化（与超限之枪一致）。
          · 好感影响、30% 脑损伤均为原版法器的对应组件；如只想保留效果不要负面可再改。
          · 依赖 Anomaly（贴图、生物突变枪效果、暗黑超凡碎片均来自 Anomaly），
            故整件武器 MayRequire Ludeon.RimWorld.Anomaly。
@@ -442,9 +521,9 @@
     <label>血肉弥撒</label>
     <description>以暗黑超凡碎片为核，熔合超限钢与血肉铸成的亵渎武器。锻造者献上堆积如山的血肉，向暗黑超凡智能霍拉克斯祈求伟力，再用超限技术把那不属于人类的力量强行钉进枪身。枪管里流动的是一段被压缩得发出尖啸的祷词。
 
-它能在四种模式间切换。射击模式下，它射出与超限之枪“贯雷”相同的三十连发全图电荷弹幕；切到心灵冲击，混乱的影像直接击穿目标的意识；切到心灵错乱，虚假的感知灌满脑海，逼目标陷入狂暴；切到生物突变，活物的肌肉被原地扭曲成骇人的血肉兽。这把武器没有使用次数限制，也不会损坏。
+它能在五种模式间切换。射击模式下，它射出与超限之枪“贯雷”相同的三十连发带电弹幕；切到心灵冲击，混乱的影像直接击穿目标的意识；切到心灵错乱，虚假的感知灌满脑海，逼目标陷入狂暴；切到生物突变，活物的肌肉被原地扭曲成骇人的血肉兽；切到帝王业火炮，它像炼狱魔王那样隔着全图把一片地面圈进红色瞄准圈，蓄能七点五秒后落下一发气化炮弹，在半径四点九格内爆开并点燃周围。这把武器没有使用次数限制，也不会损坏。
 
-原版心灵法器用一次就碎，是因为力量封在一枚一次性的灵能耦合元件里。血肉弥撒把这枚元件换成了活的：超限钢做骨架，血肉做线圈，每次施放消耗寄宿其中的神经冲动，用完后会自行修补，因此不需要新的献祭，也永远不会耗尽。切换模式，只是把祷词里的名字换成霍拉克斯的另一个称呼。
+原版心灵法器用一次就碎，是因为力量封在一枚一次性的灵能耦合元件里。血肉弥撒把这枚元件换成了活的：超限钢做骨架，血肉做线圈，每次施放消耗寄宿其中的神经冲动，用完后会自行修补，因此不需要新的献祭，也永远不会耗尽。切换模式，只是把祷词里的名字换成霍拉克斯的另一个称呼；帝王业火炮那一档则直接借来了炼狱魔王的攻城脉冲，爆炸会绕开己方殖民者、动物与机械体，但墙体和建筑照常被摧毁。
 
 无暴力能力者可以强行装备并使用这把武器：装备后只要处于征召状态，就能由玩家直接操控射击与施法（可在模组选项中关闭此权限）。
 
@@ -472,17 +551,20 @@
     <thingSetMakerTags>
       <li>RewardStandardQualitySuper</li>
     </thingSetMakerTags>
-    <!-- WorkToMake 是不利数值，与超限之枪同为 60000；射击数值照搬超限之枪 -->
+    <!-- WorkToMake 是不利数值，与超限之枪同为 60000；射击数值与超限之枪一致（30 连发 15 伤害 + 10 EMP、射程 500 全图） -->
     <statBases>
-      <MaxHitPoints>1000000</MaxHitPoints>
+      <!-- 2026-12-17 第五十三轮：显式市场价值 2500（五模式法枪，略高于原版顶级武器 2000、低于 archotech 2800；旧自动折算约 23,816 起） -->
+      <MarketValue>2500</MarketValue>
+      <MaxHitPoints>300</MaxHitPoints>
       <DeteriorationRate>0</DeteriorationRate>
       <WorkToMake>60000</WorkToMake>
       <Mass>8</Mass>
+      <!-- 2026-12-17 第六十一轮：按作者要求，全部武器的近/短/中/远精度一律拉满 1.0（100%）。 -->
       <AccuracyTouch>1</AccuracyTouch>
       <AccuracyShort>1</AccuracyShort>
       <AccuracyMedium>1</AccuracyMedium>
       <AccuracyLong>1</AccuracyLong>
-      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
     </statBases>
     <!-- 作者指定配方：100 超限钢 + 5 高级零部件 + 5000 人肉 + 3000 人皮 + 10 暗黑超凡碎片 -->
     <costList>
@@ -499,7 +581,7 @@
         <verbClass>OT.Verb_OTFleshMassShoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>OT_Bullet_FleshMass</defaultProjectile>
-        <warmupTime>0.5</warmupTime>
+        <warmupTime>0.8</warmupTime>
         <range>500</range>
         <burstShotCount>30</burstShotCount>
         <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
@@ -523,6 +605,42 @@
         </targetParams>
         <soundCast>PsychicShockLanceCast</soundCast>
         <soundAiming>PsychicArtifactWarmupSustained</soundAiming>
+      </li>
+      <!-- 模式 4·帝王业火炮（2026-12-16 新增）：照搬原版炼狱魔王 Gun_HellsphereCannon 的 Verb 配置，
+           只把 verbClass 换成按当前模式放行的 OT.Verb_OTFleshMassHellsphere、弹丸换成
+           OT_Bullet_FleshMassHellsphere，并按作者要求把最大射程改为 500（与射击/施法模式一样的全图射程）。
+           7.5 秒蓄能、最小射程 5.9、最大射程 500、
+           只可瞄准地面（canTargetLocations=true / canTargetPawns=false）、红圈瞄准与蓄能音效均与原版一致。
+           注：原版 aimingLineMoteFixedLength=15.9 只在 18.9 射程下让瞄准线短于落点，
+           全图射程下去掉该字段，让瞄准线始终从施法者连到实际落点。 -->
+      <li>
+        <verbClass>OT.Verb_OTFleshMassHellsphere</verbClass>
+        <label>帝王业火炮</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_FleshMassHellsphere</defaultProjectile>
+        <warmupTime>7.5</warmupTime>
+        <range>500</range>
+        <soundCast>Shot_HellsphereCannonGun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
+        <ai_RangedAlawaysShootGroundBelowTarget>true</ai_RangedAlawaysShootGroundBelowTarget>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <ai_TargetHasRangedAttackScoreOffset>50</ai_TargetHasRangedAttackScoreOffset>
+        <minRange>5.9</minRange>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+        </targetParams>
+        <aimingLineMote>Mote_HellsphereCannon_Aim</aimingLineMote>
+        <aimingChargeMote>Mote_HellsphereCannon_Charge</aimingChargeMote>
+        <aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
+        <aimingTargetMote>Mote_HellsphereCannon_Target</aimingTargetMote>
+        <burstShotCount>1</burstShotCount>
+        <beamTargetsGround>true</beamTargetsGround>
+        <soundAiming>HellsphereCannon_Aiming</soundAiming>
+        <canGoWild>false</canGoWild>
       </li>
     </verbs>
     <comps>
@@ -560,7 +678,7 @@
           <li>Blunt</li>
           <li>Poke</li>
         </capacities>
-        <power>900</power>
+        <power>12</power>
         <cooldownTime>2</cooldownTime>
       </li>
     </tools>

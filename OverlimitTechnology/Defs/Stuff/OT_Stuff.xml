@@ -4,15 +4,28 @@
   <!-- ============================================================
        超限钢 OT_Plasteel100x（2026-12-14 由“超限玻璃钢”改名；defName 不变以免破坏存档）
        基于原版 Plasteel（Data/Core/Defs/ThingDefs_Items/Items_Resource_Stuff.xml）
-       强度相关数值 ×100；可用于造墙（Metallic stuff）与武器装备，不设限。
+       2026-12-17 第五十二轮：按作者要求，强度相关数值参照 Milira Faction: Milira Imperium 的
+       零素（Milira_Neutronium：护甲 2.5/2.4/5.0、绝缘 50/50、锋利 ×2.4、钝击 ×2.4、耐久系数 12.0、
+       近战冷却 0.8、+0.20 精神力恢复）逐项定得略低一档：
+         护甲 2.4/2.3/4.8、绝缘 48/48、锋利 ×2.3、钝击 ×2.3、耐久系数 11.0、近战冷却 ×0.85；
+         不带零素的精神力恢复加成。
+       2026-12-17 第五十三轮：按作者要求把价值（财富值）改回原版量级：市场价值 60 → 12（原版玻璃钢 9、
+         金 10、铀 6；超限钢作为逼近零素的顶级材料，取略高于金 / 玻璃钢的 12）。物品市场价值会按堆叠数
+         100% 计入“故事叙述者财富”，旧值 60 会让超限钢及相关制品的袭击点数明显膨胀。
+       墙体着色：stuffProps.color 由纯白 (255,255,255)（在墙体上过亮刺眼）改为冷白偏蓝的钢色 (178,196,204)，
+         与钢锭的冷银灰、冷光风格一致；其余配色与发光不动。
+       2026-12-17 第六十一轮：按作者要求，外观（appearance）由 Metal 改为 Bricks，
+         用它砌墙会显示与原版石砖墙（如大理石墙）相同的砖块纹路，和光滑的玻璃钢墙一眼可区分。
+         只影响采用图形外观系统的建筑（墙/门等）；钢锭图标、武器与装备外观不变。
+       可用于造墙（Metallic stuff）与武器装备，不设限。
        贴图：沿用原版 Steel 钢锭图标（冷银灰，与原版淡蓝玻璃钢区分）
        ============================================================ -->
   <ThingDef ParentName="ResourceBase">
     <defName>OT_Plasteel100x</defName>
     <label>超限钢</label>
-    <description>以玻璃钢为基底重结晶而成的超限结构材料。分子结构被重构到极限，强度是普通玻璃钢的一百倍。它可以像普通金属一样用来建造墙壁、武器与装备，只是造出来的东西几乎无法被摧毁。
+    <description>以玻璃钢为基底重结晶而成的超限结构材料。分子结构被重构到极限，强度已逼近米莉拉帝国的零素，只略低一线。它可以像普通金属一样用来建造墙壁、武器与装备，造出来的东西远比普通玻璃钢更坚固。
 
-锭体沿用普通玻璃钢的淡蓝色外观，断口处透出极淡的冷光。</description>
+锭体沿用普通钢的冷银灰外观，断口处透出极淡的冷光；用它砌成的墙体呈冷白偏蓝的砖纹，与光滑的玻璃钢墙一眼可分。</description>
     <graphicData>
       <!-- 2026-12-14 作者指定：贴图改用原版玻璃钢（Plasteel）。
            Graphic_StackCount 的 texPath 必须指向**文件夹**，原版玻璃钢正是
@@ -26,15 +39,18 @@
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
     <statBases>
-      <MarketValue>900</MarketValue>
+      <!-- 2026-12-17 第五十轮：市场价值 900 → 60；第五十三轮按作者要求改回原版量级：60 → 12
+           （原版玻璃钢 9、金 10、铀 6、钢 1.9；超限钢取略高于顶级原版材料的 12）。
+           物品 MarketValue × 堆叠数全额计入袭击财富，旧值会让袭击点数膨胀。 -->
+      <MarketValue>12</MarketValue>
       <Mass>0.25</Mass>
-      <StuffPower_Armor_Sharp>114</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>55</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>65</StuffPower_Armor_Heat>
-      <StuffPower_Insulation_Cold>300</StuffPower_Insulation_Cold>
-      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>110</SharpDamageMultiplier>
-      <BluntDamageMultiplier>90</BluntDamageMultiplier>
+      <StuffPower_Armor_Sharp>2.4</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>2.3</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>4.8</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>48</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>48</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>2.3</SharpDamageMultiplier>
+      <BluntDamageMultiplier>2.3</BluntDamageMultiplier>
     </statBases>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -48,22 +64,24 @@
       <categories>
         <li>Metallic</li>
       </categories>
-      <appearance>Metal</appearance>
+      <!-- 2026-12-17 第六十一轮：砖纹墙，区别于光滑的玻璃钢墙 -->
+      <appearance>Bricks</appearance>
       <commonality>0.05</commonality>
       <constructEffect>ConstructMetal</constructEffect>
       <isAirtight>true</isAirtight>
-      <color>(255,255,255)</color>
+      <!-- 2026-12-17 第五十三轮：墙体（及其它用超限钢建造的物件）着色。纯白在墙体上过亮，改为冷白偏蓝的钢色 -->
+      <color>(178,196,204)</color>
       <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
       <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>280</MaxHitPoints>
+        <MaxHitPoints>11.0</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0</Flammability>
         <WorkToMake>2.2</WorkToMake>
         <WorkToBuild>2.2</WorkToBuild>
-        <MeleeWeapon_CooldownMultiplier>0.8</MeleeWeapon_CooldownMultiplier>
+        <MeleeWeapon_CooldownMultiplier>0.85</MeleeWeapon_CooldownMultiplier>
       </statFactors>
     </stuffProps>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>

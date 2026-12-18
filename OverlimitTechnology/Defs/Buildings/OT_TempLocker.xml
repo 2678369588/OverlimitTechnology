@@ -48,9 +48,11 @@
       <li>BuildingsTemperature</li>
     </thingCategories>
     <statBases>
-      <!-- 80（原版蒸发制冷器）×100 -->
-      <MaxHitPoints>8000</MaxHitPoints>
-      <!-- WorkToBuild 为不利数值，保留原版蒸发制冷器的 200 -->
+      <!-- 2026-12-17 第五十三轮：显式市场价值 500（原版空调 273、加热器 131；旧自动折算 6,129） -->
+      <MarketValue>500</MarketValue>
+      <!-- 2026-12-17 平衡：旧 8000 → 500（天工 WallTempController 300、原版蒸发制冷器 80） -->
+      <MaxHitPoints>500</MaxHitPoints>
+      <!-- WorkToBuild 保留原版蒸发制冷器的 200 -->
       <WorkToBuild>200</WorkToBuild>
       <DeteriorationRate>0</DeteriorationRate>
       <Mass>8</Mass>
@@ -59,9 +61,9 @@
       <!-- 2026-12-15：美观负面归零 -->
       <Beauty>0</Beauty>
     </statBases>
-    <!-- 成本：原版空调 90 钢 + 3 零部件；本机把整间房温度钉死 -->
+    <!-- 2026-12-18 第七十轮：按作者要求，成本由 100 超限钢改为 20 超限钢 + 4 工业零部件（零部件不变）。 -->
     <costList>
-      <OT_Plasteel100x>100</OT_Plasteel100x>
+      <OT_Plasteel100x>20</OT_Plasteel100x>
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <building>

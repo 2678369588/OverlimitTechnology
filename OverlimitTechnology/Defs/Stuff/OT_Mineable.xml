@@ -22,7 +22,7 @@
   <ThingDef ParentName="RockBase">
     <defName>OT_MineablePlasteel100x</defName>
     <label>超限钢矿脉</label>
-    <description>Ancient compacted rubble rich in overlimit plasteel. It scatters across the map just like ordinary plasteel ore, but yields the hundredfold-strong crystal instead. Mine it by hand, or reach the deeper deposits with a deep drill.
+    <description>Ancient compacted rubble rich in overlimit plasteel. It scatters across the map just like ordinary plasteel ore, but yields the near-neutronium crystal instead. Mine it by hand, or reach the deeper deposits with a deep drill.
 
 近乎白色的岩体上嵌着几簇极淡的冷光晶体，裂隙边缘干净得几乎看不出裂纹。</description>
     <graphicData>

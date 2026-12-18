@@ -4,13 +4,18 @@
   <!-- ============================================================
        超限农作物（2026-12-14 新增）
        三种作物的共同设定：
-         ① 温度耐受 -100 ~ 200 ℃（原版马铃薯 0~58 ℃）
+         ① 温度耐受 -100 ~ 200 ℃（原版马铃薯 0~58 ℃；第五十一轮曾收窄为 -50~100 ℃，第五十二轮恢复）
             - minGrowthTemperature / maxGrowthTemperature 是"到这就完全不生长"
             - minOptimal / maxOptimal 是"这个区间内 100% 生长速度"
             - 两者不能相等：PlantUtility.GrowthRateFactorFor_Temperature 用
               Mathf.InverseLerp(minGrowth, minOptimal, temp)，两端相等时 Unity 返回 0，
               会让作物永远不长。所以取 -100 / -95 / 195 / 200 这组"贴边"值。
-         ② 原版 10 倍产量（harvestYield ×10）
+         ② 第五十一轮·平衡：产量由 ×10 下调为约原版 4 倍（harvestYield ×4）；
+            第五十四轮按作者要求改为“一株一组的堆叠量”：harvestYield = 75，
+            即原版对应产物的堆叠上限（RawPotatoes / Meat_Cow / Cloth 均为 75，
+            见 Core Items_Resource_Base.xml 的 ResourceBase stackLimit 75），
+            一株收获恰好装满一组；
+            植株耐久 850 → 200（原版 85）；耐温第五十二轮按作者要求恢复 -100~200 ℃。
          ③ 发光：CompProperties_Glower（照抄原版荧蕈 Glowstool 的写法，植物也能挂）
          ④ 参考毒薯（Toxipotato）的"在任何土质/污染下都能种"的机制，
             但去掉中毒负面：fertilitySensitivity = 0（产量与地力无关）、
@@ -28,11 +33,11 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_SuperCotton</defName>
     <label>超极棉</label>
-    <description>以普通棉花为底、被超限核心重新编码纤维结构的作物。零下百度的风雪和两百度的高温里都能照常生长，土质肥沃或贫瘠也几乎不影响收成，一夜之间长出的纤维就够织一整件衣服。
+    <description>以普通棉花为底、被超限核心重新编码纤维结构的作物。零下百度的风雪和两百度的高温里都能照常生长，土质肥沃或贫瘠也几乎不影响收成，一夜之间长出的纤维就够织一整件衣服，一株收成的纤维恰好装满一组（75 份）。
 
 夜里，棉铃会透出一层很淡的白光，远远看去田里白了一片。</description>
     <statBases>
-      <MaxHitPoints>850</MaxHitPoints>
+      <MaxHitPoints>200</MaxHitPoints>
       <Nutrition>0.2</Nutrition>
       <Flammability>0.6</Flammability>
     </statBases>
@@ -60,7 +65,8 @@
       </sowResearchPrerequisites>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>OT_Cloth_Super</harvestedThingDef>
-      <harvestYield>100</harvestYield>
+      <!-- 第五十四轮：40 → 75（原版 Cloth 堆叠上限 75，一株恰好一组） -->
+      <harvestYield>75</harvestYield>
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
@@ -82,11 +88,11 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_SuperPotato</defName>
     <label>高产土豆</label>
-    <description>以普通马铃薯为底改造的作物。块茎被压到极限密度，一株能挖出十倍于原版的收成。它继承了超限作物的耐性，零下百度到两百度都能生长，贫瘠地和污染地也一样。
+    <description>以普通马铃薯为底改造的作物。块茎被压到极限密度，一株能挖出原版数倍的收成，恰好装满一组（75 个）。它继承了超限作物的耐性，零下百度到两百度都能生长，贫瘠地和污染地也一样。
 
 地下的块茎会透出一层很淡的白光，让地面的土层也微微发亮。</description>
     <statBases>
-      <MaxHitPoints>850</MaxHitPoints>
+      <MaxHitPoints>200</MaxHitPoints>
       <Nutrition>0.25</Nutrition>
       <Flammability>0.6</Flammability>
     </statBases>
@@ -115,7 +121,8 @@
       </sowResearchPrerequisites>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>RawPotatoes</harvestedThingDef>
-      <harvestYield>110</harvestYield>
+      <!-- 第五十四轮：44 → 75（原版 RawPotatoes 堆叠上限 75，一株恰好一组） -->
+      <harvestYield>75</harvestYield>
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>
@@ -144,11 +151,11 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_MeatPotato</defName>
     <label>产肉土豆</label>
-    <description>高产土豆的一个畸变株。块茎里的淀粉被整段改写成了肌肉纤维，刨开土挖出来的是一块块带着土腥味的牛肉。产量比纯淀粉的高产土豆略低，但一株的收成足以抵得上一整头牛。
+    <description>高产土豆的一个畸变株。块茎里的淀粉被整段改写成了肌肉纤维，刨开土挖出来的是一块块带着土腥味的牛肉。产量与纯淀粉的高产土豆相同，一株收成的牛肉恰好装满一组（75 块），抵得上小半头牛。
 
 夜里它也会透出一层淡白的冷光，照在潮湿的肉块上，看上去有些瘆人。</description>
     <statBases>
-      <MaxHitPoints>850</MaxHitPoints>
+      <MaxHitPoints>200</MaxHitPoints>
       <Nutrition>0.25</Nutrition>
       <Flammability>0.6</Flammability>
     </statBases>
@@ -177,7 +184,8 @@
       </sowResearchPrerequisites>
       <harvestTag>Standard</harvestTag>
       <harvestedThingDef>Meat_Cow</harvestedThingDef>
-      <harvestYield>100</harvestYield>
+      <!-- 第五十四轮：40 → 75（原版 Meat_Cow 堆叠上限 75，一株恰好一组） -->
+      <harvestYield>75</harvestYield>
       <sowTags>
         <li>Ground</li>
         <li>Hydroponic</li>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限护盾腰带（2026-12-17 第六十三轮）
+       基底：原版护盾腰带 Apparel_ShieldBelt，只改必要字段。
+       关键机制：原版 CompProperties_Shield 的 blocksRangedWeapons 默认 true，
+         CompShield.CompAllowVerbCast 据此禁止 Verb_LaunchProjectile（佩戴者无法开枪）。
+         这里设为 false —— IL 实测该方法只判断这一个旗标，没有其它拦截，
+         于是佩戴者可在护盾内正常射击（天工 ZG 腰带同机制，但用的是自定义 comp）。
+       数值：略低于天工铸造 ZG 型护盾腰带 MKII（能量 4 / 回充 3.2 / 每点吸 100＝有效 400）：
+         能量 3 / 回充 2.6 / energyLossPerDamage 0.01（每点吸 100 伤害，有效 300）/ 10 秒重启。
+       外观：用作者提供的冷白+青蓝腰带图（去紫底与水印），单张 Graphic_Single。
+
+       2026-12-17 第六十四轮（修复「无法加载游戏地图」）：
+         ParentName="Apparel_ShieldBelt" 是无效父类 —— ParentName 只能指向带
+         Name="..." 属性的抽象模板，原版 Apparel_ShieldBelt 只有 defName。
+         继承失败后 thingClass=null，启动时 ReadingPolicyDatabase 抛
+         NullReferenceException，地图加载失败。
+         现改为 ParentName="ApparelBase"（原版服饰抽象基类，链上提供
+         thingClass=Apparel、category=Item、altitudeLayer=Item、drawerType 等），
+         并把原版 Apparel_ShieldBelt 的字段逐项抄入本 def：
+         tickerType=Normal、techLevel=Spacer、thingSetMakerTags、apparel 块
+         （countsAsClothingForNudity/careIfWornByCorpse/careIfDamaged/wearPerDay、
+         Waist、Belt、BeltDefense、Child + Adult）、thingCategories=ApparelUtility、
+         tradeTags=Armor、allowedArchonexusCount=1，以及 recipeMaker 的工序字段
+         （workSpeedStat / workSkill / effectWorking / soundWorking / useIngredientsForColor）。
+         数值、成本、研究、贴图与 comp 参数均未改动。
+       ============================================================ -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>OT_Apparel_ShieldBelt</defName>
+    <label>超限护盾腰带</label>
+    <description>以超限科技重制的个人护盾腰带，冷白合金配青蓝冷光。它用动量排斥场拦下射来的弹丸与破片，但和旧式护盾腰带不同，场强经过重新调谐，佩戴者可以从护盾内向外开火，不必再摘下腰带才能射击。对近战、火焰与爆炸无效，被 EMP 击中时护盾会立刻崩溃，需重新充能。
+
+护盾可挡下约三百点弹丸伤害，回充速度略低于天工铸造的 ZG 型腰带，但胜在能边开火边获得防护。成人与儿童皆可佩戴。不占衣物层数，可与其它的装甲同时穿戴。</description>
+    <thingClass>Apparel</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Apparel/OT_ShieldBelt/OT_ShieldBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <!-- 原版 Apparel_ShieldBelt 显式写 Normal；父类 ApparelNoQualityBase 默认 Never，
+         而 CompShield 的充能/重启都在 CompTick 里，必须 Normal。 -->
+    <tickerType>Normal</tickerType>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <!-- 显式市场价值：原版护盾腰带约 389，天工 ZG 档更高；取 1800 作为超限档（旧自动折算会虚高）。 -->
+      <MarketValue>1800</MarketValue>
+      <!-- 耐久与制作量：护盾腰带本体较耐操，但远低于装甲的 3500。 -->
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToMake>30000</WorkToMake>
+      <Mass>3</Mass>
+      <Flammability>0</Flammability>
+      <!-- 护盾能量上限与回充：走 stat（CompShield.EnergyMax / EnergyGainPerTick 读的就是这两个）。
+           略低于天工 ZG MKII 的 4 / 3.2。 -->
+      <EnergyShieldEnergyMax>3</EnergyShieldEnergyMax>
+      <EnergyShieldRechargeRate>2.6</EnergyShieldRechargeRate>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <!-- 以下字段均照抄原版 Apparel_ShieldBelt。 -->
+    <thingSetMakerTags>
+      <li>RewardStandardQualitySuper</li>
+    </thingSetMakerTags>
+    <costList>
+      <OT_Plasteel100x>120</OT_Plasteel100x>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedBelt</unfinishedThingDef>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>110</displayPriority>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>BeltDefense</li>
+      </tags>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    </apparel>
+    <!-- 固定白色，不受随机着色影响（贴图本身已是冷白+青蓝成品）。 -->
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li><weight>1</weight><only>(1,1,1,1)</only></li>
+      </options>
+    </colorGenerator>
+    <comps>
+      <!-- 2026-12-17 第六十三轮：允许护盾内射击（blocksRangedWeapons=false），其余吸收参数显式写出，
+           保证不随原版默认值变动。能量 3 × 每点吸 100（0.01）＝有效 300。 -->
+      <li Class="CompProperties_Shield">
+        <blocksRangedWeapons>false</blocksRangedWeapons>
+        <startingTicksToReset>600</startingTicksToReset>
+        <energyLossPerDamage>0.01</energyLossPerDamage>
+        <energyOnReset>0.35</energyOnReset>
+      </li>
+    </comps>
+    <allowedArchonexusCount>1</allowedArchonexusCount>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+  </ThingDef>
+
+</Defs>

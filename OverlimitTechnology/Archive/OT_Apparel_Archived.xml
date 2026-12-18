@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       已归档（2026-12-17）：以下四件服装暂时停用，本文件位于 Archive/，
+       RimWorld 不会加载（只加载 Defs/ 与 Patches/）。
+       1) OT_Apparel_Shirt         超限衬衫
+       2) OT_Apparel_Pants         超限裤子
+       3) OT_Apparel_Armor_Child   超限装甲（儿童）：成人与儿童现统一穿 OT_Apparel_Armor
+       4) OT_Apparel_Romper_Child  超限连衫裤（儿童）
+       恢复方法：把本文件移回 Defs/Apparel/（或把需要的 <ThingDef> 块剪回 OT_Apparel.xml）。
+       注意：四者配方原挂 OT_OverlimitTech 研究与 OT_Workbench；
+       Armor_Child 依赖 Odyssey、Romper_Child 依赖 Biotech 的 MayRequire 条件原样保留。
+       ============================================================ -->
+
+  <!-- 衬衫：基于 Apparel_BasicShirt 的父 ApparelMakeableBase，数值 ×100 -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OT_Apparel_Shirt</defName>
+    <label>超限衬衫</label>
+    <description>以超限纤维织成的衬衫。各项数值是原版衬衫的一百倍。外形与原版款式一脉相承，只在缝线处留着一线浅痕。
+
+超限纤维被拉到单分子链的极限长度，织成时预先绷在临界张力上。刀锋切上来时，力会顺着纤维网分散到成千上万根链段里，在到达刃尖之前就散掉，因此衬衫的防护不靠厚度。缝线处的浅痕，是纤维在临界张力下折射率改变留下的。</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>206</displayPriority>
+    </recipeMaker>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <!-- 2026-12-15 深夜（作者要求）：在原布料配方基础上追加固定材料 100 超极布料 + 20 超限钢 -->
+    <costList>
+      <OT_Cloth_Super>100</OT_Cloth_Super>
+      <OT_Plasteel100x>20</OT_Plasteel100x>
+    </costList>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <statBases>
+      <!-- 2026-12-15 极致数值：耐久=int 上限；护甲材料倍率拉高。 -->
+      <MaxHitPoints>2000000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <!-- WorkToMake/EquipDelay 保留原版；StuffEffectMultiplierArmor 20→100000：
+           布料 StuffPower_Armor 约 0.1~0.2，加算后护甲 1万+，三系全免伤。 -->
+      <WorkToMake>1600</WorkToMake>
+      <Mass>0.25</Mass>
+      <StuffEffectMultiplierArmor>100000</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>20</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>8</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <!-- [只给玩家用] apparel.tags 是派系小人"随机穿什么"的唯一匹配键：
+         IL 里 PawnApparelGenerator 的候选池只按 IsApparel 收集全部衣物，
+         真正决定谁穿的是 PawnKindDef.apparelTags 与衣物 tags 的交集。
+         原版衬衫/裤子带 IndustrialBasic，袭击者、商队、部落都会穿到；
+         这里用 Inherit="False" 把继承来的标签清空，于是没有任何 PawnKindDef
+         能匹配上它，全世界只有玩家会穿。
+         （玩家自己造、自己穿、装订单完全不受影响；另有 C# 兜底，见 OT_NoForeignSpawns.cs） -->
+    <apparel>
+      <bodyPartGroups><li>Torso</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <tags Inherit="False" />
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options><li><weight>1</weight><only>(1,1,1)</only></li></options>
+    </colorGenerator>
+    <tradeTags><li>BasicClothing</li></tradeTags>
+  </ThingDef>
+
+  <!-- 裤子：基于 Apparel_Pants，数值 ×100 -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OT_Apparel_Pants</defName>
+    <label>超限裤子</label>
+    <description>以超限纤维织成的裤子。各项数值是原版裤子的一百倍。外形与原版款式一脉相承，只在缝线处留着一线浅痕。
+
+裤管用同一种超限纤维织成。这种纤维是电与热的不良导体，织得又密不透风，绝缘与耐磨损两项因此达到原版裤子的一百倍；缝线处的浅痕和衬衫一样，是临界张力留下的折光。</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/Pants/Pants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>266</displayPriority>
+    </recipeMaker>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories><li>Fabric</li><li>Leathery</li></stuffCategories>
+    <!-- 同衬衫：原布料配方基础上追加固定材料 100 超极布料 + 20 超限钢 -->
+    <costList>
+      <OT_Cloth_Super>100</OT_Cloth_Super>
+      <OT_Plasteel100x>20</OT_Plasteel100x>
+    </costList>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <statBases>
+      <!-- 2026-12-15 极致数值：耐久=int 上限；护甲材料倍率 20→100000（同衬衫）。 -->
+      <MaxHitPoints>2000000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>1600</WorkToMake>
+      <Mass>0.5</Mass>
+      <StuffEffectMultiplierArmor>100000</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>20</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>8</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <!-- 同衬衫：清空标签，任何派系都不会随机穿到 -->
+      <tags Inherit="False" />
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options><li><weight>1</weight><only>(1,1,1)</only></li></options>
+    </colorGenerator>
+    <tradeTags><li>BasicClothing</li></tradeTags>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限装甲（儿童） OT_Apparel_Armor_Child
+       2026-12-15 晚（作者要求）：
+         - 以原版「儿童真空服」（Odyssey Apparel_VacsuitChildren）为底：贴图、体型、图层照搬，
+           只允许儿童穿戴（developmentalStageFilter=Child；成人用 OT_Apparel_Armor）。
+         - 数值与特殊效果各方面照搬 2026-12-15 版超限装甲（含全身覆盖的 bodyPartGroups、
+           整套 equippedStatOffsets；心灵敏感度与机械师带宽已与成人版一起拿掉）。
+         - 贴图来自 Odyssey 的 KidVacsuit，故 MayRequire Odyssey；儿童本身依赖 Biotech。
+         - 清空 tags：非玩家派系（包括别的派系的儿童）不会随机生成它。
+       ============================================================ -->
+  <ThingDef ParentName="ApparelBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>OT_Apparel_Armor_Child</defName>
+    <label>超限装甲（儿童）</label>
+    <description>以超限钢为儿童重新锻打的真空服式装甲。耐久、三系护甲、绝缘与全部特殊效果都与超限装甲相同，只按儿童身形缩小了剪裁。外形沿用原版儿童真空服的轮廓，只在接缝处藏着一线几乎看不出的冷光。仅限儿童穿戴，成人请使用超限装甲。
+
+儿童版只把尺寸缩小，材料本身没有变。超限钢在任何体量下都保持相同的晶格密度，为儿童躯干重锻一具装甲用的钢更少，承力与绝缘却不打折。整件甲按儿童身形重新收省，接口一体成形压平，不会钩挂衣物。造价只有成人版的一半，省下的是材料与工时，性能与成人版相同。</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/KidVacsuit/KidVacsuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <thingCategories><li>ApparelArmor</li></thingCategories>
+    <tradeTags><li>HiTechArmor</li><li>Armor</li></tradeTags>
+    <!-- 照搬超限装甲（头盔除外）：耐久=int 上限、三系护甲=10000、不燃、绝缘 1000000 -->
+    <statBases>
+      <WorkToMake>60000</WorkToMake>
+      <MaxHitPoints>2000000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>12</Mass>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>10000</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10000</ArmorRating_Blunt>
+      <ArmorRating_Heat>10000</ArmorRating_Heat>
+      <Insulation_Cold>1000000</Insulation_Cold>
+      <Insulation_Heat>1000000</Insulation_Heat>
+      <EquipDelay>14</EquipDelay>
+    </statBases>
+    <!-- 照搬超限装甲的 equippedStatOffsets（已去掉 PsychicSensitivity、MechBandwidth、SocialImpact） -->
+    <equippedStatOffsets Inherit="False">
+      <MoveSpeed>100</MoveSpeed>
+      <MentalBreakThreshold>-10000</MentalBreakThreshold>
+      <PainShockThreshold>10000</PainShockThreshold>
+      <PsychicEntropyRecoveryRate>10000</PsychicEntropyRecoveryRate>
+      <PsychicEntropyMaxOffset MayRequire="Ludeon.RimWorld.Royalty">100000</PsychicEntropyMaxOffset>
+      <ToxicEnvironmentResistance>10000</ToxicEnvironmentResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">10000</VacuumResistance>
+      <ShootingAccuracyPawn>10000</ShootingAccuracyPawn>
+      <MeleeHitChance>10000</MeleeHitChance>
+      <RangedCooldownFactor>-10000</RangedCooldownFactor>
+      <ResearchSpeed>10000</ResearchSpeed>
+      <EntityStudyRate MayRequire="Ludeon.RimWorld.Anomaly">10000</EntityStudyRate>
+      <WorkSpeedGlobalOffsetMech MayRequire="Ludeon.RimWorld.Biotech">10000</WorkSpeedGlobalOffsetMech>
+      <SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">10000</SuppressionPower>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">10000</SlaveSuppressionOffset>
+    </equippedStatOffsets>
+    <!-- 成本为成人超限装甲（300 超限钢 + 12 高级零部件 + 40 铀）的一半：150 + 6 + 20 -->
+    <costList>
+      <OT_Plasteel100x>150</OT_Plasteel100x>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>20</Uranium>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Biocodable"/>
+    </comps>
+    <apparel>
+      <developmentalStageFilter>Child</developmentalStageFilter>
+      <bodyPartGroups Inherit="False">
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+        <li>MiddleFingers</li>
+        <li>Legs</li>
+        <li>Feet</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/KidVacsuit/KidVacsuit</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags Inherit="False" />
+      <useDeflectMetalEffect>true</useDeflectMetalEffect>
+      <soundWear>Wear_PowerArmor</soundWear>
+      <soundRemove>Remove_PowerArmor</soundRemove>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options><li><weight>1</weight><only>(1,1,1,1)</only></li></options>
+    </colorGenerator>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>107</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ============================================================
+       超限连衫裤（儿童） OT_Apparel_Romper_Child
+       2026-12-15 晚（作者要求）：以原版 Biotech「儿童连衫裤」（Apparel_KidRomper）为底改做。
+       数值按本 mod 服装惯例：耐久=int 上限、永不风化、材料护甲倍率 100000、
+       绝缘倍率同超限衬衫/裤子（Cold 20 / Heat 8）；工作量、重量、穿戴延迟、造价保留原版。
+       清空 tags：任何派系的儿童都不会随机穿到。只允许儿童穿戴。
+       ============================================================ -->
+  <ThingDef ParentName="ApparelMakeableBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Apparel_Romper_Child</defName>
+    <label>超限连衫裤（儿童）</label>
+    <description>以超限纤维为儿童织成的连衫裤。各项数值是原版儿童连衫裤的一百倍。外形与原版款式一脉相承，只在缝线处留着一线浅痕。
+
+连衫裤没有腰结，也没有多余的接缝，超限纤维在整件衣物上连成一张连续的网。拉伸、摩擦和静电只能绕开这张网，无法在一点上撕开缺口。它和成人款用同一批纤维、同一套织法，只按儿童身形缩小了剪裁。</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/KidRomper/KidRomper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.7, 0.7)</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <costStuffCount>30</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <!-- 同衬衫/裤子：原布料配方基础上追加固定材料 100 超极布料 + 20 超限钢 -->
+    <costList>
+      <OT_Cloth_Super>100</OT_Cloth_Super>
+      <OT_Plasteel100x>20</OT_Plasteel100x>
+    </costList>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>2000000000</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.18</Mass>
+      <StuffEffectMultiplierArmor>100000</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>20</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>8</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <developmentalStageFilter>Child</developmentalStageFilter>
+      <bodyPartGroups Inherit="False">
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/KidRomper/KidRomper</wornGraphicPath>
+      <layers><li>OnSkin</li></layers>
+      <tags Inherit="False" />
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options><li><weight>1</weight><only>(1,1,1,1)</only></li></options>
+    </colorGenerator>
+    <tradeTags><li>BasicClothing</li></tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>267</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+
+</Defs>
