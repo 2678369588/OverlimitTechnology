@@ -7,6 +7,10 @@
 
 ## 中文
 
+### 第二百三十九轮（2026-12-28）
+
+- **同步 GitHub 与创意工坊，换用两张新封面**：GitHub main 推送 R81–R238 累积运行时内容（提交 `f68676f`，218 文件，不含 Source 与 `.miora`）；README 顶部同时展示封面 A（1920×1080，左物品右枢璃）与封面 B（16:9 翅膀三视图 GIF），`docs/Preview.png` 换成封面 A，另存 `docs/cover-wings-static.png` 作为静态备用帧。`About/Preview.png` 同步换成封面 A（1920×1080 PNG，1,291,709 B），三副本 276 文件 tree `bcca56096f1ee361de033096a548ebe4`，双工坊 zip 222 entries、13,193,732 B、md5 `a3bf70c8eb3030f4bec0e0151cb633eb`。创意工坊条目 3858141374 更新成功（eResult=1 OK）：干净上传目录 218 文件 13.854 MB（含 R81–R238 全部改动），描述保持 7998 B 精简双语版不变，预览图改用封面 A 的 1920×1080 JPG（436,988 B，低于 1MB 限制）；在线校验标题、简介、文件大小与预览图一致。封面 B 动图放在 GitHub README（GitHub 原生支持 GIF），静态备用帧保存在仓库 `docs/cover-wings-static.png`；Steam 工坊单条目只有一个预览位，因此工坊主预览用封面 A。本轮未改 C# / DLL / Defs / About.xml 文案，`ot_validate.py`、`check_texture_refs.py` 通过。备份 `.workbuddy/backup/OverlimitTechnology.20261228_132159`。
+
 ### 第一百九十一轮（2026-12-26）
 
 - 第一百九十一轮（2026-12-26）：按作者反馈把衬衫 / 马甲贴图里的裤子下身轮廓加宽，贴合实际渲染在服饰下方的 Body 腿部，消除裤侧露出的白色躯干腿（纯像素级处理，无 C# 改动、DLL 未重编；仍属试验阶段，未上传 GitHub / 创意工坊）。① 叠 Body 查出南衬衫 / 南马甲 / 北马甲 / 东衬衫 / 东马甲裤轮廓比 Body 髋腿窄（未覆盖露肤 1951 / 1292 / 720 / 273 / 267 px）。② 正面 / 背面保留原裤子内部倒角与内部像素，按 Body 外轮廓定新外沿，外扩处重写为 6 px 墨边 `(20,19,22)` + 蓝灰裤色填充（左侧取原倒角内侧色 7 行中值 + 3 行均值，右侧取原裤边外侧色仅 3 行中值保留阴影），分段行只扩最左 / 最右两腿，底边整行墨色只做墨色外扩；侧面袖口段只填左侧透明露肤区、保留白袖口与原描边，纯裤段同样左扩，底部整行裤脚黑边（连续纯墨 ≥12 px）只补缺口墨线不覆盖。③ 5 张新 md5：`OT_FormalShirt_south.png` `03410053cd0a4b99bc7ce33f160cf463`、`OT_FormalShirt_east.png` `76ba56839fefe2bb2c45e4060b1563a3`、`OT_KnitVest_south.png` `f688d53496927c354c6d4fbc621d1d0d`、`OT_KnitVest_east.png` `cf2e42f67f6ab8ca5ed67c53bc603ae8`、`OT_KnitVest_north.png` `1c8422485e2e43349a8c752fdb31517e`；五行 bbox 不变；未覆盖露肤降至 105 / 80 / 25 / 0 / 0（除底边抗锯齿与裆部缝线外残余 3 / 1 / 0 / 0 / 0 px）。④ 未动：`OT_FormalShirt_north`、`OT_Overcoat` 三向、贝雷帽、Body / Head / Hair、图标、其它贴图、XML、Source、DLL（158,720 B md5 `e10b8484e1b6962570c9c0f0b4b8cc74`）、About / README / 工坊文案。⑤ 三副本各 235 文件一致（tree hash `05237dd5c7215842060384acc7a46b98`）；两个工坊 zip 184 entries / 6,895,797 字节 md5 `5be2d6c41a676eeea369ff3471e27b78`；`verify_round191.py` 全过，`ot_validate`、`check_texture_refs` 通过。⏳ 待作者实测裤腿贴合与裤脚黑边观感。
@@ -891,6 +895,10 @@
 ---
 
 ## English
+
+### Round 239 (2026-12-28)
+
+- **Synced GitHub and Steam Workshop with the two new covers**: pushed R81–R238 accumulated runtime content to GitHub main (`f68676f`; 218 runtime files, no Source or `.miora`). The README now shows both Cover A (1920×1080, items left / Shuli right) and Cover B (16:9 wing three-view GIF) at the top; `docs/Preview.png` is the new Cover A and `docs/cover-wings-static.png` keeps a static fallback frame. `About/Preview.png` in all three copies is now Cover A (1920×1080 PNG, 1,291,709 B); both workshop zips were rebuilt (222 entries, 13,193,732 B, md5 `a3bf70c8eb3030f4bec0e0151cb633eb`; tree `bcca56096f1ee361de033096a548ebe4`). Steam Workshop item 3858141374 was updated successfully (eResult=1 OK) from a clean 218-file, 13.854 MB staging copy (R81–R238 included); the 7998-byte condensed bilingual description stayed as-is, and the preview is now a 1920×1080 JPG of Cover A (436,988 B, under the 1 MB limit). Online checks confirmed the title, description, file size and preview. Cover B stays on GitHub where README supports GIFs, with its static frame kept in `docs/cover-wings-static.png`; a Steam Workshop item only has one preview slot, so Cover A is the Workshop preview. No C# / DLL / Defs / About.xml text changed; `ot_validate.py` and `check_texture_refs.py` pass. Backup: `.workbuddy/backup/OverlimitTechnology.20261228_132159`.
 
 ### Round 191 (2026-12-26)
 
