@@ -137,7 +137,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_Turret_Overlimit</defName>
     <label>超限炮塔</label>
-    <description>把机械族自动电荷炮塔整套放大而成的固定防御。底盘、炮身、弹丸都来自电荷炮塔家族：射程覆盖整张地图，弹体是纯能量，打出去不落地、不抛壳。底座自带动力，不需要电缆。炮身不用换管，不会因受损自爆，也不会被 EMP 打瘫，火焰烧不动它。
+    <description>把机械族自动电荷炮塔整套放大而成的固定防御。底盘、炮身、弹丸都来自电荷炮塔家族：射程覆盖整张地图，弹体是纯能量，打出去不落地、不抛壳。底座自带动力，不需要电缆。炮身不用换管，不会因受损自爆，也不会被 EMP 打瘫，火焰烧不动它。受损后会自动修复，每约 4 秒恢复 250 点耐久。
 
 和其他炮塔一样，它必须看得见目标，墙后或屋顶下的敌人打不到。
 
@@ -207,6 +207,8 @@
       <!-- 2026-12-15 新增：多路齐射。2026-12-17 平衡：每轮 4→2 个目标、周期 0.5→1.0 秒（见 CompOTMultishot.cs）。
            解决群敌围塔时 burst 锁单目标导致的防卫失效。不生成实体，无占位冲突。 -->
       <li Class="OT.CompProperties_OTMultishot"/>
+      <!-- 第二百四十七轮：自修复，每 250 tick（约 4 秒）恢复 250 点耐久，平均 1 HP/tick -->
+      <li Class="OT.CompProperties_OTSelfHeal"/>
     </comps>
     <building>
       <combatPower>300</combatPower>

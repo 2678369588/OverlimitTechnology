@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- ============================================================
+       2026-12-28 第二百四十五轮：超限钢专用外观 OT_Fortified 的建筑菜单图标。
+
+       原版 Wall 的 uiIconPathsStuff 只有 Planks 与 Bricks 两项（IL：BuildableDef.PostLoad
+       把它们读进 stuffUiIcons 字典；GetUIIconForStuff 按所选材料的 appearance 查表，
+       查不到就退回默认的光滑墙图标）。超限钢换成 OT_Fortified 后菜单按钮原本会变回光滑墙，
+       这里补一项加固墙图标，图标取自奥德赛 DLC 的 AncientFortifiedWall_MenuIcon。
+       只影响选中超限钢时的墙按钮图标，其他材料不变。
+       ============================================================ -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Wall"]/uiIconPathsStuff</xpath>
+    <value>
+      <li>
+        <appearance>OT_Fortified</appearance>
+        <iconPath>Things/OT/Building/OT_FortifiedWall_MenuIcon</iconPath>
+      </li>
+    </value>
+  </Operation>
+</Patch>

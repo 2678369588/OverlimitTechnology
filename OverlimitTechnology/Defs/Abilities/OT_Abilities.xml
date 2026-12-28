@@ -3,16 +3,93 @@
 
   <!--
     第二百零六轮（2026-12-27）：枢璃天赋技能改动。
-    · 机械长跃（原版 LongjumpMech）保留，但只在羽翼收起时显示 / 可用（Harmony 补丁见 Source/ShuliAbilities.cs）。
-    · 升空俯冲 OT_Ability_AerialDive：羽翼展开时可用；跳跃距离 19.9 格，落地后 EMP 爆炸视觉 + 音效，
-      落点 4.9 格内所有敌人强制 STUN 30 秒（1800 tick），不伤殖民者、不毁建筑。
+    · 机械长跃：第二百四十一轮改为本模组专用 OT_Ability_ShuliLongjump（复制原版 LongjumpMech，但 minRange 改为 0，
+      贴身目标也能起跳）；只在羽翼收起时显示 / 可用（Harmony 补丁见 Source/ShuliAbilities.cs）。
+    · 机械复活：第二百四十二轮改为本模组专用 OT_Ability_ShuliMechResurrect（复制原版 ResurrectionMech 的瞄准与 5 格 AOE，
+      但改用自定义 Comp，可点任意机械体尸体或附近地面，复活 5 格内全部机械体并改归玩家派系、固定交给枢璃指挥，不耗充能、不限尸龄与重量级）；
+      第二百四十三轮作业由 CastAbilityGoToThing 改为 CastAbilityOnThing（原版 GoTo 作业要寻路到空的 destination，玩家点击第一步就失败），
+      点地面时由 Harmony Prefix 换成落点内最近的机械体尸体作为目标。
+    · 升空俯冲 OT_Ability_AerialDive：羽翼展开时可用；跳跃距离 19.9 格（第二百四十一轮同样去掉最小跳跃距离，minRange=0），
+      落地后 EMP 爆炸视觉 + 音效，落点 4.9 格内所有敌人强制 STUN 30 秒（1800 tick），不伤殖民者、不毁建筑。
     · 静滞脉冲 OT_Ability_StasisPulse：由原「释放EMP」改造，自身范围 8.9 格，EMP 爆炸 + 强制 STUN 30 秒，冷却 480 tick（8 秒，与升空俯冲一致；第二百三十四轮由 960 tick 改来）。
-    · 静滞弹幕 OT_Ability_StasisBarrage：由原「发射EMP弹」改造，连续发射 3 发静滞弹（间隔 12 tick），
-      第 1 发落在目标点，第 2、3 发在第 1 发周围 2～4.6 格内随机方向散落（第二百三十三轮改为随机弹道，见 ShuliAbilities.cs）；
-      每发爆炸半径 2.9 格（原版 EMP 弹 1.1），EMP 爆炸 + 强制 STUN 30 秒。
-    三个自定义技能不使用原版 AbilityDef 作为父类，缺少 Biotech / Odyssey 时不会产生父类缺失报错；
-    旧存档里原版 EMPPulse / LaunchEMPShell 由 ApplyFixedAbilities 移除，换成这两个自定义 Def。
+    · 千羽风暴 OT_Ability_StasisBarrage（沿用旧「静滞弹幕」defName，第二百七十三轮改造）：
+      参考原版喷酸 / 喷火的面前扇形思路，自写 CompAbilityEffect_OTWingTempest：朝目标方向张出半角 30°（全角 60°）、长 19 格的扇形，
+      最多锁定 24 个敌人；主翼片 240 斩击伤害 / 150% 穿甲，目标没死则强制 STUN 30 秒；另射 60 片纯视觉翼片铺满扇形；
+      第二百七十四轮加长持续时间：冷却 480 tick（8 秒），施放后 12 tick 开始发射，主翼片按角度在 150 tick 内错开，视觉翼片在 168 tick 窗口内随机散布（整轮约 3 秒）；
+      扇翼动画 12 帧、每 30 tick 循环一次直到整轮射完（约 186 tick），不伤殖民者、不毁建筑。旧三连发静滞弹与 OT_Bullet_StasisShell 已移除。
+    自定义技能不使用原版 AbilityDef 作为父类，缺少 Biotech / Odyssey 时不会产生父类缺失报错；
+    旧存档里原版 EMPPulse / LaunchEMPShell / LongjumpMech 由 ApplyFixedAbilities 移除，换成自定义 Def。
   -->
+
+  <!-- 第二百四十一轮：枢璃专用机械长跃（原版 LongjumpMech 去掉 minRange 限制；缺 Biotech 时不加载，由 ApplyFixedAbilities 自动跳过）。 -->
+  <AbilityDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Ability_ShuliLongjump</defName>
+    <label>机械长跃</label>
+    <description>收起羽翼时可用。借助特制超高速机械肌肉跃向 9.9 格内的任意位置，近处也能起跳。</description>
+    <iconPath>UI/Abilities/MechLongJump</iconPath>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>长跃</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <minRange>0</minRange>
+      <range>9.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <soundCast>Longjump_Jump</soundCast>
+      <soundLanding>Longjump_Land</soundLanding>
+      <flyWithCarriedThing>false</flyWithCarriedThing>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <!-- 第二百四十二轮：枢璃专用机械复活（原版 ResurrectionMech 改为自定义 AbilityDef + 自定义 Comp；缺 Biotech 时不加载，由 ApplyFixedAbilities 自动跳过）。 -->
+  <AbilityDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Ability_ShuliMechResurrect</defName>
+    <label>机械复活</label>
+    <description>点选 9.9 格内任意机械体的尸体或尸体附近的地面，复活落点 5 格范围内所有已死亡的机械体，把它们改归你方并全部交给枢璃指挥；不受尸体死亡时间、重量级费用与充能次数限制。</description>
+    <iconPath>UI/Abilities/MechResurrection</iconPath>
+    <cooldownTicksRange>120</cooldownTicksRange>
+    <warmupStartSound>MechResurrect_Warmup</warmupStartSound>
+    <warmupEffecter>ApocrionAoeWarmup</warmupEffecter>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <canUseAoeToGetTargets>true</canUseAoeToGetTargets>
+    <useAverageTargetPositionForWarmupEffecter>true</useAverageTargetPositionForWarmupEffecter>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EffectRadius>5</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>true</drawAimPie>
+      <range>9.9</range>
+      <warmupTime>4</warmupTime>
+      <soundCast>MechResurrect_Cast</soundCast>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetCorpses>true</canTargetCorpses>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OT.CompProperties_AbilityShuliMechResurrect">
+        <appliedEffecterDef>MechResurrected</appliedEffecterDef>
+      </li>
+    </comps>
+  </AbilityDef>
 
   <AbilityDef>
     <defName>OT_Ability_AerialDive</defName>
@@ -29,7 +106,7 @@
       <violent>false</violent>
       <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
       <warmupTime>0.5</warmupTime>
-      <minRange>5.9</minRange>
+      <minRange>0</minRange>
       <range>19.9</range>
       <requireLineOfSight>true</requireLineOfSight>
       <soundCast>Longjump_Jump</soundCast>
@@ -76,47 +153,88 @@
 
   <AbilityDef>
     <defName>OT_Ability_StasisBarrage</defName>
-    <label>静滞弹幕</label>
-    <description>连续发射三发静滞弹，后两发随机落在第一发周围；每发落点引爆 2.9 格范围的电磁爆炸，范围内的敌人全部强制眩晕 30 秒。不伤殖民者、不毁建筑。</description>
-    <iconPath>UI/Commands/LaunchEMPShell</iconPath>
+    <label>千羽风暴</label>
+    <description>枢璃猛然扇动羽翼，朝面前的扇形区域连续射出大量翼片：扇形长 19 格、全角 60°，持续约 3 秒，冷却 8 秒，最多命中 24 名敌人。每片主翼片造成 240 点斩击伤害并穿透 150% 护甲；没死的敌人会被强制眩晕 30 秒。不伤殖民者、不毁建筑。</description>
+    <iconPath>UI/Abilities/OT_WingTempest</iconPath>
     <aiCanUse>true</aiCanUse>
+    <cooldownTicksRange>480</cooldownTicksRange>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
-      <range>23.9</range>
-      <warmupTime>3.5</warmupTime>
-      <forcedMissRadius>1.9</forcedMissRadius>
-      <soundCast>Shot_IncendiaryLauncher</soundCast>
-      <soundCastTail>GunTail_Medium</soundCastTail>
+      <range>19</range>
+      <warmupTime>0.5</warmupTime>
       <targetParams>
         <canTargetLocations>true</canTargetLocations>
       </targetParams>
     </verbProperties>
     <comps>
-      <li Class="OT.CompProperties_AbilityOTStasisBarrage">
-        <projectileDef>OT_Bullet_StasisShell</projectileDef>
-        <shotCount>3</shotCount>
-        <intervalTicks>12</intervalTicks>
+      <li Class="OT.CompProperties_AbilityOTWingTempest">
+        <halfAngleDegrees>30</halfAngleDegrees>
+        <maxTargets>24</maxTargets>
+        <damageAmount>240</damageAmount>
+        <armorPenetration>1.5</armorPenetration>
+        <stunTicks>1800</stunTicks>
+        <visualBladeCount>60</visualBladeCount>
+        <launchDelayTicks>12</launchDelayTicks>
+        <launchSpreadTicks>150</launchSpreadTicks>
+        <visualSpreadTicks>168</visualSpreadTicks>
+        <bladeDefs>
+          <li>OT_Bullet_WingBlade_A</li>
+          <li>OT_Bullet_WingBlade_B</li>
+          <li>OT_Bullet_WingBlade_C</li>
+        </bladeDefs>
       </li>
     </comps>
   </AbilityDef>
 
-  <!-- 静滞弹：沿用原版 EMP 弹的外观与 EMP 伤害基底，只把爆炸半径从 1.1 提到 2.9，并挂自定义弹丸类做强制 STUN。 -->
+  <!-- 千羽风暴的翼片弹丸：3 种视觉变体，继承原版 Projectile 的飞行与定向绘制，覆盖 Impact 结算载荷；不扫描沿途随机目标。 -->
   <ThingDef ParentName="BaseBullet">
-    <defName>OT_Bullet_StasisShell</defName>
-    <label>静滞弹</label>
+    <defName>OT_Bullet_WingBlade_A</defName>
+    <label>翼片</label>
+    <thingClass>OT.Projectile_OTWingBlade</thingClass>
     <graphicData>
-      <texPath>Things/Projectile/LauncherShot</texPath>
+      <texPath>Things/OT/Effects/OT_WingBlade_A</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
-      <color>(68,150,215)</color>
+      <drawSize>(0.46,0.92)</drawSize>
     </graphicData>
-    <thingClass>OT.Projectile_OTStasisShell</thingClass>
     <projectile>
-      <speed>40</speed>
-      <damageDef>EMP</damageDef>
-      <explosionRadius>2.9</explosionRadius>
-      <arcHeightFactor>0.2</arcHeightFactor>
-      <shadowSize>0.6</shadowSize>
+      <speed>70</speed>
+      <arcHeightFactor>0.03</arcHeightFactor>
+      <shadowSize>0.22</shadowSize>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_WingBlade_B</defName>
+    <label>翼片</label>
+    <thingClass>OT.Projectile_OTWingBlade</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Effects/OT_WingBlade_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.46,0.92)</drawSize>
+    </graphicData>
+    <projectile>
+      <speed>70</speed>
+      <arcHeightFactor>0.03</arcHeightFactor>
+      <shadowSize>0.22</shadowSize>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_WingBlade_C</defName>
+    <label>翼片</label>
+    <thingClass>OT.Projectile_OTWingBlade</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Effects/OT_WingBlade_C</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.46,0.92)</drawSize>
+    </graphicData>
+    <projectile>
+      <speed>70</speed>
+      <arcHeightFactor>0.03</arcHeightFactor>
+      <shadowSize>0.22</shadowSize>
     </projectile>
   </ThingDef>
 
