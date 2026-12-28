@@ -1,6 +1,6 @@
 # 超限科技：百倍核心
 
-**Overlimit Technology: 100× Core** — a RimWorld 1.7 mod by Albinoctilux
+**Overlimit Technology: 100× Core**. A RimWorld 1.7 mod by Albinoctilux.
 
 ![RimWorld 1.7](https://img.shields.io/badge/RimWorld-1.7-2f6f9f?style=flat-square)
 ![Harmony required](https://img.shields.io/badge/Harmony-required-e07b39?style=flat-square)
@@ -8,6 +8,8 @@
 ![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?style=flat-square)
 
 ![Preview](docs/Preview.png)
+
+![Shuli wing-flap three-view](docs/cover-wings.gif)
 
 作者：Albinoctilux ｜ 支持版本：RimWorld 1.7 ｜ 必需：Harmony ｜ 可选：Biotech、MonolynRace
 
@@ -19,45 +21,61 @@
 
 ### 这是什么
 
-《超限科技：百倍核心》给 RimWorld 加了一条“超限”科技线。所有超限科技的产物，都是以驱动宇宙加速膨胀过程中的熵增为代价产生的：机器不烧燃料，靠加速宇宙膨胀、推高熵值换来的时空能完成转化与提取，再凝成一件件造物。
+《超限科技：百倍核心》为 RimWorld 1.7 增加一条“超限”科技线。所有超限科技的产物，都以驱动宇宙加速膨胀产生的熵增为代价：机器不烧燃料，靠推高熵值换取时空能，再用它完成转化、提取和凝结。
 
-一项研究「超限技术」解锁整条线：材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。设计取向很简单：把原版里那些“要是再强一点就好了”的地方做到头，同时拆掉故障、EMP 瘫痪、自爆、短路、风化这些拖后腿的机制。所有内容也都有对齐原版尺度的市场价值，不会因为身价虚高把袭击点数一起推上去。
+研究「超限技术」一次解锁全部内容。内容去掉了故障、EMP 瘫痪、自爆、短路和风化这些常见麻烦，各物品与建筑的市场价值也对齐原版同级物品，避免财富虚高推高袭击点数。
 
-### 里面有什么
+### 内容一览
 
 | 类别 | 内容 |
 |---|---|
 | 研究 | 「超限技术」一项研究解锁全部内容 |
 | 材料 | 超限钢（矿脉 / 深钻 / 冶炼）、超极布料（种植 / 批量纺织） |
-| 建筑 | 发电机、蓄电池、控温器、炮塔、专用工作台、工具柜、次元收纳器、熵提机 |
+| 建筑 | 超限发电机、超限蓄电池、超限控温器、超限炮塔、超限工作台、超限工具柜、次元收纳器、熵提机 |
 | 武器 | 贯雷、引雷者（标准 / 雷暴）、冷光、血肉弥撒（五种模式） |
-| 植入物 | 超限之心、超限脊柱、带宽芯片、情绪稳定芯片 |
-| 装备 | 超限头盔、超限装甲、超限护盾腰带（成人与儿童通用） |
-| 农业 | 超极棉、高产土豆、产肉土豆（每株收成恰好一组） |
-| 机械体 | 超限远程机、超限近战机（需 Biotech，仅可孕育） |
+| 植入物 | 超限之心、超限脊柱、超限机控芯片、情绪稳定芯片 |
+| 装备 | 超限头盔、超限装甲、超限护盾腰带（成人与儿童通用）、实验服（仅枢璃可穿） |
+| 农业 | 超极棉、高产土豆、产肉土豆（每株收成刚好一组） |
+| 机械体 | 超限远程机、超限近战机、研析机（需 Biotech，只能孕育） |
+| 角色 | 枢璃·熵零（仿生种；入口默认只在开发者神模式下显示，可在模组设置里放开） |
 
-### 机制怎么玩
+### 玩法要点
 
-- **材料自己造**：超限钢能从地表矿脉挖、深钻井钻，也能在工作台批量冶炼；超极布料可以种，也可以拿任意布料、皮革或毛料批量纺织。
-- **一张工作台管全部**：所有超限配方都在专用工作台上，顺带能把有毒垃圾变成中性胺。
-- **建筑不添麻烦**：发电机与蓄电池给足余量；控温器不耗电、不耗燃料；炮塔自供电、全图射程、免疫 EMP、不会自爆。
-- **次元收纳器**：箱子看上去永远是空的，物品真实存在，但本体、堆叠数字、品质文字和点选全部隐藏；会腐烂的东西进去就是冷藏，还带可搜索的「内容」页签与两套可切换外观。
-- **熵提机**：不用矿、不用原料，直接把能量凝成物质；订单自动覆盖全游戏所有可开采矿脉的产物。
-- **武器各有玩法**：贯雷负责全覆盖压制；引雷者能在标准与雷暴之间切换，雷暴模式每发只扣一点真实伤害、无视护甲与减伤，边打边落雷；冷光永远保持贴图原貌；血肉弥撒有五种模式，其中帝王业火炮就是原版炼狱魔王那门攻城炮。
-- **穿上就是一整套**：头盔与装甲成人儿童通用，穿上后身体与内层衣物不再显示，只剩装备本身；护盾腰带不占衣物层，可以边开枪边挨打。
-- **机械体只能孕育**：不会野生成群，免疫 EMP，护甲与超限装甲同档。
+- **材料与工作台**：超限钢能从地表矿脉开采、用深钻井钻取，也能在工作台批量冶炼；超极布可以种超极棉，也能用普通布料、皮革或毛料（人皮除外）批量纺织。超限工作台负责全部超限配方，还能把有毒垃圾变成中性胺。
+- **建筑**：超限发电机默认输出一千万瓦，蓄电池默认储能一千万瓦时，数值可在模组设置中调整；超限控温器不耗电、不烧燃料，可把房间锁定在 -273～200 ℃ 之间的任意温度；超限炮塔自供电、覆盖整张地图，免疫 EMP，不会自爆；超限工具柜给旁边的工作台提供 +500% 工作速度系数，每台工作台最多连一个。
+- **次元收纳器与熵提机**：次元收纳器容量 2000 组，存入后物品本体、堆叠数字和品质文字全部隐藏，检查面板只显示容量与外观；箱内自带冷藏，会腐烂的物品放进去就不再腐烂；「内容」页签可以搜索，也可以丢出一部分或全部；外壳有金属面和宇宙面两套贴图，可随时切换。熵提机是一台 2×2 的提取机台，在「订单」页签里下达矿物提取单后，殖民者用采矿技能作业，不需要任何原料，也不要求地图上有对应矿床；订单列表会自动收录全游戏可开采矿脉的产物，作业时顶面会切换成发光的宇宙面。
+- **武器**：贯雷三十连发、全图射程，每发附带 EMP；引雷者可切换五连发标准模式和连续射击的雷暴模式，雷暴每发只扣一点无视护甲与减伤的真实伤害，并持续引落闪电，被雷暴射击或落雷命中的敌人移动速度会被压到 0.5 格/秒（持续 3 秒，重复命中刷新）；冷光是一把半秒一击的能量长剑；血肉弥撒可在射击、心灵冲击、心灵错乱、生物突变和帝王业火炮之间切换，帝王业火炮沿用原版炼狱魔王的攻城炮。全部超限武器不会对殖民者（友方）造成伤害，可在模组设置「超限科技」里关闭「超限武器不伤害殖民者（友方）」来允许友伤。
+- **植入物与装备**：超限之心强化几乎全部身体机能，并加速自愈与免疫恢复；超限脊柱把部件效率提到 125%，并把所有伤害的承受系数压到三成；超限机控芯片提供 +500 机械带宽，并让机械师的指挥范围覆盖全图；情绪稳定芯片彻底阻断精神崩溃。超限头盔和超限装甲成人与儿童都能穿，穿上后身体与内层衣物不显示；超限护盾腰带约可挡三百点弹丸伤害，不占衣物层，可以边开枪边挨打；实验服是最外层（Shell）外套，只有枢璃能穿，研究 +5%、异常研究 +10%。
+- **作物**：超极棉、高产土豆、产肉土豆在 -100～200 ℃ 都能生长，一株收成刚好一组。
+- **机械体**：全部只能通过机械体培育器孕育，不会野生生成，免疫 EMP。超限远程机保留搬运机的作业能力，固定装备全图射程并附带 EMP 的「贯雷」；超限近战机同样保留搬运作业，固定装备能量长剑「冷光」；两台都在大型培育器孕育，重量级为中型，小型与大型机械充电器都能用。研析机只启用研究这一项工作，需要机械师接管并设为工作模式才会自己上研究台；涂装跟随原版「管理机械族」面板顶部的颜色，自带近战与护盾可作自卫。
+
+### 枢璃·熵零
+
+枢璃·熵零是仿生种人形角色。名和昵称都是「枢璃」，姓「熵零」，角色信息里显示为「枢璃 熵零」。她默认只做研究，也能格斗和射击；靠机械能量运转：能量低于 25% 自行去充电站，殖民者可背去；平时只消耗能量，能量降到 10% 时冻结能量、改消耗饮食条，饮食条耗尽后才继续消耗剩余的 10% 能量，能量归零才休眠，饿着也不会营养不良。不需要舒适、室外、睡眠、药物，仍在意美观，崩溃临界值极低。她能负重 300 kg，身上固定植入一枚超限机控芯片（+500 机械带宽，指挥范围覆盖全图）。固定特质为过目不忘、速学者、无性恋、善良和俊俏，做的饭不会引起食物中毒。
+
+她的基因是完美免疫、不衰、无痕身躯、超凡代谢、不老、无需呼吸、不孕、无需睡眠和铁胃；天赋是机械长跃、升空俯冲、机械复活、静滞脉冲和静滞弹幕。收起羽翼时可用机械长跃，展开羽翼后换成升空俯冲：掠向远处落点，落地引发电磁爆炸并把落点附近的敌人全部强制眩晕 30 秒。静滞脉冲以自身为中心引爆 8.9 格范围的电磁爆炸，冷却 8 秒；静滞弹幕连发三发静滞弹，后两发随机落在第一发周围，每发爆炸范围 2.9 格；两者同样把爆炸范围内的敌人全部强制眩晕 30 秒。这三个技能都不伤殖民者、不毁建筑。其中「无需呼吸」来自 Odyssey，机械长跃与机械复活来自 Biotech，其余三项由本模组提供。
+
+外形使用专属的躯干、头部和头发贴图。新召唤时会自带极佳品质的超极布料衬衫、超极布料裤子和防弹背心；旧存档里的同款衬衫与裤子也会换成超极布料。同时穿内层与中层时显示针织马甲，只穿内层时显示正装衬衫，穿除实验服以外的外层服饰时显示双排扣长大衣，穿超限装甲或动力甲、执政官甲、真空服等全身装甲类服饰时显示白瓷全身甲。戴超限头盔、配套全身装甲的头盔（海军、斥候、圣装斥候、圣装海军、骑士、圣装骑士、机械领主、真空服头盔）、机械指挥官头盔或机控耳机（集成、无线、矩阵耳机、枪械联控器）时，显示不遮脸的翼冠耳机甲；其余头饰——没有对应全身装甲的头盔（简易、防弹、儿童、灵质头盔），以及软帽、兜帽、头巾或面罩类——一律显示深灰贝雷帽。另外可以穿专属的实验服。她穿上的衣物会自动重排成贴合身形的样子；同时戴多件头饰只显示其中一件，穿超限装甲时不显示身体与内层衣物，戴头盔时脸部与头发照常露出。背后有一对陶瓷散热鳍片配冷白偏蓝超限钢骨架的机械羽翼，平时静静收在背后；选中她时可以隐藏或展开这对羽翼，默认展开。征召时若羽翼展开，她会扇动羽翼浮空，移动速度提高 50%；收起羽翼或取消征召后落地。
+
+背景故事为幼年「零号基准体」、成年「熵零守望者」。她原本是一颗由军官大脑裂解扫描而成的高级次生核心，后来成为多核仿生大脑的零号主核。作为零号主核，她不受腐化方尖碑复制、畸变与绑架方尖碑、负面心灵仪式、精神崩溃、亡灵 / 金立方 / 金属恐怖控制、食尸鬼化、器官摘取、低科技义体安装与次生核扫描影响；心灵宰杀与心灵冲击会反噬施术者，死亡拒绝仪式仍可接受，普通伤害与战斗照常。
+
+每个存档最多一位枢璃。她离开地图满游戏内一小时后会自动回归；如果死亡，尸体会在 3 秒后带着折跃特效消失，她随即回到殖民地。建筑菜单「超限科技」页签默认只在开发者神模式下显示两个按钮；在模组设置里关闭「枢璃的生成 / 回归命令只允许在神模式下出现」后，正常游玩也能看到并使用：
+
+- 「召唤枢璃·熵零」：首次生成，或在她离图、被收起时召回；已在地图上时会提示无需召唤，已死亡时会提示她将在几秒后折跃回归。
+- 「让枢璃·熵零从此存档消失」：把她连同装备、物品栏、健康、技能与关系一起收起保存，不删除角色；收起期间不会自动回归，再点「召唤枢璃·熵零」即可原样取回。已死亡时无法收起。
 
 ### 安装
 
 1. 在 Steam 创意工坊订阅本模组。
-2. 在 Mod 列表启用 **Harmony** 与 **超限科技：百倍核心**；机械体、带宽芯片和帝王业火炮模式需要 **Biotech**。
+2. 在 Mod 列表启用 **Harmony** 与 **超限科技：百倍核心**；机械体、超限机控芯片和帝王业火炮模式需要 **Biotech**。
 
 次元收纳器不依赖 Adaptive Storage，熵提机不依赖 Mines 2.0；本模组的物品不会被非玩家派系生成或携带。
 
 ### 依赖与兼容
 
 - **必需**：[Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
-- **可选**：Biotech（机械体、带宽芯片、帝王业火炮）
+- **可选**：Biotech（机械体、超限机控芯片、帝王业火炮、枢璃与仿生种）
+- **可选**：Odyssey（「无需呼吸」基因）
 - **可选**：MonolynRace（墨诺灵穿戴超限头盔 / 装甲时使用专属外观）
 - **版本**：RimWorld 1.7
 
@@ -73,50 +91,65 @@
 
 ### What it is
 
-Overlimit Technology adds a RimWorld 1.7 tech line. Every overlimit creation is produced at the cost of driving the entropy increase of an accelerating universe: the machines burn no fuel, instead speeding up cosmic expansion and raising entropy to convert and extract spacetime energy, then condensing it into matter.
+Overlimit Technology: 100× Core adds an Overlimit tech line to RimWorld 1.7. Every Overlimit creation is paid for with the entropy increase of an accelerating universe: its machines burn no fuel, raise entropy to draw spacetime energy, then use that energy to convert, extract and condense matter.
 
-A single research project, *Overlimit Technology*, unlocks the whole branch: materials, a dedicated workbench, power and climate control, a turret, weapons, implants, armor, crops and two mechanoids you can only gestate yourself. The goal is simple: take the “if only it were a bit stronger” parts of vanilla all the way, while removing the annoyances — breakdowns, EMP stuns, self-detonation, short circuits and deterioration. Every item also carries a market value on the vanilla scale, so wealth and raid points stay sane.
+One research project, Overlimit Technology, unlocks the whole branch. The mod removes breakdowns, EMP stuns, self-detonation, short circuits and deterioration, and sets every item and building to a market value on the vanilla scale so wealth and raid points stay reasonable.
 
 ### What's inside
 
 | Category | Content |
 |---|---|
-| Research | One project, “Overlimit Technology”, unlocks everything |
+| Research | Overlimit Technology, one project that unlocks everything |
 | Materials | Overlimit Steel (veins / deep drill / smelting), Super Cloth (farming / bulk weaving) |
-| Buildings | Generator, battery, temperature locker, turret, dedicated workbench, tool cabinet, Dimensional Storage, Entropy Extractor |
+| Buildings | Overlimit Generator, Battery, Temperature Locker, Turret, Workbench, Tool Cabinet, Dimensional Storage, Entropy Extractor |
 | Weapons | Thunderpiercer, Thunderbringer (Standard / Storm), Coldlight, Flesh Mass (five modes) |
-| Implants | Overlimit Heart, Overlimit Spine, Bandwidth Chip, Emotional Stabilizer Chip |
-| Apparel | Overlimit Helmet, Overlimit Armor, Overlimit Shield Belt (adults and children) |
+| Implants | Overlimit Heart, Overlimit Spine, Mech-Control Chip, Emotional Stabilizer Chip |
+| Apparel | Overlimit Helmet, Overlimit Armor, Overlimit Shield Belt (adults and children), Lab Coat (Shuli only) |
 | Agriculture | Super Cotton, High-Yield Potato, Meat Potato (one full stack per plant) |
-| Mechanoids | Overlimit Ranged Mech, Overlimit Melee Mech (Biotech, gestated only) |
+| Mechanoids | Overlimit Ranged Mech, Overlimit Melee Mech, Researchoid (Biotech; gestated only) |
+| Character | Shuli, the humanoid Overlimit Research Android (menu entries appear in developer-mode God mode by default; can be enabled in mod settings) |
 
 ### How it plays
 
-- **Make your own materials**: mine Overlimit Steel from surface veins, deep-drill it, or smelt it in bulk at the workbench; grow Super Cloth or bulk-weave it from any cloth, leather or wool.
-- **One workbench for everything**: every Overlimit recipe lives on the dedicated bench, which also turns toxic wastepacks into neutroamine.
-- **Buildings that stay out of the way**: generous power and storage; a climate locker that needs no power or fuel; a self-powered, map-wide turret that ignores EMP and never self-detonates.
-- **Dimensional Storage**: the shelf always looks empty — items are real, but their sprites, stack numbers, quality labels and clicks are all hidden, with cold storage, a searchable Contents tab and two switchable skins.
-- **Entropy Extractor**: no ore and no ingredients; energy condenses straight into matter, with bills covering every minable product in the game.
-- **Weapons with character**: Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm, and in Storm mode each shot deals one point of true damage that ignores armor and mitigation while lightning keeps falling; Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
-- **Wear the set**: helmet and armor fit adults and children and hide the body and inner layers underneath; the shield belt takes no apparel layer, so you can keep shooting.
-- **Mechanoids are gestated only**: never spawned in the wild, EMP-immune, with armor matching the Overlimit Armor.
+- **Materials and workbench**: Overlimit Steel can be mined from surface veins, deep-drilled or smelted in batches at the workbench. Super Cloth comes from Super Cotton or from bulk weaving with ordinary cloth, leather or wool (human leather excluded). The Overlimit Workbench handles every Overlimit recipe and turns toxic wastepacks into neutroamine.
+- **Buildings**: the Overlimit Generator outputs 10,000,000 W and the Battery stores 10,000,000 Wd by default, both adjustable in mod settings. The Temperature Locker holds a room at any temperature from -273 °C to 200 °C without power or fuel. The Overlimit Turret is self-powered, covers the whole map, ignores EMP and never self-detonates. The Tool Cabinet gives a nearby workbench a +500% work speed factor, one per bench.
+- **Dimensional Storage and Entropy Extractor**: Dimensional Storage holds 2,000 stacks. Stored items, stack counts and quality labels are hidden, and the inspect pane shows capacity and skin. Perishables inside stay frozen; the Contents tab supports search and partial or full drops; the shell switches between a metal face and a cosmic face. The Entropy Extractor is a 2×2 bench: queue mineral extraction bills and colonists work them with Mining skill, with no ingredients and no deposit required. Bills cover every minable product in the game, and the top switches to a glowing cosmic face while work is under way.
+- **Weapons**: Thunderpiercer fires 30 rounds across the whole map, each with EMP. Thunderbringer switches between a five-round Standard mode and a continuous Storm mode; each Storm shot deals one point of true damage that ignores armor and mitigation and keeps calling down lightning, and enemies hit by Storm shots or lightning have their move speed forced down to 0.5 cells/s for 3 seconds, refreshed on every hit. Coldlight is an energy longsword with a 0.5-second swing. Flesh Mass switches among Shoot, Psychic Slaughter, Psychic Coma, Biomutation and Hellsphere Cannon, the last being the Apocriton's siege cannon. Overlimit weapons never harm colonists (friendlies); turn off "Overlimit weapons never harm colonists (friendlies)" in the Overlimit Technology mod settings to allow friendly fire.
+- **Implants and apparel**: Overlimit Heart boosts almost every body function and speeds healing and immunity. Overlimit Spine raises part efficiency to 125% and reduces every incoming damage factor to 30%. The Mech-Control Chip adds +500 mech bandwidth and map-wide command range. The Emotional Stabilizer Chip prevents mental breaks. Overlimit Helmet and Armor fit adults and children and hide the body and inner layers when worn. The Overlimit Shield Belt absorbs about 300 points of projectile damage, takes no apparel layer and lets you keep firing. The Lab Coat is a Shell-layer coat for Shuli only, with +5% research and +10% entity study.
+- **Crops**: Super Cotton, High-Yield Potato and Meat Potato grow from -100 °C to 200 °C, and each plant yields one full stack.
+- **Mechanoids**: all are gestated only, never spawned in the wild, and immune to EMP. The Overlimit Ranged Mech keeps the hauler work types and carries Thunderpiercer with map-wide range and EMP on every shot. The Overlimit Melee Mech also keeps hauler work and carries the energy longsword Coldlight. Both are gestated in the Large MechGestator, are Medium weight class and can use both small and large mech chargers. The Researchoid enables only Research work and heads to a research bench on its own once a mechanitor sets it to Work mode. Its paint follows the vanilla mech color chosen at the top of the Mechanoids panel, and it carries a melee attack and a shield for self-defense.
+
+### Shuli
+
+Shuli is the humanoid Overlimit Research Android. Her given name and nickname are both "枢璃" and her family name is "熵零", shown in the info panel as "枢璃 熵零". She researches by default and can also fight in melee or with guns. She runs on mech energy: below 25% she seeks a charger, and colonists can carry her there. She normally drains only energy; at 10% energy is frozen while her food bar drains; once food runs out, the last 10% energy drains, and she shuts down at 0. She never gets malnutrition from hunger. She needs no comfort, the outdoors, sleep or drugs, still cares about beauty, and has an extremely low mental break threshold. She can carry 300 kg and always has a Mech-Control Chip implanted (+500 mech bandwidth, map-wide command range). Her fixed traits are Great Memory, Fast Learner, Asexual, Kind and Pretty, and her cooking never causes food poisoning.
+
+Her genes are Perfect Immunity, Non-senescent, Scarless, Archite Metabolism, Ageless, Breathless, Sterile, Never sleep and Strong Stomach. Her abilities are Mech Longjump, Aerial Dive, Mech Resurrection, Stasis Pulse and Stasis Barrage. Mech Longjump works only with her wings folded; unfolded wings replace it with Aerial Dive, which carries her to a distant landing spot, sets off an EMP blast and stuns every enemy in range for 30 seconds. Stasis Pulse blasts the 8.9-cell area around her with EMP on an 8-second cooldown, and Stasis Barrage fires three stasis shells in a row, the second and third landing at random around the first, each with a 2.9-cell blast; both stun every enemy caught in the blast for 30 seconds. None of the three harms colonists or damages buildings. Breathless comes from Odyssey; Mech Longjump and Mech Resurrection come from Biotech, and the other three are provided by this mod.
+
+She uses custom torso, head and hair art. A newly summoned Shuli arrives with excellent-quality shirt, pants and flak vest. With an inner and middle layer on, she shows the knit vest look; with only an inner layer, she shows the formal shirt; any outer garment other than her Lab Coat shows the double-breasted overcoat, and Overlimit Armor or full-body armor such as power armor, cataphract armor or a vacsuit shows a white ceramic suit. Overlimit Helmet, helmets paired with full-body armor (marine, recon, prestige recon, prestige marine, cataphract, prestige cataphract, mechlord and vacsuit helmets), the mechcommander helmet and mech headsets (integrator, airwire, array, gunlink) show an open winged headset helm that leaves her face uncovered; every other head piece—helmets with no matching full-body armor (simple, flak, kid and eltex helmets), soft hats, hoods and masks—shows a dark grey beret. She can also wear her own Lab Coat. Any garment she puts on refits itself to her body. Only one head item shows when several are worn. Overlimit Armor hides her body and inner layers, while helmets leave her face and hair visible. A pair of mechanical wings—ceramic heat-sink fins on a cold white-blue overlimit-steel frame—rests behind her; select her to hide or unfold them, shown by default. When drafted with her wings unfolded, she flaps them, hovers above the ground and moves 50% faster; hiding her wings or leaving draft grounds her.
+
+Her backstories are "零号基准体" in childhood and "熵零守望者" in adulthood. She began as an advanced subcore scanned from an officer's brain and later became the zeroth core of a multi-core bionic brain. As the zeroth core, she is unaffected by corrupted-obelisk duplication, mutator and abductor obelisks, harmful psychic rituals, mental breaks, revenant, golden cube and metalhorror control, ghoulification, organ harvesting, low-tech prosthetics and subcore scanning. Psychic slaughter and psychic shock reflect onto the caster, Death Refusal still works on her, and ordinary damage and combat apply as usual.
+
+One Shuli per save. If she leaves the map, she returns on her own after one in-game hour. If she dies, her corpse vanishes with the skip effect after 3 seconds and she returns to the colony. The Overlimit category in the Architect menu shows two buttons in developer-mode God mode by default; turn off "枢璃的生成 / 回归命令只允许在神模式下出现" (Shuli's summon / return commands appear only in God mode) in the mod settings to show and use them in normal play:
+
+- "召唤枢璃·熵零" (Summon Shuli): spawns her for the first time, or recalls her when she is off-map or stowed away. If she is already on a map, it says no summon is needed; if she is dead, it says she will skip back in a few seconds.
+- "让枢璃·熵零从此存档消失" (Stow Shuli away): puts her, her gear, inventory, health, skills and relationships into storage. Nothing is deleted. She does not return on her own while stowed; click Summon Shuli to bring her back unchanged. She cannot be stowed while dead.
 
 ### Installation
 
 1. Subscribe on Steam Workshop.
-2. Enable **Harmony** and **Overlimit Technology: 100× Core** in the mod list; **Biotech** is needed for mechanoids, the bandwidth chip and the Hellsphere Cannon mode.
+2. Enable **Harmony** and **Overlimit Technology: 100× Core** in the mod list. **Biotech** is required for mechanoids, the Mech-Control Chip and the Hellsphere Cannon mode.
 
-Dimensional Storage does not depend on Adaptive Storage; the Entropy Extractor does not depend on Mines 2.0. Other factions never spawn or carry this mod's items.
+Dimensional Storage does not depend on Adaptive Storage, and the Entropy Extractor does not depend on Mines 2.0. Other factions never spawn or carry this mod's items.
 
 ### Requirements
 
-- **Required**: [Harmony](https://steamcommunity.com/workshop/filedetails/?id=2009463077)
-- **Optional**: Biotech (mechanoids, bandwidth chip, Hellsphere Cannon)
-- **Optional**: MonolynRace (Monolyn-specific look for the Overlimit helmet / armor)
+- **Required**: [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
+- **Optional**: Biotech (mechanoids, Mech-Control Chip, Hellsphere Cannon)
+- **Optional**: MonolynRace (Monolyn-specific look for the Overlimit Helmet and Armor)
 - **Game version**: RimWorld 1.7
 
 ### More
 
 - [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3858141374)
 - [Changelog](CHANGELOG.md)
-- [Workshop copy (CN / EN)](docs/创意工坊文案_中英.txt)
+- [Workshop page copy (CN / EN)](docs/创意工坊文案_中英.txt)

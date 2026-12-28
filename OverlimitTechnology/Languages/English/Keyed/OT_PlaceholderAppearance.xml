@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 第二百三十五轮：Character Editor 读 Translator.Translate(defName) 的三个占位外观名；
+       非中文语言下的 Keyed 查找会回退到 defaultLanguage（English），显示这里的英文。 -->
+  <OT_Body_Shuli>Shuli · Torso</OT_Body_Shuli>
+  <OT_Head_Shuli>Shuli · Head</OT_Head_Shuli>
+  <OT_Hair_Shuli>Shuli · Hair</OT_Hair_Shuli>
+
+</LanguageData>

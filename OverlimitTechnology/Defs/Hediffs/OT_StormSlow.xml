@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       引雷者“雷暴”模式的减速效果（2026-12-24 新增）
+       · 被雷暴射击或落雷命中的敌人，移动速度最多 0.5 格/秒；
+       · 持续 3 秒（180 tick），重复命中刷新持续时间；
+       · 数值压制由 Source/StormSlow.cs 的 StatWorker.GetValue Postfix 实现；
+       · 不会影响玩家派系友方（除非在模组设置里关闭友伤保护）。
+       ============================================================ -->
+  <HediffDef>
+    <defName>OT_StormSlow</defName>
+    <label>雷暴压制</label>
+    <description>引雷者雷暴模式留下的电流压制：移动速度被强制压低，重复命中刷新持续时间。</description>
+    <hediffClass>OT.Hediff_OTStormSlow</hediffClass>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>180</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>180</maxSeverity>
+  </HediffDef>
+</Defs>

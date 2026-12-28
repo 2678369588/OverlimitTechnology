@@ -15,7 +15,7 @@
   <RecipeDef>
     <defName>OT_MakePlasteel100x</defName>
     <label>批量冶炼超限钢x10</label>
-    <description>把钢铁与玻璃钢放进超限工作台的坩埚里重结晶一次：分子结构被强行推到极限，冷却后就是超限钢。一次能出十份。</description>
+    <description>把钢铁与玻璃钢放进超限工作台的坩埚里重结晶一次：分子结构被强行推到极限，冷却后就是超限钢。</description>
     <jobString>正在批量冶炼超限钢。</jobString>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -69,7 +69,7 @@
   <RecipeDef>
     <defName>OT_MakePlasteel100x100</defName>
     <label>批量冶炼超限钢x100</label>
-    <description>一次性把大批钢铁与玻璃钢放进超限工作台重结晶，出炉就是一百份超限钢。适合给整支队伍换装时备料。</description>
+    <description>一次性把大批钢铁与玻璃钢放进超限工作台重结晶，出炉就是整批超限钢。适合给整支队伍换装时备料。</description>
     <jobString>正在大批量冶炼超限钢。</jobString>
     <workAmount>60000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -131,7 +131,7 @@
   <RecipeDef MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_MakeNeutroamineFromWastepack</defName>
     <label>有毒垃圾转化为中性胺</label>
-    <description>把有毒垃圾压进超限工作台的分解腔，拆掉其中的毒性官能团，剩下的合成前体重新结晶成中性胺。十包垃圾出一份。研究超限技术后即可在超限工作台直接下单，不需要医药生产研究。</description>
+    <description>把有毒垃圾压进超限工作台的分解腔，拆掉其中的毒性官能团，剩下的合成前体重新结晶成中性胺。研究超限技术后即可在超限工作台直接下单，不需要医药生产研究。</description>
     <jobString>正在转化有毒垃圾。</jobString>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -185,7 +185,7 @@
   <RecipeDef>
     <defName>OT_WeaveSuperClothx10</defName>
     <label>批量纺织超极布料x10</label>
-    <description>把任意布料、皮革或毛料送进超限工作台的织机，纤维被拆散、拉长，再重新排成分子级的长链，织出来的就是超极布料。一次出十份，人皮与超极布料自身不能作原料。</description>
+    <description>把任意布料、皮革或毛料送进超限工作台的织机，纤维被拆散、拉长，再重新排成分子级的长链，织出来的就是超极布料。人皮与超极布料自身不能作原料。</description>
     <jobString>正在纺织超极布料。</jobString>
     <workAmount>180</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -231,7 +231,7 @@
   <RecipeDef>
     <defName>OT_WeaveSuperClothx100</defName>
     <label>批量纺织超极布料x100</label>
-    <description>一次织出整批超极布料：大批布料、皮革或毛料一起过织机，纤维重排成分子级的长链，出布一百份。适合给整支队伍换装时备料，人皮与超极布料自身不能作原料。</description>
+    <description>一次织出整批超极布料：大批布料、皮革或毛料一起过织机，纤维重排成分子级的长链。适合给整支队伍换装时备料，人皮与超极布料自身不能作原料。</description>
     <jobString>正在大批量纺织超极布料。</jobString>
     <workAmount>1800</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>

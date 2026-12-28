@@ -21,7 +21,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>OT_Workbench</defName>
     <label>超限工作台</label>
-    <description>以精密装配台为骨架、按超限核心规格重铸的工作台。导轨与夹具一路延伸到两端，从一把连发三十发的枪，到一颗能替换心脏的泵体，所有超限造物都只能在这张台子上成形。
+    <description>以精密装配台为骨架、按超限核心规格重铸的工作台。导轨与夹具一路延伸到两端，从连发枪械到能替换心脏的泵体，所有超限造物都只能在这张台子上成形。
 
 台面是抛光过的纯白合金，接缝里透出一线几乎看不出的冷光。加工时，整条台沿会一起亮起来。</description>
     <thingClass>Building_WorkTable</thingClass>

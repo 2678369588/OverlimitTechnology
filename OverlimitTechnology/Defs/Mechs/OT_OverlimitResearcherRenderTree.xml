@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       第一百零九轮：人形超限研究机（仿生体）专属渲染树。
+
+       复制原版 Humanlike 渲染树的完整结构（Body / 纹身 / 伤口 / 襁褓 / 服饰根 / 覆膜，
+       Head 残桩 / 头 / 纹身 / 胡须 / 头发 / 伤口 / 头饰根 / 覆膜 / 状态，以及武器节点），
+       只把三个外观节点换成 OT 的专属子类：
+         · Body → OT.OT_PawnRenderNode_Body（直接返回专属躯干贴图，穿超限装甲时换透明底图）
+         · Head → OT.OT_PawnRenderNode_Head + OT.OT_PawnRenderNodeWorker_Head
+                  （直接返回专属头像贴图，戴超限头盔且本次显示帽子时换透明底图；
+                    Head 偏移与 1.3× 网格配套）
+         · Hair → OT.OT_PawnRenderNode_Hair（直接返回专属头发贴图）
+       第一百二十八轮：移除第一百二十六轮加的 Default outfit 默认着装节点——
+       实验服改为可装备外套 OT_Apparel_LabCoat（Shell 外层），不穿时不显示；
+       第一百四十三轮：实验服改走原版默认服饰节点（MeshSetFor 补丁按 1.3× 网格渲染），
+       不再写自定义 renderNodeProperties；本树恢复为只有 Body / Head / Hair 三层专属贴图。
+       因此本角色的发型、头部、躯干不再依赖原版体型 / 头型 / 发型 / 饰品贴图，也不再用 Harmony
+       去改原版 HumanlikeMeshPoolUtility / PawnRenderNodeWorker_Head 的公共方法。
+       在 Defs/Mechs/OT_OverlimitResearcherPawn.xml 的种族 <race><renderTree> 指向本树。
+       第一百九十二轮：Root 下新增 Wings 羽翼节点（OT.OT_PawnRenderNode_Wings +
+       OT.OT_PawnRenderNodeWorker_Wings）：正面 / 侧面在身体与大衣之后（baseLayer -10）；
+       背面压在深色大衣之上、头发与头饰之下（dataNorth.layer 89）。
+       原版 1.7 的 ProcessApparel 会把 Shell 层外套（大衣 / 实验服 / 装甲）在北向的渲染层
+       强制提到 88（壳层北向特例），为了保持背面「大衣 < 羽翼 < 头发 < 头饰 < 状态」的层序，
+       本树把 Hair 的 baseLayer 由 62 提到 90、ApparelHead 根由 70 提到 92（正面 / 侧面
+       相对层序不变，仍在状态条 100 之下）。贴图与 512 画布 / 1.3× 网格同角色一致，
+       站立显示静态三视图，移动播放 8 帧飞行动作。
+       ============================================================ -->
+  <PawnRenderTreeDef>
+    <defName>OT_OverlimitResearcher</defName>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <debugLabel>Body</debugLabel>
+          <nodeClass>OT.OT_PawnRenderNode_Body</nodeClass>
+          <workerClass>PawnRenderNodeWorker_Body</workerClass>
+          <tagDef>Body</tagDef>
+          <skipFlag>Body</skipFlag>
+          <colorType>Skin</colorType>
+          <useRottenColor>true</useRottenColor>
+          <useSkinShader>true</useSkinShader>
+          <children>
+            <li Class="PawnRenderNodeProperties_Tattoo" MayRequire="Ludeon.RimWorld.Ideology">
+              <debugLabel>Body tattoo</debugLabel>
+              <nodeClass>PawnRenderNode_Tattoo_Body</nodeClass>
+              <workerClass>PawnRenderNodeWorker_Body_Tattoo</workerClass>
+              <colorType>Skin</colorType>
+              <useRottenColor>true</useRottenColor>
+              <baseLayer>2</baseLayer>
+              <rotDrawMode>Fresh, Rotting</rotDrawMode>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Wounds - pre apparel</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <baseLayer>8</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Swaddle" MayRequire="Ludeon.RimWorld.Biotech">
+              <debugLabel>Baby swaddle</debugLabel>
+              <nodeClass>PawnRenderNode_Swaddle</nodeClass>
+              <workerClass>PawnRenderNodeWorker_Swaddle</workerClass>
+              <texPath>Things/Pawn/Humanlike/Apparel/SwaddledBaby/Swaddled_Child</texPath>
+              <swaddleColorOffset>0.1</swaddleColorOffset>
+              <brightnessRange>0.6~0.89</brightnessRange>
+              <baseLayer>10</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <debugLabel>Apparel root</debugLabel>
+              <tagDef>ApparelBody</tagDef>
+              <baseLayer>20</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Wounds - post apparel</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+              <overlayOverApparel>true</overlayOverApparel>
+              <overlayLayer>Body</overlayLayer>
+              <baseLayer>30</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Firefoam</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <baseLayer>40</baseLayer>
+            </li>
+          </children>
+        </li>
+
+        <li>
+          <debugLabel>Head stump</debugLabel>
+          <nodeClass>PawnRenderNode_Stump</nodeClass>
+          <workerClass>PawnRenderNodeWorker_Stump</workerClass>
+          <texPath>Things/Pawn/Humanlike/Heads/None_Average_Stump</texPath>
+          <baseLayer>50</baseLayer>
+          <colorType>Skin</colorType>
+          <skipFlag>Head</skipFlag>
+          <useSkinShader>true</useSkinShader>
+          <useRottenColor>true</useRottenColor>
+          <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        </li>
+        <li>
+          <debugLabel>Head</debugLabel>
+          <nodeClass>OT.OT_PawnRenderNode_Head</nodeClass>
+          <workerClass>OT.OT_PawnRenderNodeWorker_Head</workerClass>
+          <tagDef>Head</tagDef>
+          <skipFlag>Head</skipFlag>
+          <baseLayer>50</baseLayer>
+          <colorType>Skin</colorType>
+          <useRottenColor>true</useRottenColor>
+          <useSkinShader>true</useSkinShader>
+          <children>
+            <li Class="PawnRenderNodeProperties_Tattoo" MayRequire="Ludeon.RimWorld.Ideology">
+              <debugLabel>Head tattoo</debugLabel>
+              <nodeClass>PawnRenderNode_Tattoo_Head</nodeClass>
+              <workerClass>PawnRenderNodeWorker_Tattoo_Head</workerClass>
+              <rotDrawMode>Fresh, Rotting</rotDrawMode>
+              <colorType>Skin</colorType>
+              <baseLayer>52</baseLayer>
+            </li>
+            <li>
+              <debugLabel>Beard</debugLabel>
+              <nodeClass>PawnRenderNode_Beard</nodeClass>
+              <workerClass>PawnRenderNodeWorker_Beard</workerClass>
+              <rotDrawMode>Fresh, Rotting</rotDrawMode>
+              <colorType>Hair</colorType>
+              <skipFlag>Beard</skipFlag>
+              <baseLayer>60</baseLayer>
+            </li>
+            <li>
+              <debugLabel>Hair</debugLabel>
+              <nodeClass>OT.OT_PawnRenderNode_Hair</nodeClass>
+              <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
+              <rotDrawMode>Fresh, Rotting</rotDrawMode>
+              <colorType>Hair</colorType>
+              <skipFlag>Hair</skipFlag>
+              <!-- 第一百九十二轮：62 → 90，配羽翼背面层 89 / 壳层北向 88，见文件头说明 -->
+              <baseLayer>90</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Head wounds</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+              <overlayLayer>Head</overlayLayer>
+              <baseLayer>65</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <debugLabel>Apparel root</debugLabel>
+              <tagDef>ApparelHead</tagDef>
+              <!-- 第一百九十二轮：70 → 92，保持头饰仍在头发（90）与羽翼（89）之上 -->
+              <baseLayer>92</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Firefoam</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+              <overlayLayer>Head</overlayLayer>
+              <baseLayer>85</baseLayer>
+            </li>
+            <li Class="PawnRenderNodeProperties_Overlay">
+              <debugLabel>Status overlay</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayStatus</workerClass>
+              <baseLayer>100</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li>
+          <debugLabel>Wings</debugLabel>
+          <nodeClass>OT.OT_PawnRenderNode_Wings</nodeClass>
+          <workerClass>OT.OT_PawnRenderNodeWorker_Wings</workerClass>
+          <baseLayer>-10</baseLayer>
+          <useGraphic>true</useGraphic>
+          <drawData>
+            <dataNorth>
+              <!-- 高于原版 Shell 北向特例层 88，低于头发 90 / 头饰 92 / 状态 100 -->
+              <layer>89</layer>
+            </dataNorth>
+          </drawData>
+        </li>
+        <li Class="PawnRenderNodeProperties_Carried">
+          <debugLabel>Weapon/carried thing</debugLabel>
+          <workerClass>PawnRenderNodeWorker_Carried</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+</Defs>

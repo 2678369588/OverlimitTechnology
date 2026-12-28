@@ -33,7 +33,7 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_SuperCotton</defName>
     <label>超极棉</label>
-    <description>以普通棉花为底、被超限核心重新编码纤维结构的作物。零下百度的风雪和两百度的高温里都能照常生长，土质肥沃或贫瘠也几乎不影响收成，一夜之间长出的纤维就够织一整件衣服，一株收成的纤维恰好装满一组（75 份）。
+    <description>以普通棉花为底、被超限核心重新编码纤维结构的作物。从极寒的风雪到酷热的高温里都能照常生长，土质肥沃或贫瘠也几乎不影响收成，一夜之间长出的纤维就够织一整件衣服，一株收成的纤维恰好装满一组。
 
 夜里，棉铃会透出一层很淡的白光，远远看去田里白了一片。</description>
     <statBases>
@@ -88,7 +88,7 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_SuperPotato</defName>
     <label>高产土豆</label>
-    <description>以普通马铃薯为底改造的作物。块茎被压到极限密度，一株能挖出原版数倍的收成，恰好装满一组（75 个）。它继承了超限作物的耐性，零下百度到两百度都能生长，贫瘠地和污染地也一样。
+    <description>以普通马铃薯为底改造的作物。块茎被压到极限密度，一株能挖出原版数倍的收成，恰好装满一组。它继承了超限作物的耐性，从极寒到酷热都能生长，贫瘠地和污染地也一样。
 
 地下的块茎会透出一层很淡的白光，让地面的土层也微微发亮。</description>
     <statBases>
@@ -151,7 +151,7 @@
   <ThingDef ParentName="PlantBase">
     <defName>OT_Plant_MeatPotato</defName>
     <label>产肉土豆</label>
-    <description>高产土豆的一个畸变株。块茎里的淀粉被整段改写成了肌肉纤维，刨开土挖出来的是一块块带着土腥味的牛肉。产量与纯淀粉的高产土豆相同，一株收成的牛肉恰好装满一组（75 块），抵得上小半头牛。
+    <description>高产土豆的一个畸变株。块茎里的淀粉被整段改写成了肌肉纤维，刨开土挖出来的是一块块带着土腥味的牛肉。产量与纯淀粉的高产土豆相同，一株收成的牛肉恰好装满一组，抵得上小半头牛。
 
 夜里它也会透出一层淡白的冷光，照在潮湿的肉块上，看上去有些瘆人。</description>
     <statBases>

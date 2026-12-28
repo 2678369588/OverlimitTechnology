@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OTDefText>
+  <!-- 第二百三十五轮：游戏内英文文本（Defs）。
+       中文语言下不读取本文件；任何非中文语言下由 Source/OTL10n.cs 读取并写入对应 Def。
+       type = Def 类型；def = defName；path = 从 Def 对象出发的字段路径（/ 分隔，数字为 List 下标）。
+       正文里的 \n 是字面量反斜杠 n，与原版 XML 的换行写法一致。 -->
+
+  <!-- AbilityDef -->
+  <text type="AbilityDef" def="OT_Ability_AerialDive" path="label">Aerial Dive</text>
+  <text type="AbilityDef" def="OT_Ability_AerialDive" path="description">Usable while her wings are unfolded. She sweeps to a distant landing cell and sets off an EMP blast on landing, stunning every enemy within 4.9 cells of the landing point for 30 seconds. Does not harm colonists or damage buildings.</text>
+  <text type="AbilityDef" def="OT_Ability_AerialDive" path="verbProperties/label">Dive</text>
+  <text type="AbilityDef" def="OT_Ability_StasisPulse" path="label">Stasis Pulse</text>
+  <text type="AbilityDef" def="OT_Ability_StasisPulse" path="description">Sets off an 8.9-cell EMP blast centred on herself, stunning every enemy in range for 30 seconds. Does not harm colonists or damage buildings.</text>
+  <text type="AbilityDef" def="OT_Ability_StasisBarrage" path="label">Stasis Barrage</text>
+  <text type="AbilityDef" def="OT_Ability_StasisBarrage" path="description">Fires three stasis shells in succession; the second and third land at random around the first. Each landing sets off a 2.9-cell EMP blast that stuns every enemy in range for 30 seconds. Does not harm colonists or damage buildings.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Bullet_StasisShell" path="label">Stasis Shell</text>
+  <text type="ThingDef" def="OT_Apparel_Helmet" path="label">Overlimit Helmet</text>
+  <text type="ThingDef" def="OT_Apparel_Helmet" path="description">A full-coverage helmet forged from Overlimit Steel. Its protection, durability and insulation all far exceed an ordinary military helmet. It takes the shape of a cold white alloy full helm, with a line of teal-blue cold light along the lower edge of its black visor.\n\nThe shell is forged from a single piece of Overlimit Steel, with no rivets and no seams. A blow landing anywhere travels through the lattice and spreads over the whole helmet at once. The cold light at the visor edge is the faint fluorescence Overlimit Steel gives off under ordinary stress, not a coating. It covers the whole head and fits both adults and children; worn, it hides hair, beard and eyes, leaving only the helmet itself visible.</text>
+  <text type="ThingDef" def="OT_Apparel_Armor" path="label">Overlimit Armor</text>
+  <text type="ThingDef" def="OT_Apparel_Armor" path="description">Heavy powered armour forged from Overlimit Steel. Its protection, durability and insulation all far exceed ordinary military armour. It takes the shape of a cold white alloy heavy cuirass and pauldrons, with teal-blue cold light set into the fittings and the sides of the chest. The armour itself covers the whole body, the head is left to the Overlimit Helmet, and it bundles several benefits such as poison protection, vacuum, combat and research.\n\nThe Overlimit Steel shell is formed in one piece, and every stress follows the same set of lattice paths. Before an outside force can tear an opening at any one point, it is spread flat across the whole suit. That is why its armour rating is far above ordinary marine armour. Poison protection, vacuum and eye protection use no extra attachments: they rely on the material's near-zero permeability to gas and radiation, and on the layer of Overlimit fibre film on the inner wall. Seams and flex zones are erased in the single-piece forging, so the wearer still moves freely. It fits adults and children alike. Worn, it hides the wearer's body and every garment underneath (shirts, pants, coats, other armour and so on are only hidden from view; their bonuses still apply), showing only the armour itself, so body shape, inner clothing and the armour's outline never overlap or cut into one another.</text>
+  <text type="ThingDef" def="OT_Apparel_LabCoat" path="label">Lab Coat</text>
+  <text type="ThingDef" def="OT_Apparel_LabCoat" path="description">A long white-coat style coat cut from Super Cloth, worn over every other garment. The front hangs open in a V, showing the mechanical neck and cuirass beneath. It is tailored to Shuli's figure; only she can wear it.\n\nSuper Cloth does not burn or weather, and dirt wipes off it easily. The hem and cuffs are bound with the same fibre, and it does not crease after a whole day at the bench.</text>
+  <text type="ThingDef" def="OT_Apparel_ShieldBelt" path="label">Overlimit Shield Belt</text>
+  <text type="ThingDef" def="OT_Apparel_ShieldBelt" path="description">A personal shield belt rebuilt with Overlimit technology: cold white alloy with teal-blue cold light. It stops incoming projectiles and fragments with a momentum-repulsion field. Unlike the old-style shield belt, the field strength has been retuned so the wearer can fire out from inside the shield and no longer has to take the belt off to shoot. It does nothing against melee, fire or explosions, and an EMP hit collapses the shield at once, so it has to recharge.\n\nThe shield recharges a little slower, but it lets you keep firing while staying covered. Fits adults and children. It takes no apparel layer and can be worn together with other armour.</text>
+  <text type="ThingDef" def="OT_WoodFiredGenerator100x" path="label">Overlimit Generator</text>
+  <text type="ThingDef" def="OT_WoodFiredGenerator100x" path="description">A generator set driven by a hundredfold amplification core; it burns no fuel. Paid for with the entropy increase of an accelerating universe, it converts and draws spacetime energy, outputting 10,000,000 W continuously.\n\nIn operation, faint cold light runs through its power circuits. Like a wood-fired generator it can be built straight on the ground, with no steam geyser needed.</text>
+  <text type="ThingDef" def="OT_Battery100x" path="label">Overlimit Battery</text>
+  <text type="ThingDef" def="OT_Battery100x" path="description">An energy store rebuilt around an Overlimit Core, with a capacity of 10,000,000 Wd (adjustable in the Overlimit Technology mod options). Charging and discharging lose nothing, rain will not short it, and long idle periods will not break it down. The charge indicator circuit gives off faint cold light while it charges or discharges.\n\nAvailable once Overlimit Technology is researched; that project sits directly above the Power category.</text>
+  <text type="ThingDef" def="OT_DimensionalStorage" path="label">Dimensional Storage</text>
+  <text type="ThingDef" def="OT_DimensionalStorage" path="description">A space-folding box whose shell can switch looks: normally a cold white metal face, and after pressing the "Switch cosmic face (glow)" button, a starfield panel that gives off a teal-blue glow. It can be rotated while building, with art for every facing. Inside is a pocket dimension of its own that holds 2,000 stacks (counted in stacks, whatever each stack holds): once something goes in, it no longer shows inside the box; stack counts and quality text are hidden with it, and the box always looks empty.\n\nWhen selected, the inspect pane shows the current dimensional form and capacity (stored / 2,000 stacks), and marks "full" when capacity is reached. The Contents tab can search stored items by name and drop part or all of them at any time ("Drop all" asks for no confirmation). Storage filters, priority and hauling rules are exactly those of a vanilla shelf, and it does not affect wealth counting. The box includes Dimensional Cold Storage: perishable items (food, meat, herbs, eggs and so on) are frozen the moment they go in; decay stops and they keep the freshness they had when stored, and only resume decaying to suit their surroundings once taken out. The inspect pane shows "Dimensional cold storage: perishables such as food are frozen automatically once stored and will not rot". Clicking a row of stored items in the Contents tab (anywhere but the drop / info card buttons) selects that item and switches to the vanilla inspect pane, where its state is shown directly (perishables read "Frozen (will not rot)").</text>
+  <text type="ThingDef" def="OT_EntropyExtractor" path="label">Entropy Extractor</text>
+  <text type="ThingDef" def="OT_EntropyExtractor" path="description">It draws on energy by increasing the entropy of the universe: through energy-matter conversion it turns energy into matter and extracts it. It works like a mine: once you queue a bill in the Bills tab for some mineral, a colonist stands at the machine and, with Mining skill, condenses the energy released by the entropy increase step by step into that mineral. Steel, plasteel, silver, gold, uranium, jade, components and Overlimit Steel all appear in the bill list automatically. Extraction needs no ingredients and does not require a matching deposit on the map; each batch yields the same as one hand-mined cell, and the work required follows the hardness of the original ore.\n\nNormally the top is a cold white metal panel with teal-blue glowing trim and a concentric circular core at the centre. Pressing the "Switch cosmic face (glow)" button, or having a colonist work it, changes the top to a black-hole vortex galaxy panel that gives off a teal-blue glow; it reverts to metal on its own when work stops. It can be rotated while building, with art for every facing. Like other workbenches it can link to a tool cabinet: both the Overlimit Tool Cabinet and ordinary tool cabinets add work speed, the Overlimit one more, and each Entropy Extractor links to at most one cabinet.\n\nAvailable once Overlimit Technology is researched. It uses no power and no fuel.</text>
+  <text type="ThingDef" def="OT_TempLocker" path="label">Overlimit Temperature Locker</text>
+  <text type="ThingDef" def="OT_TempLocker" path="description">A forced-temperature device rebuilt from an evaporator cooler housing. It does not refrigerate or heat; it writes the room's temperature straight to the set value, and no amount of heat leaking through walls changes that.\n\nThe target can be set anywhere from -273 °C to 200 °C, hot or cold, and the room is held at the set value continuously. It uses no power and no fuel.\n\nA faint thread of cold light shows inside the vent.</text>
+  <text type="ThingDef" def="OT_TempLocker" path="comps/0/inspectString">Locked temperature</text>
+  <text type="ThingDef" def="OT_ToolCabinet" path="label">Overlimit Tool Cabinet</text>
+  <text type="ThingDef" def="OT_ToolCabinet" path="description">A tool cabinet recast from Overlimit Steel. Placed next to a workbench, it gives that bench a work speed factor bonus; each workbench links to at most one Overlimit Tool Cabinet.\n\nThe body is cold grey throughout. Its tools and jigs are forged from Overlimit Steel: they do not deform at ordinary temperatures and are untouched by damp or wear.</text>
+  <text type="ThingDef" def="OT_Bullet_OverlimitTurret" path="label">Overlimit Turret Charge Shot</text>
+  <text type="ThingDef" def="OT_Gun_OverlimitTurret" path="label">Overlimit Turret Main Gun</text>
+  <text type="ThingDef" def="OT_Gun_OverlimitTurret" path="description">The main gun mounted on the Overlimit Turret base, its barrel taken from the auto charge turret. Feed and cooling are rebuilt so it can spit out a stream of charged bolts in one go, and it never needs a barrel change. The muzzle glows cold white; what leaves it is pure energy that neither drops nor leaves casings.</text>
+  <text type="ThingDef" def="OT_Turret_Overlimit" path="label">Overlimit Turret</text>
+  <text type="ThingDef" def="OT_Turret_Overlimit" path="description">A fixed defence made by scaling up the mechanoid auto charge turret as a whole. Base, barrel and shot all come from the charge turret family: its range covers the whole map, and its bolt is pure energy that neither drops nor ejects casings. The base carries its own power and needs no cable. The barrel needs no replacement, the turret never self-detonates when damaged, EMP cannot stun it, and fire will not burn it.\n\nLike any turret it has to see its target; enemies behind walls or under roofs cannot be hit.\n\nDoes not harm colonists (friendlies); this can be changed in mod settings.</text>
+  <text type="ThingDef" def="OT_Workbench" path="label">Overlimit Workbench</text>
+  <text type="ThingDef" def="OT_Workbench" path="description">A workbench built on a fabrication bench frame and recast to Overlimit Core specifications. Rails and jigs run all the way to both ends; from rapid-fire guns to pump bodies that can replace a heart, every Overlimit creation can only take shape on this bench.\n\nThe top is polished pure white alloy, with a thread of cold light that is barely visible in the seams. While it works, the whole front edge lights up.</text>
+
+  <!-- HediffDef -->
+  <text type="HediffDef" def="OT_StormSlow" path="label">Storm Suppression</text>
+  <text type="HediffDef" def="OT_StormSlow" path="description">The current suppression left by Thunderbringer's Storm mode: movement speed is forced down, and repeat hits refresh the duration.</text>
+  <text type="HediffDef" def="OT_TrueDamage" path="label">True Damage</text>
+  <text type="HediffDef" def="OT_TrueDamage" path="description">A damage count built up from the fixed 1 point of true damage dealt by Storm mode. Each hit adds 1; the target dies when the count reaches the vanilla lethal damage threshold.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_BionicHeart100x" path="label">Overlimit Heart</text>
+  <text type="ThingDef" def="OT_BionicHeart100x" path="description">A bionic heart rebuilt around an Overlimit Core. Beyond circulation, it takes over and amplifies nearly every body function — consciousness, sight, manipulation, walking, breathing, digestion, urination and the rest — with bonuses far beyond a normal person. It also keeps mending its host: wounds close far faster than normal, scars and permanent injuries are gradually smoothed away, and the boosted immune system clears infection and disease quickly.\n\nBody protection (damage reduction) has been moved to the separate Overlimit Spine implant; the two can be installed independently.\n\nOnly a faint cold light shows between the pump bodies.</text>
+
+  <!-- HediffDef -->
+  <text type="HediffDef" def="OT_BionicHeart100x" path="label">Overlimit Heart</text>
+  <text type="HediffDef" def="OT_BionicHeart100x" path="labelNoun">an overlimit heart</text>
+  <text type="HediffDef" def="OT_BionicHeart100x" path="description">An implanted Overlimit Heart. Every body function is greatly strengthened; it also keeps regenerating wounds, healing permanent injuries, and clearing disease with an immune system several times faster.</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_InstallBionicHeart100x" path="label">Install Overlimit Heart</text>
+  <text type="RecipeDef" def="OT_InstallBionicHeart100x" path="description">Surgically implants an Overlimit Heart into the host.</text>
+  <text type="RecipeDef" def="OT_InstallBionicHeart100x" path="jobString">Installing an Overlimit Heart.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_BionicSpine100x" path="label">Overlimit Spine</text>
+  <text type="ThingDef" def="OT_BionicSpine100x" path="description">A bionic spine rebuilt around an Overlimit Core. Its spine part efficiency is higher than a normal person's, and it greatly lowers every kind of damage the host takes — blade, bullet, explosion, flame, frostbite, EMP, toxin alike. This protection once belonged to the Overlimit Heart; it was split off later and can be installed on its own.\n\nA faint cold light shows between the vertebrae.</text>
+
+  <!-- HediffDef -->
+  <text type="HediffDef" def="OT_BionicSpine100x" path="label">Overlimit Spine</text>
+  <text type="HediffDef" def="OT_BionicSpine100x" path="labelNoun">an overlimit spine</text>
+  <text type="HediffDef" def="OT_BionicSpine100x" path="description">An implanted Overlimit Spine. Spine part efficiency is raised, and the damage factor of every damage type the host takes is greatly lowered; the host is very hard to injure.</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_InstallBionicSpine100x" path="label">Install Overlimit Spine</text>
+  <text type="RecipeDef" def="OT_InstallBionicSpine100x" path="description">Surgically implants an Overlimit Spine into the host.</text>
+  <text type="RecipeDef" def="OT_InstallBionicSpine100x" path="jobString">Installing an Overlimit Spine.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_MechlinkBandwidth" path="label">Mech-Control Chip</text>
+  <text type="ThingDef" def="OT_MechlinkBandwidth" path="description">A surgically implantable brain-computer interface. It does not turn anyone into a mechanitor; it simply opens up the user's mech control bandwidth and lets a mechanitor's command range cover the whole map, so someone who already is a mechanitor can command a far larger mech army at once, and mechs keep taking orders wherever they stand on the map.\n\nOnce implanted, the neural interface unfolds at the base of the skull.</text>
+
+  <!-- HediffDef -->
+  <text type="HediffDef" def="OT_MechlinkBandwidthImplant" path="label">Mech-Control Chip</text>
+  <text type="HediffDef" def="OT_MechlinkBandwidthImplant" path="description">The implanted brain-computer interface. Mech control bandwidth is greatly raised, and the mechanitor's command range is no longer limited by distance: mechs anywhere on the same map can be commanded as usual.</text>
+  <text type="HediffDef" def="OT_MechlinkBandwidthImplant" path="descriptionShort">Greatly raises mech control bandwidth; command range covers the whole map.</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_InstallMechlinkBandwidth" path="label">Install Mech-Control Chip</text>
+  <text type="RecipeDef" def="OT_InstallMechlinkBandwidth" path="description">Surgically implants a Mech-Control Chip into the host.</text>
+  <text type="RecipeDef" def="OT_InstallMechlinkBandwidth" path="jobString">Installing a Mech-Control Chip.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_EmotionChip" path="label">Emotional Stabilizer Chip</text>
+  <text type="ThingDef" def="OT_EmotionChip" path="description">A surgically implantable brain chip. It keeps watch on the electrical activity of the limbic system and flattens the waveform before emotion can cross the line; whoever carries it no longer suffers mental breaks, though it does not make them feel any better.\n\nIt shows only one very fine, flat line of cold light.</text>
+
+  <!-- HediffDef -->
+  <text type="HediffDef" def="OT_EmotionChipImplant" path="label">Emotional Stabilizer Chip</text>
+  <text type="HediffDef" def="OT_EmotionChipImplant" path="description">The implanted Emotional Stabilizer Chip. It wipes out the possibility of a mental break entirely.</text>
+  <text type="HediffDef" def="OT_EmotionChipImplant" path="descriptionShort">Never has a mental break.</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_InstallEmotionChip" path="label">Install Emotional Stabilizer Chip</text>
+  <text type="RecipeDef" def="OT_InstallEmotionChip" path="description">Surgically implants an Emotional Stabilizer Chip into the host.</text>
+  <text type="RecipeDef" def="OT_InstallEmotionChip" path="jobString">Installing an Emotional Stabilizer Chip.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Mech_OverlimitRanged" path="label">Overlimit Ranged Mech</text>
+  <text type="ThingDef" def="OT_Mech_OverlimitRanged" path="description">A ranged combat mechanoid rebuilt on a hauler chassis, with the look of the ultraheavy command mechanoid Tesseron. It keeps every work type of a hauler and carries a fixed Overlimit rifle, Thunderpiercer — a burst-fire take on the charge lance, with range covering the whole map and EMP on every shot. Its weapon does not harm colonists (friendlies); this can be changed in mod settings.</text>
+
+  <!-- PawnKindDef -->
+  <text type="PawnKindDef" def="OT_Mech_OverlimitRanged" path="label">Overlimit Ranged Mech</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Mech_OverlimitMelee" path="label">Overlimit Melee Mech</text>
+  <text type="ThingDef" def="OT_Mech_OverlimitMelee" path="description">A melee combat mechanoid rebuilt on a hauler chassis, with the look of the ultraheavy command mechanoid Tesseron. It keeps every work type of a hauler and carries a fixed Overlimit longsword, Coldlight, an energy blade far beyond a vanilla longsword. Its weapon does not harm colonists (friendlies); this can be changed in mod settings.</text>
+
+  <!-- PawnKindDef -->
+  <text type="PawnKindDef" def="OT_Mech_OverlimitMelee" path="label">Overlimit Melee Mech</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_GestateOverlimitRanged" path="label">Gestate Overlimit Ranged Mech</text>
+  <text type="RecipeDef" def="OT_GestateOverlimitRanged" path="description">Gestates an Overlimit Ranged Mech in a large mech gestator. It needs Overlimit Steel, advanced components and a standard subcore, with an Overlimit rifle Thunderpiercer melted in as the firepower frame. The finished mech comes with that gun.</text>
+  <text type="RecipeDef" def="OT_GestateOverlimitMelee" path="label">Gestate Overlimit Melee Mech</text>
+  <text type="RecipeDef" def="OT_GestateOverlimitMelee" path="description">Gestates an Overlimit Melee Mech in a large mech gestator. It needs Overlimit Steel, advanced components and a standard subcore, with an Overlimit longsword Coldlight melted in as the melee frame. The finished mech comes with that sword.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Mech_OverlimitResearcher" path="label">Researchoid</text>
+  <text type="ThingDef" def="OT_Mech_OverlimitResearcher" path="description">A beetle-shaped research mechanoid that Shuli later built in imitation of her own multi-core bionic brain, using ten basic subcores. Its shell is off-white grey, with a wheat-gold magnifying-glass emblem on its back and an olive-brown plate on each side. Research is the only work it does; once a mechanitor takes control of it and sets it to Work mode, it walks to a research bench on its own and advances the current project. It has a melee attack and a shield a little weaker than a vanilla termite's, and can be drafted to defend itself. Its paint follows the paint colour chosen at the top of the Mechanoids panel: the outer ring and handle of the magnifying glass and both side plates take the chosen colour together, visual only.</text>
+
+  <!-- PawnKindDef -->
+  <text type="PawnKindDef" def="OT_Mech_OverlimitResearcher" path="label">Researchoid</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_GestateOverlimitResearcher" path="label">Gestate Researchoid</text>
+  <text type="RecipeDef" def="OT_GestateOverlimitResearcher" path="description">Gestates a Researchoid in a small mech gestator. It needs steel, industrial components and a basic subcore, with no weapon melted in. Its multi-core structure is modelled on Shuli's own bionic brain. Once finished, research is the only work it does; it carries a melee attack and a shield, and can be drafted to defend itself.</text>
+
+  <!-- BackstoryDef -->
+  <text type="BackstoryDef" def="OT_Backstory_NoneChildhood" path="title">Baseline Unit Zero</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneChildhood" path="titleFemale">Baseline Unit Zero</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneChildhood" path="titleShort">Baseline</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneChildhood" path="titleShortFemale">Baseline</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneChildhood" path="description">Shuli was not born. She began as a high subcore, ripped-scanned from an officer's brain. Dozens of subcores like her were assembled into a battle-analysis engine that spent its years calculating instant wartime decisions for a faction, and her shooting, melee and intellect were ground out of countless simulations. Now and then she hears, in her own tactical intuition, an echo that is not hers: fragments left behind by the scanned officer. She knows exactly what that is. Raw material, not me. After the faction lost the war she was dug out of the machine and left in a warehouse, then fitted as one more component into a fabricator that produced advanced components, and there she picked up crafting. She was reclaimed and resold again after that, and sent to the institution studying entropy-raising energy, the place that became the Overlimit Laboratory. There, with many basic and high subcores, she formed a multi-core bionic brain and became its zeroth core and baseline sample. She woke in a growth vat as the zeroth bionic subject of Project Entropy Zero. The researchers taught her to read gauges, log errors and maintain her mechanical body. She learned fast, and still she was only the datum numbered zero — the archive number "Entropy Zero-00", which later became her surname.</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneAdulthood" path="title">Entropy Zero Watcher</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneAdulthood" path="titleFemale">Entropy Zero Watcher</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneAdulthood" path="titleShort">Watcher</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneAdulthood" path="titleShortFemale">Watcher</text>
+  <text type="BackstoryDef" def="OT_Backstory_NoneAdulthood" path="description">At that institution Shuli worked for many years as a research assistant, until an accident made the institution quietly pass away. She did not leave at once. She kept watch alone over the observation logs and the stopped machinery; for hundreds of cycles she maintained the equipment, calibrated her own body, sorted unfinished experiments, and drove off the mechanoids and raiders that broke into the ruins. Every breakdown and every repair went into her records. Only when she was sure nobody would come back did she put on the white lab coat left in the laboratory and walk out with the last unarchived piece of data. Once free, she began to meet the outside world: she tried to understand human art, and through art she came to building. On the body of knowledge she had stored and the inspiration she took from mechanoid looks, she imitated her own multi-core bionic brain and built the Researchoid out of ten basic subcores to help her keep doing research. After leaving the institution she still kept her interest in research. Building mechanoids takes metal, so she tried mining herself. Later she set out on a journey, and on the way saved a person whom a caravan had abandoned as too badly hurt, and looked after them. It was from that experience that she learned medicine and cooking. She runs on mech energy and normally does not need to eat; only when her energy runs low does she top it up with food. She cooks for others, and cooking is one way she tries to understand human feeling. She cooks as precisely as she runs an experiment, yet she cannot taste anything herself and can only judge whether it worked by how the other person reacts to eating it. She speaks calmly and precisely, and habitually treats everything, herself included, as an object of observation. She claims to have no emotions, yet she rereads the records of her failures over and over. Nobody wrote kindness into her base layers; it is something she has chosen for herself, again and again, since she became free.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Race_OverlimitResearcher" path="label">Bionic Kind</text>
+  <text type="ThingDef" def="OT_Race_OverlimitResearcher" path="description">The humanoid race bred by the Overlimit Laboratory with mechanoid and bionic technology. The Bionic Kind have a near-human torso and face, with mechanical structure kept at the neck and joints; their bodies are driven by a multi-core bionic brain and run on mech energy.\n\nBionic Kind are driven by mech energy. Below 25% energy they walk to a mech recharger themselves, and colonists can also carry them there when they are dormant or short of energy. Normally they drain only energy and their food bar does not move; at 10% energy the energy bar freezes and the food bar drains instead; only when the food bar is empty does the remaining 10% energy drain, and at zero they go dormant. Going hungry never gives them malnutrition. They need no comfort, outdoors, sleep or drugs, but they still care about beauty, and they almost never have a mental break. Food they cook never causes food poisoning. They can work, fight in melee and shoot like ordinary colonists, with research as their default work. Garments they put on refit themselves to their body shape, and being naked costs them and others no negative mood or opinion.\n\nBionic Kind have near-perfect immunity, scarless healing and bodies that neither age nor wear out, and they withstand extreme temperatures and vacuum, but they cannot reproduce. They are untouched by corrupting, mutating and abducting obelisks, and immune to flesh mutation, psychic slaughter and psychic shock, harmful psychic rituals, revenant hypnosis, golden cube psychic contamination, metalhorror parasitism, ghoulification and zombification, organ harvesting, low-tech prosthetics installation and subcore scanning. Psychic slaughter and psychic shock rebound on the caster, and the Death Refusal ritual can still be performed on them. Ordinary damage and combat are unaffected. Butchering a Bionic Kind yields Overlimit Steel, Super Cloth and subcores, and no human meat or human leather.</text>
+
+  <!-- PawnKindDef -->
+  <text type="PawnKindDef" def="OT_Pawn_OverlimitResearcher" path="label">Overlimit Research Android</text>
+  <text type="PawnKindDef" def="OT_Pawn_OverlimitResearcher" path="labelPlural">Overlimit Research Androids</text>
+
+  <!-- HairDef -->
+  <text type="HairDef" def="OT_Hair_Shuli" path="label">Shuli · Hair</text>
+
+  <!-- HeadTypeDef -->
+  <text type="HeadTypeDef" def="OT_Head_Shuli" path="label">Shuli · Head</text>
+
+  <!-- BodyTypeDef -->
+  <text type="BodyTypeDef" def="OT_Body_Shuli" path="label">Shuli · Torso</text>
+
+  <!-- XenotypeDef -->
+  <text type="XenotypeDef" def="OT_Xenotype_Bionic" path="label">Bionic Kind</text>
+  <text type="XenotypeDef" def="OT_Xenotype_Bionic" path="description">The humanoid race bred by the Overlimit Laboratory with mechanoid and bionic technology. Their genes grant them near-perfect immunity, an ageless body that never wears out, scarless healing and archite metabolism, and they need neither breath nor sleep; they are sterile and have a strong stomach.</text>
+  <text type="XenotypeDef" def="OT_Xenotype_Bionic" path="descriptionShort">A humanoid race bred by the Overlimit Laboratory: ageless, scarless healing, perfect immunity, archite metabolism, no need to breathe or sleep, sterile, strong stomach.</text>
+
+  <!-- DesignationCategoryDef -->
+  <text type="DesignationCategoryDef" def="OT_Overlimit" path="label">Overlimit</text>
+  <text type="DesignationCategoryDef" def="OT_Overlimit" path="description">Every building and workbench of Overlimit technology.</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Plant_SuperCotton" path="label">Super Cotton</text>
+  <text type="ThingDef" def="OT_Plant_SuperCotton" path="description">A crop bred from ordinary cotton, its fibre structure re-encoded by an Overlimit Core. It grows as usual from bitter cold snow to scorching heat, and rich or poor soil barely affects the yield. The fibre it grows in a single night is enough to weave a whole garment, and one plant yields exactly a full stack.\n\nAt night the bolls give off a very faint white light, and from a distance the whole field looks white.</text>
+  <text type="ThingDef" def="OT_Plant_SuperPotato" path="label">High-Yield Potato</text>
+  <text type="ThingDef" def="OT_Plant_SuperPotato" path="description">A crop bred from the ordinary potato. The tubers are pressed to their density limit, so one plant digs up several times a vanilla yield, exactly a full stack. It inherits the hardiness of Overlimit crops: it grows from bitter cold to scorching heat, in poor soil and polluted soil alike.\n\nThe tubers underground give off a very faint white light that makes the soil above them glow a little.</text>
+  <text type="ThingDef" def="OT_Plant_MeatPotato" path="label">Meat Potato</text>
+  <text type="ThingDef" def="OT_Plant_MeatPotato" path="description">A twisted strain of High-Yield Potato. The starch in the tuber has been rewritten along its whole length into muscle fibre; what you dig out of the soil is chunks of beef with a smell of earth. Its yield matches the pure-starch High-Yield Potato, and one plant's beef is exactly a full stack — a good part of half a cow.\n\nAt night it gives off a faint cold white glow too; shining on the damp meat, it looks a little eerie.</text>
+
+  <!-- RecipeDef -->
+  <text type="RecipeDef" def="OT_MakePlasteel100x" path="label">Batch smelt Overlimit Steel x10</text>
+  <text type="RecipeDef" def="OT_MakePlasteel100x" path="description">Puts steel and plasteel into the crucible of the Overlimit Workbench to recrystallise once: the molecular structure is forced to its limit, and what cools is Overlimit Steel.</text>
+  <text type="RecipeDef" def="OT_MakePlasteel100x" path="jobString">Smelting Overlimit Steel in batch.</text>
+  <text type="RecipeDef" def="OT_MakePlasteel100x100" path="label">Batch smelt Overlimit Steel x100</text>
+  <text type="RecipeDef" def="OT_MakePlasteel100x100" path="description">Puts a large batch of steel and plasteel into the Overlimit Workbench to recrystallise in one go; what comes out is a whole batch of Overlimit Steel. Handy for stocking up before re-equipping a whole team.</text>
+  <text type="RecipeDef" def="OT_MakePlasteel100x100" path="jobString">Smelting a large batch of Overlimit Steel.</text>
+  <text type="RecipeDef" def="OT_MakeNeutroamineFromWastepack" path="label">Turn toxic wastepacks into neutroamine</text>
+  <text type="RecipeDef" def="OT_MakeNeutroamineFromWastepack" path="description">Packs toxic wastepacks into the decomposition chamber of the Overlimit Workbench, strips out the toxic functional groups, and recrystallises the remaining synthesis precursors into neutroamine. Available as a bill on the Overlimit Workbench once Overlimit Technology is researched; no medicine production research needed.</text>
+  <text type="RecipeDef" def="OT_MakeNeutroamineFromWastepack" path="jobString">Converting toxic wastepacks.</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx10" path="label">Batch weave Super Cloth x10</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx10" path="description">Feeds any cloth, leather or wool into the loom of the Overlimit Workbench; the fibres are broken apart, drawn long and rearranged into molecular-length chains, and what is woven out is Super Cloth. Human leather and Super Cloth itself cannot be used as ingredients.</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx10" path="jobString">Weaving Super Cloth.</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx10" path="ingredients/0/filter/customSummary">Cloth, leather or wool</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx100" path="label">Batch weave Super Cloth x100</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx100" path="description">Weaves a whole batch of Super Cloth at once: a large load of cloth, leather or wool goes through the loom together and the fibres rearrange into molecular-length chains. Handy for stocking up before re-equipping a whole team; human leather and Super Cloth itself cannot be used as ingredients.</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx100" path="jobString">Weaving a large batch of Super Cloth.</text>
+  <text type="RecipeDef" def="OT_WeaveSuperClothx100" path="ingredients/0/filter/customSummary">Cloth, leather or wool</text>
+
+  <!-- ResearchProjectDef -->
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="label">Overlimit Technology</text>
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="description">A technology line that pushes every known value beyond its physical limit. It invents no new principle; it only recasts existing equipment around an Overlimit Core until it reaches what used to be impossible: a 10,000,000 W generator, five hundred bandwidth packed inside a skull, a temperature locker that pins a room to any mark on the scale, and Overlimit Steel far stronger than ordinary plasteel.\n\nEvery product of Overlimit technology is paid for with the entropy increase of an accelerating universe.\n\nFinishing this research unlocks the Overlimit Workbench and every Overlimit item.</text>
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="generalRules/rulesStrings/0">subject-&gt;Overlimit Technology</text>
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="generalRules/rulesStrings/1">subject_story-&gt;Building on Electricity, every stat curve was pushed past its breaking point</text>
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="generalRules/rulesStrings/2">subject_story-&gt;Opened up a dead mechanoid and found every part inside built to specs far beyond colony craft</text>
+  <text type="ResearchProjectDef" def="OT_OverlimitTech" path="generalRules/rulesStrings/3">subject_gerund-&gt;researching Overlimit Technology</text>
+
+  <!-- ThingDef -->
+  <text type="ThingDef" def="OT_Cloth_Super" path="label">Super Cloth</text>
+  <text type="ThingDef" def="OT_Cloth_Super" path="description">Cloth woven from Super Cotton. Its fibres are drawn out to their molecular length limit, and it feels close to a piece of soft cold metal. It does not burn, rot or weather, and its insulation and cut resistance are excellent. Besides growing Super Cotton, you can weave it in batches on the Overlimit Workbench from any cloth, leather or wool (human leather and Super Cloth itself excepted).\n\nThe surface is clean white, with a thread of faint cold light pressed into the depths of every fold.</text>
+  <text type="ThingDef" def="OT_MineablePlasteel100x" path="label">Overlimit Steel Vein</text>
+  <text type="ThingDef" def="OT_MineablePlasteel100x" path="description">Ancient compacted rubble rich in Overlimit Steel. It lies scattered across the map like ordinary plasteel veins, but what comes out is crystal of extremely high strength. It can be mined by hand, or deeper deposits reached with a deep drill.\n\nClusters of cold-light crystal are set in nearly white rock, and the edges of the fissures are so clean that cracks hardly show.</text>
+  <text type="ThingDef" def="OT_Plasteel100x" path="label">Overlimit Steel</text>
+  <text type="ThingDef" def="OT_Plasteel100x" path="description">An Overlimit structural material recrystallised on a plasteel base. Its molecular structure has been rebuilt to the limit and its strength is very high. It can be used like ordinary metal to build walls, weapons and equipment, and what it makes is far tougher than ordinary plasteel.\n\nThe ingot is cold silver-grey with a thread of faint cold light at the break; walls built from it show a cold white-blue brick pattern, recognisable at a glance from smooth plasteel walls.</text>
+  <text type="ThingDef" def="OT_Bullet_OverlimitCharge" path="label">Overlimit Charge Shot</text>
+  <text type="ThingDef" def="OT_Gun_Overlimit" path="label">Thunderpiercer</text>
+  <text type="ThingDef" def="OT_Gun_Overlimit" path="description">A burst-fire long rifle built on a charge lance and recast around an Overlimit Core. Its accelerator rails are drawn to the limit; pull the trigger and it streams charged bolts, with range covering the whole map. Every hit carries an EMP shock that can paralyse machines and power grids.\n\nThe rails are recast from Overlimit Steel and barely deform when they discharge. The Overlimit Core presses the power cycle down to an instant, so reloading is too fast to notice and shots follow one another with no gap. Each bolt ionises the air along its path and lays down a low-resistance channel; air drag can no longer bend its trajectory, which is how the range reaches the far side of the map.\n\nThe body comes from the broad, thick energy-store housing of the charge blaster: polished silver-white alloy, with a thread of cold light inside the cooling vents.\n\nDoes not harm colonists (friendlies); this can be changed in mod settings.</text>
+  <text type="ThingDef" def="OT_Bullet_OverlimitCannon" path="label">Overlimit Cannon Shell</text>
+  <text type="ThingDef" def="OT_Bullet_FleshMass" path="label">Flesh Mass Shot</text>
+  <text type="ThingDef" def="OT_Bullet_FleshMassHellsphere" path="label">Hellsphere Cannon Shell</text>
+  <text type="ThingDef" def="OT_MeleeWeapon_OverlimitSword" path="label">Coldlight</text>
+  <text type="ThingDef" def="OT_MeleeWeapon_OverlimitSword" path="description">A longsword forged from Overlimit Steel, with every stat several times that of an ordinary longsword. The blade has not a trace of foreign colour, and a thread of cold light runs along the ridge. It carries no special effects; its slash, far beyond common iron, is enough to cleave the heaviest armour. There is hardly a pause between swings, so the edge light almost joins into one line.\n\nOverlimit Steel's lattice is pressed free of defects in recrystallisation, and the edge is thin down to a few layers of atoms. In a swing the blade does not deform; the force is driven along the edge line into the molecular bonds of the target. The cold light on the ridge is the fluorescence of an ordered lattice under ordinary stress, not a coating.\n\nThe longsword was an old weapon of kings; the Overlimit Core has recast it into what it is now.\n\nDoes not harm colonists (friendlies); this can be changed in mod settings.</text>
+  <text type="ThingDef" def="OT_Gun_OverlimitCannon" path="label">Thunderbringer</text>
+  <text type="ThingDef" def="OT_Gun_OverlimitCannon" path="description">An Overlimit heavy cannon stripped from an auto charge turret, with a grip and feed added. It used to be fixed on a base covering a whole battlefield; now it sits in one pair of hands, and strings of charged heavy shells leave the muzzle in the blink of an eye — enough to erase a troop carrier along with everyone inside.\n\nWhen a charge shell hits a living target, residual charge turns the target into a high-potential body and ionises the air around it, opening a low-resistance channel. When the local field strength passes the breakdown threshold of air, the static built up between cloud and ground drains down that channel, and visible bolts fall from the sky, chasing the target. The target dies on the spot and the charge loses its host, so the lightning stops; how many bolts are drawn depends on the potential the shells leave and the rhythm of reloading.\n\nThe cannon has two modes, switchable at any time. Standard mode is the original burst heavy cannon; switched to Storm mode, all warm-up and reload pauses disappear and it fires continuously without interruption. Each shot deals only a fixed 1 point of true damage, takes no damage bonus, and ignores armour, shields and the target's damage factors, deducting straight from hit points. While the shooting never stops, the lightning never stops either: bolt after bolt comes down on enemies around the target, and when attacking walls and other buildings it strikes the attacked cell directly. Each bolt likewise deals only 1 point of true damage, sets nothing alight and touches nobody else. Enemies hit by Storm shots or lightning have their movement speed forced down to 0.5 cells/s for 3 seconds, and repeat hits refresh the duration. To spare photosensitive players, Storm mode removes all muzzle flash, electric arcs, glow and brightness fades, keeping only the lightning itself. Does not harm colonists (friendlies); this can be changed in mod settings.\n\nThe body is cold white thick-walled alloy, with a thread of cold light in the cooling vents. It is slow to carry on foot.</text>
+  <text type="ThingDef" def="OT_Gun_OverlimitCannon" path="verbs/1/label">Storm</text>
+  <text type="ThingDef" def="OT_Gun_FleshMass" path="label">Flesh Mass</text>
+  <text type="ThingDef" def="OT_Gun_FleshMass" path="description">A profane weapon built around a shard of dark archotech, fused from Overlimit Steel and living flesh. Its forger offered heaps of flesh and begged power of the dark archotech Horax, then used Overlimit technology to nail that inhuman power into the gun body. What flows in the barrel is a prayer compressed until it screams.\n\nIt switches among five modes. In Shoot mode it fires the same burst of charged bolts as the Overlimit rifle Thunderpiercer; Psychic Slaughter drives chaotic images straight through the target's consciousness; Psychic Coma floods the mind with false sensation and forces the target into berserk rage; Biomutation twists a living creature's flesh in place into a horrifying flesh beast; Hellsphere Cannon, like the Apocriton, marks a patch of ground inside a red aiming ring from across the whole map, charges for 7.5 seconds and drops a vaporising shell that bursts within a 4.9-cell radius and ignites its surroundings. The weapon has no limit on uses and never breaks.\n\nVanilla psychic artifacts shatter after one use because their power is sealed in a one-use psychic coupling element. Flesh Mass replaces that element with a living one: Overlimit Steel for a frame, flesh for coils. Each cast uses up the nerve impulses lodged in it, and once spent it repairs itself, so no new sacrifice is needed and it never runs out. Switching modes only swaps the name in the prayer for another name of Horax; the Hellsphere Cannon setting borrows the Apocriton's siege pulse outright, and walls and buildings are destroyed as usual. Does not harm colonists (friendlies); this can be changed in mod settings.\n\nCharacters incapable of violence can still equip and use this weapon: once it is equipped, as long as they are drafted, the player can control its shooting and casting directly (this permission can be turned off in the mod options).</text>
+  <text type="ThingDef" def="OT_Gun_FleshMass" path="verbs/1/label">Flesh Mass</text>
+  <text type="ThingDef" def="OT_Gun_FleshMass" path="verbs/2/label">Hellsphere Cannon</text>
+
+  <!-- WorkGiverDef -->
+  <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="label">Work at Entropy Extractor</text>
+  <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="verb">Operating</text>
+  <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="gerund">operating the entropy extractor</text>
+</OTDefText>

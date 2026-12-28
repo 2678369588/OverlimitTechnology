@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 第一百七十三轮：Character Editor 的体型选择列表与当前值读取
+       Translator.Translate(bodyType.defName)，不读 BodyTypeDef.label；
+       这里给枢璃的三个占位 Def 补上 defName → 中文显示名。
+       游戏当前语言为「ChineseSimplified (简体中文)」时，其旧目录名即 ChineseSimplified，
+       本文件会作为该语言的 Keyed 翻译加载。 -->
+  <OT_Body_Shuli>枢璃·躯干</OT_Body_Shuli>
+  <OT_Head_Shuli>枢璃·头</OT_Head_Shuli>
+  <OT_Hair_Shuli>枢璃·发</OT_Hair_Shuli>
+
+</LanguageData>

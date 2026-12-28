@@ -23,6 +23,18 @@
     <specialDesignatorClasses>
       <li>Designator_Cancel</li>
       <li>Designator_Deconstruct</li>
+      <!-- 第八十六轮：建筑菜单「超限科技」里的「生成超限研究机」命令（人形剧情角色，试验阶段）。
+           第一百二十九轮：该命令只在开发者模式的神模式（顶部中间最右侧头像，开启后图标变绿褐色）下可用。
+           第一百五十九轮：未开启神模式时直接隐藏该按键，开启后才显示。
+           第一百六十四轮：改名为「召唤枢璃·熵零」（每存档只能一位）。
+           第一百六十六轮：合并召唤与回归为同一个「召唤枢璃·熵零」按钮（未召唤时新召唤，离图时回归），
+           旁边新增「让枢璃·熵零从此存档消失」按钮（同样只在神模式下显示）。
+           第一百六十七轮：「让枢璃·熵零从此存档消失」改为收起保存（不删除角色数据），
+           不会自动回归，点击「召唤枢璃·熵零」可原样召回同一个她。
+           第二百三十三轮：神模式门槛改由 mod 设置「枢璃的生成 / 回归命令只允许在神模式下出现」控制
+           （默认开启，即仍只在神模式下显示；关闭后正常游玩也能看到这两个按钮，两个按钮同开关）。 -->
+      <li>OT.Designator_SpawnOverlimitResearcher</li>
+      <li>OT.Designator_EraseOverlimitResearcher</li>
     </specialDesignatorClasses>
     <researchPrerequisites>
       <li>OT_OverlimitTech</li>

@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       超限研究机（人形剧情角色）——第八十六轮新增（试验阶段）
+
+       作者要求：把超限研究机机械体（OT_Mech_OverlimitResearcher）再做一个
+       「变成 pawn」的人形版本，作为剧情线人物；超限机械体以后作为这个角色的
+       研究助理（本轮不改动任何超限机械体定义）。
+       情境：仿生机械体；背景故事于第一百四十轮定稿（幼年「零号基准体」/ 成年「熵零守望者」）。
+
+       参考超限研究机机械体的特征：
+         · 护甲 1.90 / 1.40 / 1.50，承伤系数 0.01，生命倍率 15
+         · 心灵敏感度 0，EMP 抗性 1（免疫 EMP 眩晕）
+         · 工作速度 200%（WorkSpeedGlobal 2），研究技能 12 级
+         · 能战斗（2026-12-20 第八十七轮修改）：开启暴力能力，可格斗与射击
+           （isFighter = true、canMeleeAttack = true、不设 disabledWorkTags；
+           生成请求 mustBeCapableOfViolence = true）
+         · 工作类型默认只有研究：生成时工作页签只开 Research（优先级 1），
+           其余工作全部关闭（玩家仍可手动重新打开）
+         · 姓名（第一百六十八轮定稿）：名字 / 昵称「枢璃」、姓氏「熵零」= 熵零枢璃；
+           NameTriple 全名「枢璃 熵零」、短名（昵称）「枢璃」
+         · 贴图（第八十七轮；第八十九轮改 512 重排；第九十轮换新版头像；第九十一轮按躯干缩头；
+           第九十二轮修正侧面躯干镜像；第九十三轮按素材自身颈 / 头 / 躯干结构重排；
+           第九十四轮修侧面颈后缺口；第九十五轮回退正视与背面并把背面头发放大；第九十六轮把正视 / 侧视头发也放大；
+           第九十七轮曾把躯干放大上移，第九十八轮按作者要求回退到 R96 比例并清理头像自带颈线 / 颈影；
+           第九十九轮按 5 头身参考图、以腋下线条对齐重新调整头 / 躯干 / 头发比例：
+           躯干水平压缩 0.90（高 72 / 底边 114 不变），头与头发 HEAD_K=HAIR_K=0.89 绕下巴底边缩小；
+           第一百轮按作者补充参考图（女性肩宽含两臂≈1.5×头宽、肩宽=髋宽；贴图无肩以髋宽代理，令髋宽=1.5×头宽）
+           调整头肩 / 躯干与头比例：Body_south / north 放宽到 BODY_WSCALE=1.335 / 1.41（宽 45.5 / 46.5 px，肩 / 头≈1.50 / 1.50），
+           Body_east 保持 0.90（约 27.0 px，侧面厚度不变）；只贴合头肩比、不做肚脐以下局部拉宽）；
+           第一百零二轮按作者纠正「不要拉宽；躯干没有肩膀、实际肩宽要小一些，用腋下线对齐」修正（撤销 R101 的 1.41 / 1.489 放宽与 0.94 头部）：
+           恢复 R99 的 HEAD_K=HAIR_K=0.89（正面头高 43.0→38.3 px、头宽 30.25 px）；
+           躯干不拉宽、全部倍率 ≤1，按参考图腋下线（y=518、腋下躯干宽 125×0.24=30.0 px）反算：
+           Body_south 0.956（腋下 31.38→30.0 px，最宽 32.5 px）、Body_north 0.981（腋下 30.57→30.0 px，最宽 32.5 px）、
+           Body_east 0.956（最宽 28.75 px，与正面同倍率）；高度 72 / 底边 114、机颈领口衔接、_east 镜像不变）；
+           第一百零三轮按作者「替换一下原本的躯干贴图」用新素材「躯干三视图.png」替换三张 Body 贴图（无 C# 改动、DLL 未重编）：
+           白底三视图抠图去辅助线后沿用 R102 站位（h=72 / 底边 114 / 中心 x=64），不拉宽、不缩放（1.0×），
+           新素材自然宽：Body_south 37.00 px、Body_east 25.75 px（镜像朝右）、Body_north 36.25 px；Head / Hair 未动）；
+           第一百零四轮按作者游戏内实测反馈「比例不对」修正 R103（无 C# 改动、DLL 未重编）：素材与形状不变、不拉宽、无局部变形，
+           仅整体等比放大 ×1.10（h 72→79.2 px，底边仍 y=114、中心 x=64）：正面肩部最宽 27.5→30.25 px≈头宽 30.25 px、
+           侧面厚度 25.75→28.25 px≈R102 的 28.75 px；bbox south (174,139)-(336,455) / east (200,139)-(312,455) /
+           north (176,139)-(334,455)；Head / Hair 六张与 R102/R103 逐字节一致未动）；
+           第一百零五轮定位「游戏内比例与预览不一致」根因并修复（有 C# 改动、DLL 已重编）：原版 1.7 Humanlike 头 / 头发网格自带 1.5× 放大
+           （HumanlikeMeshPoolUtility.HumanlikeHeadWidthForPawn 返回 1.5；HeadTypeDef.hairMeshSize 默认 (1.5,1.5)，
+           GetHumanlikeHairSetForPawn 也乘 1.5），（当时漏查 Body；R106 实证 HumanlikeBodyWidthForPawn 默认同为 1.5，Body 也是 1.5×1.5 格）——游戏内 Head/Hair 实际比预览大 50%，是历轮调整仍觉比例不对的根源；
+           Source/OverlimitResearcherVisuals.cs 新增两个仅对本种族生效的 Harmony Postfix：HumanlikeHeadWidthForPawn→1.0、
+           GetHumanlikeHairSetForPawn→MeshPool.GetMeshSetForSize(wFactor,hFactor)（Head / Hair 网格均恢复 1×1）；
+           同时撤销 R104 的 ×1.10，Body 三张恢复 R103 自然尺寸（h=72、底边 y=114、中心 x=64；bbox south (182,168)-(329,455) /
+           east (204,168)-(306,455) 镜像朝右 / north (184,168)-(328,455)）；Head / Hair 六张未动；
+           实机快速测试：角色总高与原版小人一致，头 / 头发不再 1.5× 放大，游戏内比例与 R103 预览图 1:1 一致；第一百零六轮按作者「还是不对、想要有脖子的效果」修正 R105 漏项：HumanlikeBodyWidthForPawn 默认同为 1.5，已新增第三个 Harmony Postfix 把 Body 网格也改为 1×1；第一百零七轮按作者「比原版的稍微大一些即可」新增 RenderScale=1.3f，Body / Head / Hair 三层网格统一 1.3×，并用第四个 Harmony Postfix 把 PawnRenderNodeWorker_Head.OffsetFor（头相对躯干偏移）同乘 1.3×，贴图未动；Body / Head / Hair 三层统一 1× 后，游戏内头肩 / 头身比例与 R103 预览图 1:1 一致，下巴下方重新露出躯干自带的机械颈）：
+           作者提供的躯干 / 头发素材 + 新版无耳头像三视图（1536×1536 白底抠图去水印），统一为 512×512 RGBA（drawSize 仍 1×1 格）；
+           躯干恢复 h=72（底边 y=114，宽 34 px，顶部机械颈柱与肩甲完整露出，与 R96 完全相同）、
+           头像 h=46（底边 y=92，宽 34.1 px≈肩宽 34 px；R98 去掉头像自带颈线 / 颈影后底边收至渲染约 44～45，与躯干顶 42 重叠约 2～3 px）、
+           头发随头按 46/52 等比缩回并停在颈根 / 肩线上方；_east 的躯干、头像、头发全部水平镜像朝右；
+           第九十四轮曾把侧面头像后颈 V 形缺口按颈柱底色补齐（R98 改用清理版、旧 V 缺口直接补白）；
+           第九十五轮正视头发改回第九十三轮原样（不填发缝），背面撤掉补块、换回原始背面头发并整体放大
+           （h 54.3519→66.0、cx=64、cy 65.6031→71.0，放大 1.21×，宽 46.9 px、发尾延到 103.8，自然盖住头盔后侧板）；
+           第九十六轮把正视 / 侧视头发也按同一倍率 SCALE=66/54.3519=1.2143 中心放大：
+           Hair_south h 56.0492→68.0610（cx=64、cy=66.4523）、Hair_east h 52.6523→63.9362（cx=51.8942、cy=65.6031，镜像朝右）；
+           第九十八轮清理头像：正视图沿头盔底弧裁掉弧外颈线与灰影；侧视图沿下颌底到后脑下缘重画圆滑底边并补粗黑轮廓、
+           去掉颈柱 / 颈线 / 灰影并补掉旧 V 缺口；背视图沿椭圆底弧补全头盔壳与粗黑轮廓、去掉机械颈环与颈管；
+           与 R96 相比：Body 三张恢复一致、Head 三张换为清理版、Hair 三张不变；
+           第九十九轮比例：躯干正视源图 y≈454（肩甲下方开始内收处）视为腋下线，身体 72 px ↔ 参考图肩线→大腿上部 300 px（0.24）；
+           躯干水平压缩 0.90（最宽 34.0→30.6 px，参考腋下躯干宽 125×0.24=30.0 px），高 72 / 底边 114 不变；
+           头像与头发绕下巴底边同倍率 0.89 缩小（正面头高 43.0→38.3、侧面 42.0→37.4、背面 43.5→38.7 px，
+           匹配参考头高 160×0.24=38.4 px），头像底边保持原位（渲染约 44～45，压住躯干顶 42 约 2～3 px），
+           头发随头缩放继续贴合脸侧与后脑；R99 时 Body 宽 34.0→30.6（south）、30.0→27.0（east）、33.0→29.7（north）；
+           第一百零二轮按作者纠正修正（无 C# 改动）：撤销 R101 的放宽，恢复 R99 的 HEAD_K=HAIR_K=0.89（头宽 30.25 px、正面头高 38.3 px）；
+           躯干不拉宽、全部倍率 ≤1，按参考图腋下线（y=518、腋下躯干宽 125×0.24=30.0 px）精确反算：
+           Body_south 0.956（31.38→30.0 px，最宽 32.5 px）、Body_north 0.981（30.57→30.0 px，最宽 32.5 px）、
+           Body_east 0.956（最宽 28.75 px，与正面同倍率）；
+           高度 72 / 底边 114、头像底边与机颈领口衔接、_east 镜像朝右不变；不拉宽肚脐以下、无局部变形；
+           Source/OverlimitResearcherVisuals.cs 通过 Harmony Postfix 替换 Body / Head / Hair 节点底图（仍可被超限装甲/头盔覆盖隐藏）
+       进食需求与机械体能量（MechEnergy）：
+         · 第一百八十轮：foodType 保持 OmnivoreHuman；Source/OverlimitResearcherPawn.cs 强制
+           ShouldHaveNeed(MechEnergy)=true 且 ShouldHaveNeed(Food)=true；
+           能量高于 10% 时饮食条冻结（不消耗）；能量降到 10% 且饮食条还有存量时
+           冻结能量条、改消耗饮食条；饮食条耗尽后才继续消耗剩余 10% 能量条，
+           能量归零后由原版逻辑进入休眠；
+         · 第一百八十一轮：饥饿不会造成营养不良（Patch_HealthUtility_AdjustSeverity_Malnutrition_OT
+           拦截对 Malnutrition 的正向调整；旧存档残留由 ApplyFixedCharacter 清除）；
+         · 在原版 Humanlike 思考树的 Humanlike_PreMain 插入点追加
+           「只对本 PawnKind 生效」的 JobGiver_GetEnergy_Charger，
+           能量低于 25% 时自动去机械充电站（MechCharger）充电；
+           充电站兼容性、StartCharging 的 IsColonyMech 门槛由 Harmony 放行；
+         · 殖民者可右键或通过搬运工作把她带到充电站（Patch_WorkGiver_HaulMechToCharger_OT /
+           Patch_FloatMenuOptionProvider_CarryMechToCharger_OT 放行）
+       崩溃临界值（MentalBreakThreshold）压到 0.01（1%），几乎不会精神崩溃。
+       佩戴机械连接植入体（MechlinkImplant）——将来可操控超限研究机机械体
+       作为研究助理；植入体由生成代码在出生前加入（自带 6 带宽）。
+       贴图：作者提供的 9 张专属人形素材（躯干 / 头像 / 头发 各正面、侧面、背面），
+       第八十九轮改为 512×512 并按 Koelime 方式重排；第九十轮换上作者新版无耳头像三视图；
+       第九十一轮不再放大头部，按躯干宽度把头像 h 降回 52；第九十二轮补回 Body_east 的水平镜像；
+       第九十三轮不再套用其他模组的头深压做法，按素材自身机械颈重排：躯干 h=72、头像 h=46、
+       头发按 46/52 缩回停在颈根 / 肩线上方；
+       第九十四轮修侧面后颈 V 形缺口；第九十五轮正视头发改回第九十三轮原样，
+       背面换回原始头发并整体放大 1.21×（h=66 / cy=71）自然盖住头盔后侧板；
+       第九十六轮正视 / 侧视头发也按同一倍率中心放大（south h=68.061、east h=63.936，中心不变）；
+       第九十七轮曾把躯干放大上移（已回退）；第九十八轮回退躯干到 R96（h=72 / 底边 114），
+       并从头像三视图贴图上去掉自带的脖子线条与阴影（正视沿底弧裁切、侧视重画底边与粗黑轮廓并补白旧缺口、
+       背视沿椭圆底弧补全盔壳与轮廓并去掉机械颈环 / 颈管），由躯干自带机械颈与领口衔接；
+       第九十九轮按 5 头身参考图（按腋下线条对齐）调整比例：躯干水平压缩 0.90（高 72 / 底边 114 不变），
+       头像与头发绕下巴底边同倍率 0.89 缩小（正面头高 38.3 px），保持原有颈 / 领口衔接；
+       第一百零二轮按作者纠正「不要拉宽；躯干没有肩膀，实际肩宽要小一些，用腋下线对齐」修正：撤销 R101 的放宽，
+       恢复 R99 的 HEAD_K=HAIR_K=0.89（头宽 30.25 px、正面头高 38.3 px）；躯干不拉宽、全部倍率 ≤1，
+       按腋下线（参考 y=518、腋下躯干宽 125×0.24=30.0 px）反算：Body_south 0.956（最宽 32.5 px）、
+       Body_north 0.981（最宽 32.5 px）、Body_east 0.956（最宽 28.75 px）；高度 72 / 底边 114、机颈领口衔接、
+       _east 镜像朝右不变；不拉宽肚脐以下、无局部变形；
+       由 Source/OverlimitResearcherVisuals.cs 套用；体型仍为 Thin。
+       状态（2026-12-19 作者标注，2026-12-20 第一百零二轮更新）：试验阶段——可能有 BUG、
+       游戏表现可能不好、贴图也没有定；未说上传前不上传 GitHub / 创意工坊。
+第一百零八轮按作者要求改写需求、肤色与纹身（有 C# 改动、DLL 已重编）：
+       · 去掉美观（Beauty）/ 舒适（Comfort）/ 室外（Outdoors）需求：Patch_Pawn_NeedsTracker_ShouldHaveNeed_OT 对本种族这三项与 Food 返回 false
+         （MechEnergy 仍强制 true），Generate 末尾调用 pawn.needs.AddOrRemoveNeedsAsAppropriate() 即时对齐需求表；
+       · 躯干与头部固定肤色 RGBA(253,219,186,255)：OT_OverlimitResearcherPawnUtility.FixedSkinColor 写入 pawn.story.skinColorOverride，
+         并新增 Patch_Pawn_StoryTracker_SkinColor_OT（Postfix Pawn_StoryTracker.SkinColor）始终返回该色（旧存档 / 人物编辑器也保持；
+         Body / Head 节点 colorType 均为 Skin，故两层一起着色；头发走 Hair 通道不受影响）；
+       · 头部 / 躯干不生成纹身：Patch_PawnStyleItemChooser_RandomTattooFor_OT 返回 NoTattoo_Face / NoTattoo_Body，
+         Patch_Pawn_StyleTracker_set_FaceTattoo_OT / set_BodyTattoo_OT 强制无纹身，
+         Patch_PawnRenderNodeWorker_Tattoo_Head_CanDrawNow_OT / Body_Tattoo_CanDrawNow_OT 让旧存档纹身也不绘制，
+         Generate 末尾同时把 FaceTattoo / BodyTattoo 设为无纹身占位。
+       · 实机 Dev 快速测试地图生成后存档解析：needs 仅 Mood / Rest / MechEnergy / Joy / DrugDesire / RoomSize，
+         skinColorOverride = RGBA(0.992,0.859,0.729,1.000)（= 253/219/186/255），faceTattoo = NoTattoo_Face、bodyTattoo = NoTattoo_Body；
+         9 张贴图与 1.3× 渲染未动。
+第一百零九轮按作者要求去掉睡眠需求、去掉裸体负面想法，并把发型 / 头部 / 躯干做成角色独立内容（有 C# 改动、DLL 已重编）：
+       · 去掉 Rest（睡眠 / 休息）需求：IsRemovedNeed 增列 "Rest"（原 Beauty / Comfort / Outdoors / Food 保留），MechEnergy 仍强制 true；
+       · 去掉赤裸身体对本人及他人的负面心情 / 评价：Patch_ThoughtWorker_PsychologicallyNude_OT（无 Ideology 的裸体想法返回 Inactive）
+         + 四条 Ideology 裸体戒律 helper Postfix（Groin / GroinOrChest / GroinChestOrHair / GroinChestHairOrFace 传入者为本角色时返回 false；
+         同时覆盖自身版与 _Social 版）；
+       · 独立渲染：新增 Defs/Mechs/OT_OverlimitResearcherRenderTree.xml 定义专属 PawnRenderTreeDef「OT_OverlimitResearcher」，
+         本文件 <race><renderTree> 指向它；树内 Body / Head / Hair 节点换为 OT.OT_PawnRenderNode_Body / Head / Hair
+         （Head worker 为 OT.OT_PawnRenderNodeWorker_Head），直接返回本角色专属贴图与 1.3× 网格 / Head 偏移，
+         不读取原版 story.bodyType / headType / hairDef 贴图；删除原先 4 个改原版公共方法的 Harmony Postfix；
+         穿超限装甲 / 戴超限头盔隐藏逻辑保留；
+       · 实机（Steam 单实例启动，载入 Autosave-4）：日志无 ReflectionTypeLoadException / 无 OT 异常，
+         人物编辑器需求只剩能量 / 娱乐 / 药品 / 房间尺寸（无休息、无食物）；角色页发型 / 头 / 躯干字段为空仍显示专属贴图；
+         9 张贴图与 1.3× 渲染未动。
+第一百一十轮按作者要求补齐整套角色数值、屠宰产物、背景故事技能加成与固定特质 / 技能（有 C# 改动、DLL 已重编）：
+       · statBases 新增：Flammability 0、MoveSpeed 10、CrawlSpeed 2、CarryingCapacity 300、FilthRate 0（污物规模）、
+         MeditationFocusGain 1.2、ComfyTemperatureMin -100 / Max 200、PsychicSensitivity 1.2、Fertility 0、
+         ImmunityGainSpeed 6、MedicalSurgerySuccessChance 10（Medicine 10 技能系数 0.9 → 面板 900%）、
+         MedicalTendQuality 2（基础 200%，面板最终乘 Medicine 技能系数 0.8 显示 160%）、
+         ResearchSpeed 2（基础 200%，面板最终乘 WorkSpeedGlobal 2 与智识 12 技能系数显示 438%）、LeatherAmount 100；
+         <race><lifeExpectancy>3000。
+       · 灵媒类型全开：Patch_MeditationFocusAvailability_OT Postfix MeditationFocusTypeAvailabilityCache.PawnCanUse 返回 true
+         （面板列出原版全部 7 类：庄严 / 自然 / 艺术 / 病态 / 简约 / 火焰 / 虚空）。
+       · 近战：<tools Inherit="False"> 重写四段徒手攻击（左右拳 / 牙 / 头），power 30、cooldownTime 0.5、armorPenetration 0.75；
+         近战闪避率 75% 由 Patch_StatWorker_GetValue_MeleeDodge_OT 强制（原版 postProcessCurve 封顶 50%）。
+       · 背景故事 skillGains：OT_Backstory_NoneChildhood = 射击 +4、格斗 +4、手工 +6、智识 +4；
+         OT_Backstory_NoneAdulthood = 建造 +4、采矿 +2、烹饪 +4、医疗 +4、社交 +2。
+       · 固定特质 / 技能：ApplyFixedCharacter 在 Generate 与 Patch_Pawn_SpawnSetup_OTCharacter 中调用——
+         过目不忘 GreatMemory / 速学者 FastLearner / 无性恋 Asexual；12 项技能精确等级与热情（XP 清零），旧存档角色加载时同样对齐。
+       · 屠宰产物：<butcherProducts> 200 OT_Plasteel100x（替换人肉）+ 10 SubcoreRegular + 2 SubcoreHigh；
+         <race><hasMeat>false 阻止生成人肉；<leatherDef>OT_Cloth_Super + LeatherAmount 100 让人皮步径产出 100 超极布料。
+         实际数量沿用原版屠宰效率系数缩放。
+       · 旧存档兼容：Defs/Misc/OT_LegacyMeatCompat.xml 曾提供不可食用 / 不可选中 / 不可交易的 Meat_OT_Race_OverlimitResearcher
+         占位定义，解析旧存档 FoodPolicy 里残留的 R109 自动生成肉类引用，不再在载入时刷 Could not load reference 报错；不产出。
+         第一百七十六轮按作者要求删除该文件、不再兼容旧存档，屠宰产物保持不变。
+       · 实机（Steam 单实例、Autosave-4、Character Editor 角色 Shuli Zhiling）：易燃 0%、移速 10.00 格/秒、爬行 2.00 格/秒、
+         携带 300、污物规模 0.0、灵媒 7 类全开、冥想 120%/天、舒适温度 -100.0C / 200.0C、心灵敏感 120%、预期寿命 3000、
+         生育 0%、皮革类型 超级布料、皮革量 100、免疫 600%、近战每秒伤害 48.00（30 x 80% / 0.5）、
+         近战穿甲 75%、闪避 75%、手术成功率 900%、治疗质量 160%、研究速度 438%；特性与 12 项技能 / 热情全部正确。
+       第一百一十二轮（2026-12-21）按作者要求替换 Hair / Head 六张贴图（无 C# 改动、DLL 未重编）：
+       作者新素材 头发三视图.png（2176×1088）、头面部三视图.png（2048×1152）→ 白底连通域抠图去辅助线 / 水印、
+       保留三个前景连通域并 1px 收边；沿用 R102 的 HAIR 参数与头像可见高度 / 底边（Head bbox south (187,203)-(324,355)、
+       east (145,202)-(278,351)、north (186,203)-(325,357)；Hair bbox south (156,155)-(356,396)、
+       east (120,158)-(296,385)、north (170,175)-(342,409)），Body 三张、渲染树与数值未动。
+       第一百一十四轮（2026-12-21）在 R112 版式上做整数像素位置微调（不缩放、不重采样；Body/DLL 未动）：
+       头面部三向下移、下巴统一 y=91.0：Head_south +2.0 px bbox (187,211)-(324,363)、
+       Head_east +3.0 px bbox (145,214)-(278,363)（贴合资口/取消侧视颈部空隙）、Head_north +1.5 px bbox (186,209)-(325,363)；
+       Hair_south 左移 1.0 px + 下移 2.0 px bbox (152,163)-(352,404)；Hair_east 下移 4.5 px bbox (120,176)-(296,403)；
+       Hair_north 下移 1.5 px bbox (170,181)-(342,415)；头发尺寸与 R112 完全一致（未缩小）。
+       第一百一十五轮（2026-12-21）重新抠取头发三视图去外圈白色残留（仅 Hair；Head/Body/DLL 未动）：
+       发丝围出的内部中性白连通域并入背景（21 块），原 1 px 腐蚀扩孔并去浅色描边；Hair bbox 与尺寸保持 R114：
+       south (152,163)-(352,404) 50.25×60.5、east (120,176)-(296,403) 44.25×57.0、north (170,181)-(342,415) 43.25×58.75 px。
+       第一百一十六轮（2026-12-21）三向头发统一放大 10%（1.10×，基于 R115 去白边源 cut 重新放置；Head/Body/DLL 未动）：
+       Hair_south 55.25×66.75 bbox (142,150)-(362,416) 中心 (63.0,70.75)；Hair_east 48.50×62.50 bbox (111,165)-(304,414) 中心 (51.88,72.38)；
+       Hair_north 47.50×64.50 bbox (161,169)-(350,426) 中心 (63.88,74.38)；发宽/头宽 1.60/1.45/1.36×；
+       下巴 91.0、腿部 114.0 基线不变；新增 `.workbuddy/tools/humanoid_alignment_guide.md` 记录水平+竖直基线规范。
+       第一百二十二轮（2026-12-21）按编辑器 JSON 只改正面 Hair_south：整张 R116 Hair_south 等比缩为 429×429（0.8379×）后整体平移到 (42,56)，
+       bbox (160,181)-(346,405) 46.75×56.25 px、中心 (63.25,73.25)，发顶 45.25、发梢 101.50、发宽/头宽 1.36×；
+       仅整图等比缩放+整体平移（无局部变形/补画）；Hair_east/north、Head、Body、DLL 未动。
+       第一百七十一轮（2026-12-25，有 C# 改动、DLL 已重编）：
+       · 天赋：移除「呼叫运输仓 CallDropPods」（旧存档加载时也会从枢璃身上移除），保留机械长跃、机械复活、释放EMP、发射EMP弹四项；
+       第二百零六轮（2026-12-27，有 C# 改动、DLL 已重编）：
+       · 天赋改为机械长跃（羽翼收起时显示）、升空俯冲（羽翼展开时显示）、机械复活、静滞脉冲、静滞弹幕；
+         旧存档里的原版 EMPPulse / LaunchEMPShell / CallDropPods 一并移除，见 Source/ShuliAbilities.cs 与 Defs/Abilities/OT_Abilities.xml；
+       · 需求：IsRemovedNeed 去掉 Beauty、加上 DrugDesire——药物（DrugDesire）需求移除，美观（Beauty）需求重新加回；
+         ApplyFixedCharacter（Generate 与 SpawnSetup 都走）会调用 AddOrRemoveNeedsAsAppropriate 让旧存档即时对齐；
+       · 负重：Patch_MassUtility_Capacity_OT 对本种族让 MassUtility.Capacity 固定返回 300 kg（原版 BodySize×35 = 35 kg），
+         商队 / 携带负重说明里的数值也同步按 300 kg 输出；statBases 的 CarryingCapacity 300 保留；
+       · 死亡回归：Pawn.Kill Postfix 登记死亡，180 tick（3 秒）后在尸体位置播放原版折跃离场 Skip_Exit，
+         TryResurrect(dontSpawn=true) 复活后经 TryReturnShuli 送回玩家殖民地并播放 Skip_Entry（见 OverlimitResearcherSummon.cs）。
+       第一百七十六轮（2026-12-25，有 C# 改动、DLL 已重编）：
+       · 删除基因「不死 Deathless」：该基因会让致命伤转为再生昏迷而不是真正死亡，导致死亡折跃回归不触发；
+         OT_Xenotype_Bionic 的 genes 与 FixedGeneDefNames 均已移除，旧存档里残留的该基因与再生昏迷由
+         ApplyFixedGenes 清除，其余九项基因（含无需呼吸）保留；
+       · 种族描述由枢璃个人介绍改写为仿生种种族介绍（不含角色姓名、个人经历与具体数值）。
+       ============================================================ -->
+
+  <!-- 背景故事：第一百四十轮定稿（沿用旧 defName 以兼容旧存档）。
+       姓名改为「枢璃 / 枢璃 / 熵零」（全名「枢璃 熵零」、昵称「枢璃」）；幼年「零号基准体」、成年「熵零守望者」。
+       幼年技能加成：射击 +4、格斗 +4、手工 +6、智识 +4（合计 18）；
+       成年技能加成：建造 +4、艺术 +2、采矿 +2、烹饪 +4、医疗 +4、社交 +2（合计 18）。 -->
+  <BackstoryDef>
+    <defName>OT_Backstory_NoneChildhood</defName>
+    <title>零号基准体</title>
+    <titleFemale>零号基准体</titleFemale>
+    <titleShort>基准体</titleShort>
+    <titleShortFemale>基准体</titleShortFemale>
+    <description>枢璃不是被生下来的。她最初是一颗高级次生核心，由一位军官的大脑裂解扫描而成；数十颗这样的核心被组装成一台战局分析仪，常年替势力计算战争中的即时决策，她的射击、格斗与智识就是在无数次推演里磨出来的。偶尔，她会在自己的战术直觉里听见不属于自己的残响，那是被扫描的军官留下的碎片；她很清楚：那是原料，不是我。势力战败后，她被从机器里挖出，搁在仓库中，后来又作为一个零件装进工艺机生产高级零部件，由此练出了手工。之后她再次被回收、转卖，送进那家研究熵增能量的机构，也就是后来的超限实验室，与诸多基础、高级次生核心共同组成多核仿生大脑，成为其中的零号主核与基准样本。她在培育槽中作为“熵零计划”的零号仿生体苏醒。研究员教她读取仪表、记录误差、维护自己的机械躯体；她学得很快，却始终只是编号为零的那份数据——档案上的编号「熵零-00」，后来成了她的姓。</description>
+    <slot>Childhood</slot>
+    <shuffleable>false</shuffleable>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Melee>4</Melee>
+      <Crafting>6</Crafting>
+      <Intellectual>4</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>OT_Backstory_NoneAdulthood</defName>
+    <title>熵零守望者</title>
+    <titleFemale>熵零守望者</titleFemale>
+    <titleShort>守望者</titleShort>
+    <titleShortFemale>守望者</titleShortFemale>
+    <description>在那家机构里，枢璃作为研究助理工作了很多年，直到一场事故让机构悄然消逝。她没有立刻离开，而是独自守着观测日志与停转的机组，在数百个周期里维护设备、校准自己的躯体、整理未完成的实验，并驱离闯入废墟的机械与劫掠者；每一次故障与修复都被她记入档案。直到确认不会有人回来，她才穿上那件实验室留下的白大褂，带着最后一份未归档的数据离开。自由之后，她开始接触外界：她尝试理解人类的艺术，也从艺术走近建造；她依靠储存的知识体系与机械族外观带来的灵感，仿照自己的多核仿生大脑，用十颗基础次生核心造出了研析机，协助她继续科研。离开机构后，她依然对科研保持着兴趣。制造机械体需要金属，她便亲自尝试采矿；后来她踏上旅途，在途中救下一名因伤势过重而被商队遗弃的人，并照料对方。也正是在这段经历里，她学会了医疗与烹饪。她靠机械能量运转，平时不必进食，只有能量见底时才靠饮食续上，做饭是给别人吃的，也是她试着理解人类情感的一种方式。她做饭像做实验一样精确，自己却尝不出味道，只能看对方吃下后的反应来判断是否成功。她说话平静而精确，习惯把一切（包括自己）都当作观测对象；她自称没有情绪，却会反复重读那些失败的记录。没有人把善良写进她的底层，那是她自由之后一次次自己做出的选择。</description>
+    <slot>Adulthood</slot>
+    <shuffleable>false</shuffleable>
+    <skillGains>
+      <Construction>4</Construction>
+      <Artistic>2</Artistic>
+      <Mining>2</Mining>
+      <Cooking>4</Cooking>
+      <Medicine>4</Medicine>
+      <Social>2</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- 人形仿生机械体种族：以原版 Human 为底，仅覆盖需要的字段 -->
+  <ThingDef ParentName="Human" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Race_OverlimitResearcher</defName>
+    <!-- 第一百七十轮：按作者要求种族名称改为「仿生种」（同时新建同名异种 OT_Xenotype_Bionic）。 -->
+    <label>仿生种</label>
+    <description>超限实验室以机械体与仿生体技术培育的人形种族。仿生种有着近似人类的躯干与面容，颈部和关节处保留机械结构；躯体由多核仿生大脑驱动，靠机械能量运转。\n\n仿生种以机械能量驱动，能量低于 25% 时会自行前往机械充电站充电，殖民者也可以把休眠或能量不足的他们背到充电站。他们平时只消耗能量，饮食条不消耗；能量降到 10% 时能量条冻结、改为消耗饮食条；饮食条耗尽后才继续消耗剩余的 10% 能量，能量归零才进入休眠。他们饿着也不会营养不良。他们不需要舒适、室外、睡眠或药物，但仍在意美观，也几乎不会精神崩溃。他们做的饭不会引起食物中毒。他们可以像普通殖民者一样工作、格斗与射击，默认以研究为主；穿上的衣物会自动调整成贴合体型的形状，赤裸身体不会给本人或他人带来负面心情与评价。\n\n仿生种拥有近乎完美的免疫、无痕的愈合与不衰不老的身体，能承受极端温度与真空，但不具备生育能力。他们不会受腐化、畸变与绑架方尖碑影响，也免疫血肉突变、心灵宰杀与心灵冲击、负面心灵仪式、亡灵催眠、金立方精神污染、金属恐怖寄生、食尸鬼化与僵尸化、器官摘取、低科技义体安装和次生核扫描；心灵宰杀与心灵冲击会反噬施术者，死亡拒绝仪式仍可接受。普通伤害与战斗不受影响。屠宰仿生种可获得超限钢、超极布料与次生核心，不产人肉与人皮。</description>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <WorkSpeedGlobal>2</WorkSpeedGlobal>
+      <PsychicSensitivity>1.2</PsychicSensitivity>
+      <EMPResistance>1</EMPResistance>
+      <ArmorRating_Sharp>1.90</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.40</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.50</ArmorRating_Heat>
+      <IncomingDamageFactor>0.01</IncomingDamageFactor>
+      <!-- 崩溃临界值压到最低档：1% 情绪值以下才会精神崩溃。 -->
+      <MentalBreakThreshold>0.01</MentalBreakThreshold>
+      <!-- 第一百一十轮：作者指定的一整套角色数值。 -->
+      <Flammability>0</Flammability>
+      <MoveSpeed>10</MoveSpeed>
+      <CrawlSpeed>2</CrawlSpeed>
+      <CarryingCapacity>300</CarryingCapacity>
+      <FilthRate>0</FilthRate>
+      <MeditationFocusGain>1.2</MeditationFocusGain>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <Fertility>0</Fertility>
+      <ImmunityGainSpeed>6</ImmunityGainSpeed>
+      <!-- 手术成功率基础 10（Medicine 10 的技能系数 0.9 后显示 900%）；治疗质量基础 2（200%）；研究速度基础 2（200%）。 -->
+      <MedicalSurgerySuccessChance>10</MedicalSurgerySuccessChance>
+      <MedicalTendQuality>2</MedicalTendQuality>
+      <ResearchSpeed>2</ResearchSpeed>
+      <!-- 产出的皮革量：第一百一十轮改用超极布料替换人皮，固定 100。 -->
+      <LeatherAmount>100</LeatherAmount>
+      <!-- 第二百零五轮：征召时驱动原版 Pawn_FlightTracker 浮空。MaxFlightTime 必须 > 0
+           （CanEverFly 的判定门槛），取极大值避免持续征召时飞行计时到顶自动落地；
+           FlightCooldown 设为 0，落地后再次征召可立即起飞。 -->
+      <MaxFlightTime>10000000</MaxFlightTime>
+      <FlightCooldown>0</FlightCooldown>
+    </statBases>
+    <!-- 第一百一十轮：近战伤害 30 / 冷却 0.5 秒 / 护甲穿透 75%。
+         继承原版 Human 的四段徒手攻击结构（左拳 / 右拳 / 牙 / 头），逐项改写数值；
+         Inherit="False" 用于清掉父类 Human 原有的四条工具，避免叠加。 -->
+    <tools Inherit="False">
+      <li>
+        <label>left fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.75</armorPenetration>
+        <cooldownTime>0.5</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>14</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>right fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.75</armorPenetration>
+        <cooldownTime>0.5</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>14</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>teeth</label>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.75</armorPenetration>
+        <cooldownTime>0.5</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+        <chanceFactor>0.07</chanceFactor>
+        <soundMeleeHit>Pawn_Melee_HumanBite_Hit</soundMeleeHit>
+        <soundMeleeMiss>Pawn_Melee_HumanBite_Miss</soundMeleeMiss>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.75</armorPenetration>
+        <cooldownTime>0.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <!-- 第一百一十轮屠宰产物：200 超限钢替换人肉、100 超极布料替换人皮（100x100 皮革步径）、
+         另加 10 标准次生核心 + 2 高级次生核心（可选项目，已实现）。 -->
+    <butcherProducts>
+      <OT_Plasteel100x>200</OT_Plasteel100x>
+      <SubcoreRegular>10</SubcoreRegular>
+      <SubcoreHigh>2</SubcoreHigh>
+    </butcherProducts>
+    <race>
+      <!-- 第一百八十轮：饮食条走原版 Humanlike 杂食（OmnivoreHuman），
+         由 C# 按能量三阶段控制：能量高于 10% 时冻结饮食条；降到 10% 时冻结能量、改耗饮食条；
+         饮食条耗尽后才继续消耗剩余 10% 能量，能量归零后休眠。 -->
+      <foodType>OmnivoreHuman</foodType>
+      <!-- 第一百一十轮：不因本种族自动生成人肉；皮革改用超极布料（替换人皮）。 -->
+      <hasMeat>false</hasMeat>
+      <leatherDef>OT_Cloth_Super</leatherDef>
+      <lifeExpectancy>3000</lifeExpectancy>
+      <!-- 防御档与超限研究机机械体一致。 -->
+      <baseHealthScale>15</baseHealthScale>
+      <!-- 仿生机械体不会得人类的疾病与老年病。 -->
+      <hediffGiverSets Inherit="False" />
+      <!-- 不参与交配 / 怀孕。 -->
+      <disableMating>true</disableMating>
+      <!-- 不会被 Anomaly 的异象变成蹒跚者。 -->
+      <canBecomeShambler>false</canBecomeShambler>
+      <!-- 第一百零九轮：专属渲染树（Defs/Mechs/OT_OverlimitResearcherRenderTree.xml），
+           躯干 / 头部 / 头发由 OT 专属节点独立绘制，不依赖原版体型 / 头型 / 发型贴图。 -->
+      <renderTree>OT_OverlimitResearcher</renderTree>
+      <!-- 第二百零五轮：征召浮空与飞行移速。原版 Pawn_PathFollower.CostToPayThisTick 在
+           Pawn.Flying 时乘以 flightSpeedFactor，1.5 即浮空征召期间移速为地面的 1.5 倍；
+           canFlyInVacuum 让机械体在真空地图也能浮空。 -->
+      <canFlyInVacuum>true</canFlyInVacuum>
+      <flightSpeedFactor>1.5</flightSpeedFactor>
+    </race>
+  </ThingDef>
+
+  <!-- 人形超限研究机 PawnKindDef：剧情角色，固定女性、25 岁、Thin 体型、幼年 / 成年背景故事见上 -->
+  <PawnKindDef ParentName="BasePlayerPawnKind" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Pawn_OverlimitResearcher</defName>
+    <label>超限研究机</label>
+    <labelPlural>超限研究机</labelPlural>
+    <race>OT_Race_OverlimitResearcher</race>
+    <!-- 第一百七十轮：枢璃固定为「仿生种」异种（不只靠 C# 生成后覆盖，PawnKind 本身也锁定）。 -->
+    <xenotypeSet>
+      <xenotypeChances>
+        <OT_Xenotype_Bionic>999</OT_Xenotype_Bionic>
+      </xenotypeChances>
+    </xenotypeSet>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <fixedGender>Female</fixedGender>
+    <fixedChildBackstories>
+      <li>OT_Backstory_NoneChildhood</li>
+    </fixedChildBackstories>
+    <fixedAdultBackstories>
+      <li>OT_Backstory_NoneAdulthood</li>
+    </fixedAdultBackstories>
+    <!-- 第一百二十五轮：补齐初始抵抗值范围。原版要求每个人形 PawnKindDef 都定义
+         initialResistanceRange，缺失时启动报 Config error（initial resistance range is
+         undefined for humanlike pawn kind）；范围沿用原版 Colonist 的 13~21。 -->
+    <initialResistanceRange>13~21</initialResistanceRange>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <generateInitialNonFamilyRelations>false</generateInitialNonFamilyRelations>
+    <!-- 第八十七轮：开启暴力能力（可格斗与射击），不再禁用 Violent / Shooting。 -->
+    <isFighter>true</isFighter>
+    <canMeleeAttack>true</canMeleeAttack>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+  </PawnKindDef>
+
+  <!-- 只对 OT_Pawn_OverlimitResearcher 生效的充电行为：插入原版 Humanlike 思考树
+       Humanlike_PreMain 插入点，位于「主要殖民者行为」之前、已排队指令之后。
+       JobGiver_GetEnergy_Charger 会读取 pawn.needs.energy（MechEnergy），
+       在能量低于 25% 时给出 MechCharge 作业，让它走到最近的机械充电站充电。 -->
+  <ThinkTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_OverlimitResearcherEnergy</defName>
+    <insertTag>Humanlike_PreMain</insertTag>
+    <insertPriority>100</insertPriority>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_ConditionalPawnKind">
+          <pawnKind>OT_Pawn_OverlimitResearcher</pawnKind>
+          <subNodes>
+            <li Class="JobGiver_GetEnergy_Charger" />
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>

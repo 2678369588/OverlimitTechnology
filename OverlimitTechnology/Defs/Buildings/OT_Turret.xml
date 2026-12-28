@@ -95,7 +95,7 @@
   <ThingDef ParentName="BaseWeaponTurret">
     <defName>OT_Gun_OverlimitTurret</defName>
     <label>超限炮塔主炮</label>
-    <description>装在超限炮塔底座上的主炮，炮身取自自动电荷炮塔。供弹与冷却经过重构，一次能连吐九发带电弹体，也不需要更换炮管。炮口泛着冷白的光，出膛的是不落地、不留壳的纯能量弹。</description>
+    <description>装在超限炮塔底座上的主炮，炮身取自自动电荷炮塔。供弹与冷却经过重构，一次能连吐成串带电弹体，也不需要更换炮管。炮口泛着冷白的光，出膛的是不落地、不留壳的纯能量弹。</description>
     <graphicData>
       <texPath>Things/OT/Weapons/OT_TurretGun</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -137,9 +137,11 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_Turret_Overlimit</defName>
     <label>超限炮塔</label>
-    <description>把机械族自动电荷炮塔整套放大到四倍见方的固定防御。底盘、炮身、弹丸沿用电荷炮塔家族：射程覆盖整张地图，弹体是纯能量，打出去不落地、不抛壳。底座自带动力，不需要电缆。炮身不用换管，不会因受损自爆，也不会被 EMP 打瘫，火焰烧不动它。
+    <description>把机械族自动电荷炮塔整套放大而成的固定防御。底盘、炮身、弹丸都来自电荷炮塔家族：射程覆盖整张地图，弹体是纯能量，打出去不落地、不抛壳。底座自带动力，不需要电缆。炮身不用换管，不会因受损自爆，也不会被 EMP 打瘫，火焰烧不动它。
 
-和其他炮塔一样，它必须看得见目标，墙后或屋顶下的敌人打不到。</description>
+和其他炮塔一样，它必须看得见目标，墙后或屋顶下的敌人打不到。
+
+不会对殖民者（友方）造成伤害，mod 设置里可以改。</description>
     <thingClass>Building_TurretGun</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>

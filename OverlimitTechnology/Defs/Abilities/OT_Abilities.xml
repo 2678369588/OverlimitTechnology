@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    第二百零六轮（2026-12-27）：枢璃天赋技能改动。
+    · 机械长跃（原版 LongjumpMech）保留，但只在羽翼收起时显示 / 可用（Harmony 补丁见 Source/ShuliAbilities.cs）。
+    · 升空俯冲 OT_Ability_AerialDive：羽翼展开时可用；跳跃距离 19.9 格，落地后 EMP 爆炸视觉 + 音效，
+      落点 4.9 格内所有敌人强制 STUN 30 秒（1800 tick），不伤殖民者、不毁建筑。
+    · 静滞脉冲 OT_Ability_StasisPulse：由原「释放EMP」改造，自身范围 8.9 格，EMP 爆炸 + 强制 STUN 30 秒，冷却 480 tick（8 秒，与升空俯冲一致；第二百三十四轮由 960 tick 改来）。
+    · 静滞弹幕 OT_Ability_StasisBarrage：由原「发射EMP弹」改造，连续发射 3 发静滞弹（间隔 12 tick），
+      第 1 发落在目标点，第 2、3 发在第 1 发周围 2～4.6 格内随机方向散落（第二百三十三轮改为随机弹道，见 ShuliAbilities.cs）；
+      每发爆炸半径 2.9 格（原版 EMP 弹 1.1），EMP 爆炸 + 强制 STUN 30 秒。
+    三个自定义技能不使用原版 AbilityDef 作为父类，缺少 Biotech / Odyssey 时不会产生父类缺失报错；
+    旧存档里原版 EMPPulse / LaunchEMPShell 由 ApplyFixedAbilities 移除，换成这两个自定义 Def。
+  -->
+
+  <AbilityDef>
+    <defName>OT_Ability_AerialDive</defName>
+    <label>升空俯冲</label>
+    <description>展开羽翼时可用。掠向远处落点，落地引发电磁爆炸，落点 4.9 格内的敌人全部强制眩晕 30 秒；不伤殖民者、不毁建筑。</description>
+    <iconPath>UI/Abilities/OT_AerialDive</iconPath>
+    <aiCanUse>false</aiCanUse>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>俯冲</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <minRange>5.9</minRange>
+      <range>19.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <soundCast>Longjump_Jump</soundCast>
+      <soundLanding>Longjump_Land</soundLanding>
+      <flyWithCarriedThing>false</flyWithCarriedThing>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OT.CompProperties_AbilityOTAerialDive">
+        <explosionRadius>4.9</explosionRadius>
+        <stunTicks>1800</stunTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>OT_Ability_StasisPulse</defName>
+    <label>静滞脉冲</label>
+    <description>以自身为中心引爆 8.9 格范围的电磁爆炸，范围内的敌人全部强制眩晕 30 秒；不伤殖民者、不毁建筑。</description>
+    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <targetRequired>false</targetRequired>
+    <cooldownTicksRange>480</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>4.9</range>
+      <drawAimPie>false</drawAimPie>
+      <warmupTime>0.5</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OT.CompProperties_AbilityOTStasisPulse">
+        <explosionRadius>8.9</explosionRadius>
+        <stunTicks>1800</stunTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>OT_Ability_StasisBarrage</defName>
+    <label>静滞弹幕</label>
+    <description>连续发射三发静滞弹，后两发随机落在第一发周围；每发落点引爆 2.9 格范围的电磁爆炸，范围内的敌人全部强制眩晕 30 秒。不伤殖民者、不毁建筑。</description>
+    <iconPath>UI/Commands/LaunchEMPShell</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>23.9</range>
+      <warmupTime>3.5</warmupTime>
+      <forcedMissRadius>1.9</forcedMissRadius>
+      <soundCast>Shot_IncendiaryLauncher</soundCast>
+      <soundCastTail>GunTail_Medium</soundCastTail>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="OT.CompProperties_AbilityOTStasisBarrage">
+        <projectileDef>OT_Bullet_StasisShell</projectileDef>
+        <shotCount>3</shotCount>
+        <intervalTicks>12</intervalTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 静滞弹：沿用原版 EMP 弹的外观与 EMP 伤害基底，只把爆炸半径从 1.1 提到 2.9，并挂自定义弹丸类做强制 STUN。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_StasisShell</defName>
+    <label>静滞弹</label>
+    <graphicData>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(68,150,215)</color>
+    </graphicData>
+    <thingClass>OT.Projectile_OTStasisShell</thingClass>
+    <projectile>
+      <speed>40</speed>
+      <damageDef>EMP</damageDef>
+      <explosionRadius>2.9</explosionRadius>
+      <arcHeightFactor>0.2</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+    </projectile>
+  </ThingDef>
+
+</Defs>

@@ -16,11 +16,11 @@
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>OT_BionicHeart100x</defName>
     <label>超限之心</label>
-    <description>一颗被超限核心重构的仿生心脏。除了循环，它还接管并放大了意识、视觉、操作、行走、呼吸、消化、泌尿等几乎全部身体机能，各项加成数值远超常人。它也会持续修补宿主：伤口以远快于常人的速度自愈，疤痕与永久损伤被慢慢抹平；免疫系统被放大后，感染和疾病会很快退去。
+    <description>一颗被超限核心重构的仿生心脏。除了循环，它还接管并放大了意识、视觉、操作、行走、呼吸、消化、泌尿等几乎全部身体机能，各项加成远超常人。它也持续修补宿主：伤口以远快于常人的速度自愈，疤痕与永久损伤慢慢抹平，免疫系统的放大让感染和疾病很快退去。
 
-形体防护（承伤归零）已分到独立的「超限脊柱」植入物，两者可以分别安装。
+形体防护（承伤减免）已分到独立的「超限脊柱」植入物，两者可以分别安装。
 
-外形沿用原版仿生器官的通用样式，只有泵体之间泛起极淡的冷光。</description>
+只有泵体之间泛起极淡的冷光。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallBionicHeart100x</RecipeDef></descriptionHyperlinks>
     <!-- 2026-12-14 成本重设：原版仿生心脏 15 玻璃钢 + 4 高级零部件 -->
     <costList>
@@ -131,9 +131,9 @@
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>OT_BionicSpine100x</defName>
     <label>超限脊柱</label>
-    <description>一根被超限核心重构的仿生脊柱。它的脊柱部件效率高于常人（1.25 倍），并把宿主承受的所有伤害压到三成，刀劈、枪弹、爆炸、烈焰、冻伤、EMP、毒素都一样。这道防护原本属于「超限之心」，后来独立出来，可以单独安装。
+    <description>一根被超限核心重构的仿生脊柱。它的脊柱部件效率高于常人，并把宿主承受的所有伤害大幅压低，刀劈、枪弹、爆炸、烈焰、冻伤、EMP、毒素都一样。这道防护原本属于「超限之心」，后来独立出来，可以单独安装。
 
-外形沿用原版仿生器官的通用样式，椎节之间泛起极淡的冷光。</description>
+椎节之间泛起极淡的冷光。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallBionicSpine100x</RecipeDef></descriptionHyperlinks>
     <!-- 成本：原版仿生脊柱 15 玻璃钢 + 4 高级零部件，按超限档位放大 -->
     <costList>
@@ -164,7 +164,7 @@
     <defName>OT_BionicSpine100x</defName>
     <label>超限脊柱</label>
     <labelNoun>一根超限脊柱</labelNoun>
-    <description>植入后的超限脊柱。脊柱的部件效率提升至 125%，同时把宿主承受的所有伤害类型系数压到三成，极难受伤。</description>
+    <description>植入后的超限脊柱。脊柱的部件效率得到提升，同时把宿主承受的所有伤害类型系数大幅压低，极难受伤。</description>
     <descriptionHyperlinks><ThingDef>OT_BionicSpine100x</ThingDef></descriptionHyperlinks>
     <spawnThingOnRemoved>OT_BionicSpine100x</spawnThingOnRemoved>
     <addedPartProps>
@@ -211,13 +211,13 @@
   </RecipeDef>
 
   <!-- ============================================================
-       超限带宽芯片 OT_MechlinkBandwidth —— 只加带宽的脑植入物
+       超限机控芯片 OT_MechlinkBandwidth（第二百三十三轮按作者要求由「超限带宽芯片」改名） —— 只加带宽的脑植入物
        2026-12-14 重做（作者要求：只要"加 500 带宽"这一个效果）。
 
        为什么不再用原生 Mechlink 那套：
          ①原版判定「这个人是不是机械师」看的是 MechlinkImplant 这个 def
            （HediffDefOf.MechlinkImplant），自定义 def 就算 hediffClass 写成 Hediff_Mechlink
-           也拿不到机械师身份 —— 这就是"直接装超限带宽芯片没有机械师作用"的根因；
+           也拿不到机械师身份 —— 这就是"直接装超限机控芯片没有机械师作用"的根因；
          ②原版 MechlinkImplant 只有 6 带宽 / 2 控制组，上一版照抄后写成 500 / 200；
            在已经装了原生中枢的人身上再装一次，会触发机械师控制组重算（几百个控制组），
            表现为极其卡顿。
@@ -239,10 +239,10 @@
        ============================================================ -->
   <ThingDef ParentName="BodyPartBionicBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_MechlinkBandwidth</defName>
-    <label>超限带宽芯片</label>
-    <description>一枚可手术植入的脑机接口。它不会把人变成机械师，只负责把使用者的机械控制带宽撑开到五百，并让机械师的指挥范围覆盖整张地图，让已经是机械师的人可以同时统御一支规模大得多的机械军团，机械体走到地图任何角落都仍听号令。
+    <label>超限机控芯片</label>
+    <description>一枚可手术植入的脑机接口。它不会把人变成机械师，只负责把使用者的机械控制带宽撑开，并让机械师的指挥范围覆盖整张地图，让已经是机械师的人可以同时统御一支规模大得多的机械军团，机械体走到地图任何角落都仍听号令。
 
-外形沿用原版仿生器官的通用样式，植入后神经接口在颅底展开。</description>
+植入后，神经接口在颅底展开。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallMechlinkBandwidth</RecipeDef></descriptionHyperlinks>
     <!-- 成本：原版机械连接器 15 玻璃钢 + 6 高级零部件；本芯片只是纯带宽 -->
     <costList>
@@ -275,9 +275,9 @@
        第七十二轮起另由 Source/OverlimitMechCommandRange.cs 的补丁识别本 hediff，给机械师提供全图指挥范围 -->
   <HediffDef ParentName="ImplantHediffBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_MechlinkBandwidthImplant</defName>
-    <label>超限带宽芯片</label>
-    <description>植入的脑机接口。机械控制带宽 +500；机械师的指挥范围不再受距离限制，同一张地图上任意位置的机械体都能照常指挥。</description>
-    <descriptionShort>机械控制带宽 +500；指挥范围覆盖全图。</descriptionShort>
+    <label>超限机控芯片</label>
+    <description>植入的脑机接口。机械控制带宽大幅提升；机械师的指挥范围不再受距离限制，同一张地图上任意位置的机械体都能照常指挥。</description>
+    <descriptionShort>机械控制带宽大幅提升；指挥范围覆盖全图。</descriptionShort>
     <duplicationAllowed>false</duplicationAllowed>
     <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
     <stages>
@@ -292,13 +292,13 @@
   <!-- 手术安装配方：脑部植入（和神精计算器同一条路径，Recipe_InstallImplant） -->
   <RecipeDef ParentName="SurgeryInstallImplantBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_InstallMechlinkBandwidth</defName>
-    <label>植入超限带宽芯片</label>
-    <description>通过手术把超限带宽芯片植入宿主体内。</description>
+    <label>植入超限机控芯片</label>
+    <description>通过手术把超限机控芯片植入宿主体内。</description>
     <descriptionHyperlinks>
       <ThingDef>OT_MechlinkBandwidth</ThingDef>
       <HediffDef>OT_MechlinkBandwidthImplant</HediffDef>
     </descriptionHyperlinks>
-    <jobString>正在植入超限带宽芯片。</jobString>
+    <jobString>正在植入超限机控芯片。</jobString>
     <ingredients>
       <li>
         <filter><thingDefs><li>OT_MechlinkBandwidth</li></thingDefs></filter>
@@ -320,11 +320,11 @@
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>OT_EmotionChip</defName>
     <label>情绪稳定芯片</label>
-    <description>一枚可手术植入的脑部芯片。它持续监测边缘系统的放电，在情绪将要越界之前把波形压平，装上它的人不会再经历情绪崩溃。芯片不制造快乐，只负责压平越界的情绪波形。
+    <description>一枚可手术植入的脑部芯片。它持续监测边缘系统的放电，在情绪将要越界之前把波形压平，装上的人不会再经历情绪崩溃，心情不会因此变好。
 
-外形沿用原版仿生器官的通用样式，只有一道极细的冷光平波。</description>
+只有一道极细的冷光平波。</description>
     <descriptionHyperlinks><RecipeDef>OT_InstallEmotionChip</RecipeDef></descriptionHyperlinks>
-    <!-- 成本：介于仿生心脏与带宽芯片之间（第五十一轮按作者要求成本不变） -->
+    <!-- 成本：介于仿生心脏与机控芯片之间（第五十一轮按作者要求成本不变） -->
     <costList>
       <OT_Plasteel100x>80</OT_Plasteel100x>
       <ComponentSpacer>4</ComponentSpacer>

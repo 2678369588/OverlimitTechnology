@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       仿生种（OT_Xenotype_Bionic）——第一百七十轮新增
+
+       作者要求：枢璃的种族名称改为「仿生种」，基因固定为九项：
+         完美免疫 PerfectImmunity、不衰 DiseaseFree、无痕身躯 TotalHealing、
+         超凡代谢 ArchiteMetabolism、不老 Ageless、
+         无需呼吸 VacuumResistance_Total（Odyssey）、不孕 Sterile、
+         无需睡眠 Neversleep、铁胃 StrongStomach。
+       第一百七十六轮：删除「不死 Deathless」——它会让致命伤转为再生昏迷，枢璃不会真正死亡，
+       死亡折跃回归无法触发；旧存档里已带该基因的枢璃由 C# 侧 ApplyFixedGenes 移除。
+       前九项来自 Biotech；「无需呼吸」来自 Odyssey，未装 Odyssey 时该 <li> 不加载，
+       C# 侧 ApplyFixedGenes 也会按 def 是否存在逐项兜底补齐。
+       本异种不作为随机异种生成（factionlessGenerationWeight = 0），
+       只供 OT_Race_OverlimitResearcher 的枢璃使用。
+       ============================================================ -->
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Xenotype_Bionic</defName>
+    <label>仿生种</label>
+    <description>超限实验室以机械体与仿生体技术培育的人形种族。基因赋予他们近乎完美的免疫、不衰不老的身体、无痕的愈合、超凡的代谢，以及无需呼吸、无需睡眠、不孕与铁胃。</description>
+    <descriptionShort>超限实验室培育的人形种族：不衰不老、无痕愈合、完美免疫、超凡代谢，无需呼吸与睡眠，不孕，铁胃。</descriptionShort>
+    <!-- 沿用原版智人图标作占位；未做专属异种图标。 -->
+    <iconPath>UI/Icons/Xenotypes/Baseliner</iconPath>
+    <inheritable>true</inheritable>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>PerfectImmunity</li>
+      <li>DiseaseFree</li>
+      <li>TotalHealing</li>
+      <li>ArchiteMetabolism</li>
+      <li>Ageless</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">VacuumResistance_Total</li>
+      <li>Sterile</li>
+      <li>Neversleep</li>
+      <li>StrongStomach</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

@@ -13,9 +13,9 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_WoodFiredGenerator100x</defName>
     <label>超限发电机</label>
-    <description>以百倍增幅核心驱动的发电机组。它不烧任何燃料。该装置以驱动宇宙加速膨胀过程中的熵增为代价，完成时空能的转化与提取，实现持续发电，输出一千万瓦的电力。
+    <description>以百倍增幅核心驱动的发电机组，不烧任何燃料。它以驱动宇宙加速膨胀过程中的熵增为代价，换取时空能的转化与提取，持续输出一千万瓦电力。
 
-外壳沿用木柴发电机的机体，能量回路在运行时泛起极淡的冷光。和木柴发电机一样可以直接建在地面上，不必依附蒸汽喷泉。</description>
+运行时，能量回路泛起极淡的冷光。和木柴发电机一样可以直接建在地面上，不必依附蒸汽喷泉。</description>
     <thingClass>Building</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -103,9 +103,9 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_Battery100x</defName>
     <label>超限蓄电池</label>
-    <description>以超限核心重构的储能装置，储电量为一千万瓦时（可在模组选项“超限科技”里调整）。充放电没有损耗，淋雨不会短路，长期闲置也不会故障。外壳沿用原版蓄电池的装甲板，电量指示回路在充放电时泛起极淡的冷光。
+    <description>以超限核心重构的储能装置，储电量为一千万瓦天（Wd，可在模组选项“超限科技”里调整）。充放电没有损耗，淋雨不会短路，长期闲置也不会故障。电量指示回路在充放电时泛起极淡的冷光。
 
-完成“超限技术”研究后即可建造；这张研究位于电力分类正上方，基础研究点数 1000。</description>
+完成“超限技术”研究后即可建造；这张研究位于电力分类正上方。</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <thingClass>Building_Battery</thingClass>
     <graphicData>

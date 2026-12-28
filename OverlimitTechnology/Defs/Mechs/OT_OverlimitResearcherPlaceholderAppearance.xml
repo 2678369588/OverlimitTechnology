@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       第一百七十二轮：枢璃的「占位分类」外观 Def。
+
+       作者想要在角色编辑器 / 造型界面里看到枢璃专属的发型、头部、躯干分类，
+       但又不把 512×512 的真实角色贴图挂到普通 StyleItem / BodyType / HeadType 上
+       （否则其他角色可以直接套用枢璃的外观）。
+
+       做法：
+         · 这里只定义三个「占位」Def，外观素材全部借用原版：
+             发型  Long（styleGender Female，独占 styleTags 避免被随机抽中）
+             头型  Female_AverageNormal（randomChosen=false）
+             体型  Thin（完整复制原版 Thin 的锚点、偏移与裸体贴图）
+           它们不包含任何枢璃专属贴图。
+         · 枢璃生成 / 读档时由代码把 story.hairDef / headType / bodyType 固定到这三个 Def，
+           角色编辑器与造型界面会显示「枢璃·发 / 枢璃·头 / 枢璃·躯干」。
+         · 实际画面仍由 OT_OverlimitResearcher 专属渲染树直接输出 512×512 贴图，
+           不读取这三个 Def 的贴图路径；其他角色即使手动选中这三个 Def，
+           也只会显示原版 Long / Female_AverageNormal / Thin 的占位外观。
+         · 未来同族的第二个固定角色按同样方式各建 3 个 Def，
+           并在 Source/OTFixedCharacterAppearance.cs 的 OT_FixedCharacterAppearances 里登记即可。
+       ============================================================ -->
+
+  <HairDef>
+    <defName>OT_Hair_Shuli</defName>
+    <label>枢璃·发</label>
+    <styleGender>Female</styleGender>
+    <texPath>Things/Pawn/Humanlike/Hairs/Long</texPath>
+    <category>Misc</category>
+    <styleTags>
+      <li>OT_Placeholder_Shuli</li>
+    </styleTags>
+  </HairDef>
+
+  <HeadTypeDef>
+    <defName>OT_Head_Shuli</defName>
+    <label>枢璃·头</label>
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+    <graphicPath>Things/Pawn/Humanlike/Heads/Female/Female_Average_Normal</graphicPath>
+    <gender>Female</gender>
+    <eyeOffsetEastWest>(0.13, 0, 0.17)</eyeOffsetEastWest>
+    <randomChosen>false</randomChosen>
+  </HeadTypeDef>
+
+  <!-- 完整复制原版 Thin 的字段（原版 Thin 是具体 Def，不是 Abstract 模板，不能可靠地 ParentName 继承），
+       仅改 defName 与 label；这样普通角色选中时仍是一套完整的 Thin 占位体型。 -->
+  <BodyTypeDef>
+    <defName>OT_Body_Shuli</defName>
+    <label>枢璃·躯干</label>
+    <headOffset>(0.09, 0.34)</headOffset>
+    <bodyNakedGraphicPath>Things/Pawn/Humanlike/Bodies/Naked_Thin</bodyNakedGraphicPath>
+    <bodyDessicatedGraphicPath>Things/Pawn/Humanlike/Bodies/Dessicated/Dessicated_Thin</bodyDessicatedGraphicPath>
+    <bodyGraphicScale>(0.6, 1)</bodyGraphicScale>
+    <woundAnchors>
+      <li>
+        <rotation>South</rotation>
+        <group>Torso</group>
+        <offset>(0,0,-0.15)</offset>
+        <range>0.15</range>
+        <debugColor>(1,0,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>LeftLeg</tag>
+        <offset>(0.075,0,-0.375)</offset>
+        <range>0.1</range>
+        <debugColor>(0,1,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>RightLeg</tag>
+        <offset>(-0.075,0,-0.375)</offset>
+        <range>0.1</range>
+        <debugColor>(0,0,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>LeftShoulder</tag>
+        <offset>(0.1,0,0.05)</offset>
+        <range>0.075</range>
+        <debugColor>(1,1,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>RightShoulder</tag>
+        <offset>(-0.1,0,0.05)</offset>
+        <range>0.075</range>
+        <debugColor>(1,0,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <group>FullHead</group>
+        <offset>(0, 0, 0)</offset>
+        <range>0.18</range>
+        <layer>Head</layer>
+        <debugColor>(0,1,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>RightEye</tag>
+        <canMirror>false</canMirror>
+        <offset>(-0.092, 0, 0.18)</offset>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(1,1,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>South</rotation>
+        <tag>LeftEye</tag>
+        <canMirror>false</canMirror>
+        <offset>(0.092, 0, 0.18)</offset>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(0,0,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <group>FullHead</group>
+        <offset>(0, 0, 0)</offset>
+        <range>0.2</range>
+        <layer>Head</layer>
+        <debugColor>(0,1,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <group>Torso</group>
+        <offset>(0,0,-0.13)</offset>
+        <range>0.2</range>
+        <debugColor>(1,0,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <tag>LeftShoulder</tag>
+        <offset>(-0.05,0,0.1)</offset>
+        <range>0.15</range>
+        <canMirror>false</canMirror>
+        <debugColor>(1,1,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>East</rotation>
+        <tag>LeftLeg</tag>
+        <offset>(-0.05,0,-0.3)</offset>
+        <range>0.15</range>
+        <canMirror>false</canMirror>
+        <debugColor>(0,1,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>East</rotation>
+        <tag>RightShoulder</tag>
+        <offset>(0.05,0,0.1)</offset>
+        <range>0.15</range>
+        <canMirror>false</canMirror>
+        <debugColor>(1,0,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <tag>RightLeg</tag>
+        <offset>(0.05,0,-0.3)</offset>
+        <range>0.15</range>
+        <canMirror>false</canMirror>
+        <debugColor>(0,0,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>East</rotation>
+        <tag>RightEye</tag>
+        <canMirror>false</canMirror>
+        <offset>(0.1, 0, 0.18)</offset>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(1,1,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>East</rotation>
+        <tag>RightEye</tag>
+        <canMirror>false</canMirror>
+        <narrowCrown>true</narrowCrown>
+        <offset>(0.1, 0, 0.18)</offset>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(1,1,1,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <tag>LeftEye</tag>
+        <canMirror>false</canMirror>
+        <offset>(-0.1, 0, 0.18)</offset>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(0,0,0,1)</debugColor>
+      </li>
+      <li>
+        <rotation>West</rotation>
+        <tag>LeftEye</tag>
+        <canMirror>false</canMirror>
+        <offset>(-0.1, 0, 0.18)</offset>
+        <narrowCrown>true</narrowCrown>
+        <range>0</range>
+        <layer>Head</layer>
+        <debugColor>(0,0,0,1)</debugColor>
+      </li>
+    </woundAnchors>
+    <attachPoints>
+      <li>
+        <offset>(-.15, 0, 0)</offset>
+        <type>PlatformRestraint0</type>
+      </li>
+      <li>
+        <offset>(.15, 0, 0)</offset>
+        <type>PlatformRestraint1</type>
+      </li>
+      <li>
+        <offset>(.1, 0, -.5)</offset>
+        <type>PlatformRestraint2</type>
+      </li>
+      <li>
+        <offset>(-.1, 0, -.5)</offset>
+        <type>PlatformRestraint3</type>
+      </li>
+    </attachPoints>
+    <attachPointsDessicated>
+      <li>
+        <offset>(-.15, 0, 0)</offset>
+        <type>PlatformRestraint0</type>
+      </li>
+      <li>
+        <offset>(.15, 0, 0)</offset>
+        <type>PlatformRestraint1</type>
+      </li>
+      <li>
+        <offset>(.1, 0, -.5)</offset>
+        <type>PlatformRestraint2</type>
+      </li>
+      <li>
+        <offset>(-.1, 0, -.5)</offset>
+        <type>PlatformRestraint3</type>
+      </li>
+    </attachPointsDessicated>
+  </BodyTypeDef>
+
+</Defs>

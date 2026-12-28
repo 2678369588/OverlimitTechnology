@@ -17,11 +17,11 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_TempLocker</defName>
     <label>超限控温器</label>
-    <description>以蒸发制冷器机壳改成的强制控温装置。它不靠制冷或制热，直接改写房间的温度读数：房间本该是多少度，它就报多少度，墙体怎么渗热都无所谓。
+    <description>以蒸发制冷器机壳改成的强制控温装置。它不靠制冷或制热，而是直接把房间温度写成设定值，墙体怎么渗热都不影响。
 
-目标温度可在 -273 ℃ 到 200 ℃ 之间任意设定，冷热双向，每 0.25 秒把房间锁回设定值。不接电，也不烧燃料。
+目标温度可在 -273 ℃ 到 200 ℃ 之间任意设定，冷热双向，并持续把房间锁回设定值。不接电，也不烧燃料。
 
-外壳沿用蒸发制冷器的水泥机体，出风口内侧透出一线很淡的冷光。</description>
+出风口内侧透出一线很淡的冷光。</description>
     <graphicData>
       <texPath>Things/OT/Buildings/OT_TempLocker</texPath>
       <graphicClass>Graphic_Single</graphicClass>

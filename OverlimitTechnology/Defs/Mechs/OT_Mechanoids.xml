@@ -2,11 +2,12 @@
 <Defs>
 
   <!-- ============================================================
-       两种超限机械体，均以 Biotech 的搬运机（Mech_Lifter / LightMechanoid）为基底。
+       三种超限机械体，均以 Biotech 的搬运机（Mech_Lifter / LightMechanoid）为基底。
        仅 Biotech 加载时存在（MayRequire）。
        - OT_Mech_OverlimitRanged：远程型，固定装备"超限之枪"
        - OT_Mech_OverlimitMelee ：近战型，固定装备"超限之剑"
-       两者 mechEnabledWorkTypes 列出全部工作类型（Art/BasicWorker/Cleaning/...）。
+       - OT_Mech_OverlimitResearcher：研究型（第八十三轮新增），工作类型只开 Research 一项（第一百三十三轮起可征召以近战与护盾自卫）；贴图自第一百三十轮起为作者提供的三向设定图
+       远程 / 近战两者的 mechEnabledWorkTypes 列出全部工作类型（Art/BasicWorker/Cleaning/...）。
        武器通过专属 weaponTags 绑定：
          OT_OverlimitMechGun   → 超限之枪
          OT_OverlimitMechMelee → 超限之剑（固定配方，无材料类别）
@@ -18,17 +19,29 @@
        原版 Pawn_CallTracker.DoCall → LifeStageUtility.PlayNearestLifestageSound
        对 null 音效直接提前返回（IL 实证），删掉后机械体不再发出呼叫、受伤、死亡声；
        武器开火等其它音效不受影响。
+       2026-12-23 第一百三十二轮（按作者纠正）：
+         · 研究机改名：中文「研析机」、英文「Researchoid」（去掉「超限」）。
+         · 涂装不再用自定义按钮，改为直接跟随原版「管理机械族」面板顶部的涂装颜色
+           （Faction.AllegianceColor）：放大镜外圈+手柄、甲壳左右两侧甲片统一变成该色。
+         · 远程机 / 近战机重量级改为 Medium，配方只挂大型机械培育器 LargeMechGestator；
+           代码放行两台对小型充电器 BasicRecharger 的兼容（大型充电器按原版本就支持 Medium）。
+       2026-12-23 第一百三十三轮（按作者要求调整三台机械体数值）：
+         · 研析机：近战 18 伤害 / 0.5 秒冷却 / 22% 护甲穿透；护甲 利器 70% / 钝器 30% / 热能 200%；
+           承伤系数 50%；移动速度 4.60；并加装比原版掘进机（Mech_Tunneler，能量 2.5）稍弱的护盾
+           （能量上限 2.0，其余 CompProperties_Shield 参数沿用原版默认值）。
+         · 超限远程机移动速度 3.4 → 4.4、超限近战机 4.2 → 5.2（各 +1.00）。
        ============================================================ -->
 
   <!-- 远程型 ThingDef -->
   <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_Mech_OverlimitRanged</defName>
     <label>超限远程机</label>
-    <description>以搬运机为底盘改造的远程战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之枪“贯雷”：电荷标枪的三十连发版，单发 15 伤害 + 10 EMP，全图射程。</description>
+    <description>以搬运机为底盘改造的远程战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之枪“贯雷”——电荷标枪的连发版，射程覆盖整张地图，每发附带 EMP。所持武器不会对殖民者（友方）造成伤害，mod 设置里可以改。</description>
     <statBases>
       <!-- 2026-12-17 第五十三轮：显式市场价值 1200（原版轻型机械族 飞螳 / 长枪 1200、民兵 800；父模板 LightMechanoid 800） -->
       <MarketValue>1200</MarketValue>
-      <MoveSpeed>3.4</MoveSpeed>
+      <!-- 第一百三十三轮：移动速度 3.4 → 4.4（+1.00）。 -->
+      <MoveSpeed>4.4</MoveSpeed>
       <WorkSpeedGlobal>2</WorkSpeedGlobal>
       <!-- 2026-12-17 第六十一轮：心灵敏感度归零，射击精度拉满（1 = 100% 基础不脱靶率）。 -->
       <PsychicSensitivity>0</PsychicSensitivity>
@@ -79,6 +92,9 @@
            原为搬运机底子 0.7；现提高到 2.0（原版重/超重型机械体为 3.5~4），
            体型影响碰撞体积、被击中概率等。 -->
       <baseBodySize>2.0</baseBodySize>
+      <!-- 第一百三十二轮：重量级改为中型（原版父模板 LightMechanoid 为 Light）；
+           大型充电器 StandardRecharger 原生支持 Medium，小型充电器 BasicRecharger 由 OTMechPaint.cs 的 Harmony 补丁放行。 -->
+      <mechWeightClass>Medium</mechWeightClass>
       <!-- 2026-12-17 第六十一轮：生命倍率 6 → 15（备份前极致版为 30，
            本版配合 1% 承伤 + 400 有效护盾，整体仍明显弱于备份前；
            比第五十轮后的削废版强）。
@@ -151,11 +167,12 @@
   <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_Mech_OverlimitMelee</defName>
     <label>超限近战机</label>
-    <description>以搬运机为底盘改造的近战战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之剑“冷光”，80 钝击 / 150 刺击 / 130 切割，是远胜原版长剑的能量刃。</description>
+    <description>以搬运机为底盘改造的近战战斗机械体，外形取自超重型指挥机械族「憎恶毒蜂」。它保留了搬运机的全部作业能力，固定装备一把超限之剑“冷光”，是远胜原版长剑的能量刃。所持武器不会对殖民者（友方）造成伤害，mod 设置里可以改。</description>
     <statBases>
       <!-- 2026-12-17 第五十三轮：显式市场价值 1200（原版轻型机械族 飞螳 / 长枪 1200、民兵 800；父模板 LightMechanoid 800） -->
       <MarketValue>1200</MarketValue>
-      <MoveSpeed>4.2</MoveSpeed>
+      <!-- 第一百三十三轮：移动速度 4.2 → 5.2（+1.00）。 -->
+      <MoveSpeed>5.2</MoveSpeed>
       <WorkSpeedGlobal>2</WorkSpeedGlobal>
       <!-- 2026-12-17 第六十一轮：心灵敏感度归零，射击精度拉满（1 = 100% 基础不脱靶率）。 -->
       <PsychicSensitivity>0</PsychicSensitivity>
@@ -210,6 +227,9 @@
            原为搬运机底子 0.7；现提高到 2.0（原版重/超重型机械体为 3.5~4），
            体型影响碰撞体积、被击中概率等。 -->
       <baseBodySize>2.0</baseBodySize>
+      <!-- 第一百三十二轮：重量级改为中型（原版父模板 LightMechanoid 为 Light）；
+           大型充电器 StandardRecharger 原生支持 Medium，小型充电器 BasicRecharger 由 OTMechPaint.cs 的 Harmony 补丁放行。 -->
+      <mechWeightClass>Medium</mechWeightClass>
       <!-- 2026-12-17 第六十一轮：生命倍率 6 → 15（备份前极致版为 30，
            本版配合 1% 承伤 + 护盾，整体仍明显弱于备份前；
            比第五十轮后的削废版强）。
@@ -279,13 +299,13 @@
     </lifeStages>
   </PawnKindDef>
 
-  <!-- 孕育配方：远程型（2026-12-16 作者指定原料，并注册到机械培育器）
-       注册方式：recipeUsers 直接列 MechGestator / LargeMechGestator
+  <!-- 孕育配方：远程型（2026-12-16 作者指定原料；第一百三十二轮起只在大型机械体培育器里孕育）
+       注册方式：recipeUsers 只列 LargeMechGestator
        （Odyssey 的 Cyclops 配方就是这么挂进大型培育器的，不必补丁原版 ThingDef） -->
   <RecipeDef ParentName="LightMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_GestateOverlimitRanged</defName>
     <label>孕育超限远程机</label>
-    <description>在机械培育器里孕育一台超限远程机：五百份超限钢、十枚高级零部件、两枚标准次生核心，再熔进一把超限之枪“贯雷”作为火力骨架。孕育完成的机体自带那把枪。</description>
+    <description>在大型机械体培育器里孕育一台超限远程机，需要超限钢、高级零部件与标准次生核心，再熔进一把超限之枪“贯雷”作为火力骨架。孕育完成的机体自带那把枪。</description>
     <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
     <ingredients Inherit="False">
       <li>
@@ -314,7 +334,6 @@
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers Inherit="False">
-      <li>MechGestator</li>
       <li>LargeMechGestator</li>
     </recipeUsers>
     <displayPriority>250</displayPriority>
@@ -327,11 +346,11 @@
     </descriptionHyperlinks>
   </RecipeDef>
 
-  <!-- 孕育配方：近战型（2026-12-16 作者指定原料，并注册到机械培育器） -->
+  <!-- 孕育配方：近战型（2026-12-16 作者指定原料；第一百三十二轮起只在大型机械体培育器里孕育） -->
   <RecipeDef ParentName="LightMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>OT_GestateOverlimitMelee</defName>
     <label>孕育超限近战机</label>
-    <description>在机械培育器里孕育一台超限近战机：五百份超限钢、十枚高级零部件、两枚标准次生核心，再熔进一把超限之剑“冷光”作为近战骨架。孕育完成的机体自带那把剑。</description>
+    <description>在大型机械体培育器里孕育一台超限近战机，需要超限钢、高级零部件与标准次生核心，再熔进一把超限之剑“冷光”作为近战骨架。孕育完成的机体自带那把剑。</description>
     <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
     <ingredients Inherit="False">
       <li>
@@ -360,7 +379,6 @@
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers Inherit="False">
-      <li>MechGestator</li>
       <li>LargeMechGestator</li>
     </recipeUsers>
     <displayPriority>250</displayPriority>
@@ -370,6 +388,178 @@
     <descriptionHyperlinks>
       <ThingDef>OT_Mech_OverlimitMelee</ThingDef>
       <ThingDef>OT_MeleeWeapon_OverlimitSword</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <!-- ============================================================
+       研究型：研析机（原名超限研究机；2026-12-19 第八十三轮新增）
+       参考创意工坊「鼠族超凡机械师 RatKin Extraordinary Mechanic」（3421431725）的做法，
+       主体是纯 Def、走原版机械体的工作系统；为 1.7 原版的门槛后来补了一条 XML 补丁和一个 Harmony 转译补丁：
+         · ThingDef 继承 LightMechanoid，race.mechEnabledWorkTypes 只列 Research。
+           原版 Pawn.<GetDisabledWorkTypes> 对玩家机械体按这个列表禁用其余全部工作类型
+           （IL 实证：不在 mechEnabledWorkTypes 里的工作类型一律禁用）；
+           WorkGiver_Researcher / JobDriver_Research 本身不限制机械体，
+           研究速度走 ResearchSpeed（IntellectualSkillBase：WorkSpeedGlobal × 智力技能），
+           固定技能 12 + 工作速度 200% 直接生效。
+         · 第八十四轮修复「不进行研究」：1.7 的 WorkGiverDef 新增 canBeDoneByMechs
+           （默认 true），原版给 Research WorkGiverDef 显式写了 false，
+           JobGiver_Work.PawnCanUseWorkGiver 见到「机械体 + canBeDoneByMechs=false」
+           直接 return false（IL 实证）——只靠 mechEnabledWorkTypes 列 Research
+           （鼠族超凡机械师在 1.5 / 1.6 的做法）在 1.7 里机械体永远轮不到研究台研究。
+           故新增 Patches/OT_MechResearch.xml 把 Research WorkGiverDef 的
+           canBeDoneByMechs 改为 true（只放开研究台研究这一项）；需要由机械师接管
+           且控制组处于工作模式，它才会自己找研究台推进当前研究项目。
+         · 第八十五轮修复「研究 1 tick 报 NullReferenceException 散工」：原版
+           JobDriver_Research 第二个 toil 的 tick 回调直接调
+           pawn.skills.Learn(SkillDefOf.Intellectual, 0.1f * delta, false, false)，
+           机械体在 PawnComponentsUtility.CreateInitialComponents 里只按 Humanlike 建
+           Pawn_SkillTracker，pawn.skills 为 null → callvirt 落在 null 上 NRE →
+           JobUtility.TryStartErrorRecoverJob 把作业掐掉。新增 Source/MechResearchFix.cs
+           （Harmony Transpiler）把这一处 callvirt 换成 OT_MechResearchUtility.LearnSkillIfAble：
+           skills == null 直接跳过学习，有技能面板的小人照常 Learn。
+         · PawnKindDef 继承 NonCombatLightMechanoidKind（原版抽象模板，isFighter=false），
+           与工艺机、农业机一样是非战斗工作机械体；weaponTags 继承为空，不带任何武器，
+           工作模式下原版 Mechanoid 思考树也不会给它 AIFightEnemies 作业。
+         · 贴图（第一百三十轮）：texPath 指向本 mod 的 Things/OT/Mechs/OT_MechResearcher，
+           256×256 RGBA 三向 south / east / north，由作者提供的正面 / 右面 / 背面设定图
+           去白底后整图等比排版（不局部变形）；体型沿用原版 drawSize 1.1，不改体型与大小。
+         · 名称与涂装（第一百三十二轮）：按作者要求改名——中文「研析机」、英文「Researchoid」（去掉「超限」）。
+           涂装不再用自定义按钮，改为直接跟随原版「管理机械族」面板顶部的「选择机械族涂装颜色…」：
+           原版按钮把颜色写到 Faction.allegianceColor（存档字段 mechColor）；本机仍用 CutoutComplex + 双通道遮罩
+           Things/OT/Mechs/OT_MechResearcher_Mask（R ＝ 放大镜外圈与手柄，G ＝ 甲壳左右两侧甲片），
+           Harmony 在 PawnRenderNodeWorker.GetMaterialPropertyBlock 的 Body 节点把 _Color / _ColorTwo 都设为
+           Faction.AllegianceColor（保留底图明暗），于是放大镜外圈+手柄与左右两侧甲片随面板所选颜色统一变化；
+           不再挂 CompOTMechPaint、不再有「放大镜配色」「甲壳配色」按钮或自定义选色对话框，颜色随原版阵营数据存档。
+       第一百三十三轮按作者要求调整研析机数值：近战攻击 18 伤害、冷却 0.5 秒、护甲穿透 22%；
+       护甲 利器 70% / 钝器 30% / 热能 200%；承伤系数 50%；移动速度 4.60；并加装比原版掘进机
+       （Mech_Tunneler，EnergyShieldEnergyMax 2.5）稍弱的护盾（能量上限 2.0，CompProperties_Shield
+       其余参数沿用原版默认值：energyLossPerDamage 0.033、回充 0.45/s、3200 tick 重启、20% 重启能量，
+       等效满盾约吸收 60.6 伤害，掘进机约 75.8）；保留心灵敏感度 0、免疫 EMP、生命倍率 15、
+       市场价值 1200、带宽 6。孕育配方（第一百三十一轮改）：钢铁 200 + 工业零部件 10 + 基础次生核心 10
+       （不含武器），只在小型机械体培育器（MechGestator）里孕育。
+       第一百四十轮：润色研析机 ThingDef 与孕育配方文案，补上「枢璃仿照自己的多核仿生大脑、
+       用十颗基础次生核心造出」的来历；第一百六十七轮改为「枢璃后来仿照…」以明确研析机是她后来造出的，
+       与枢璃种族描述不再构成循环来历矛盾；数值与配方未动。
+       状态（2026-12-19 作者标注；2026-12-23 第一百三十轮已换成作者提供的三向正式贴图）：试验阶段——可能有 BUG、游戏表现可能不好；
+       未说上传前不上传 GitHub / 创意工坊。
+       ============================================================ -->
+  <ThingDef ParentName="LightMechanoid" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitResearcher</defName>
+    <label>研析机</label>
+    <description>枢璃后来仿照自己的多核仿生大脑、用十颗基础次生核心造出的甲虫形研究机械体。白灰色甲壳，背着一枚米金色放大镜徽记，甲壳左右两侧各有一片橄榄褐色甲片。它只做研究这一项工作；需要由机械师接管并设为工作模式，才会自己走到研究台前推进当前研究项目。自带近战攻击与一面比原版掘进机稍弱的护盾，可被征召自卫。涂装跟随「管理机械族」面板顶部的涂装颜色变化：放大镜外圈与手柄、甲壳左右两侧甲片会一起变成所选颜色，仅影响外观。</description>
+    <statBases>
+      <!-- 市场价值与另外两台超限机械体一致（第五十三轮档位 1200）。 -->
+      <MarketValue>1200</MarketValue>
+      <!-- 工作速度 200%：IntellectualSkillBase 的 statFactors 里带 WorkSpeedGlobal，研究速度同样翻倍。 -->
+      <WorkSpeedGlobal>2</WorkSpeedGlobal>
+      <!-- 第一百三十三轮按作者要求：移动速度 4.60；护甲 70/30/200%；承伤系数 50%；护盾能量上限 2.0（弱于原版掘进机 2.5）。 -->
+      <MoveSpeed>4.60</MoveSpeed>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <EMPResistance>1</EMPResistance>
+      <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
+      <BandwidthCost>6</BandwidthCost>
+      <IncomingDamageFactor>0.50</IncomingDamageFactor>
+      <EnergyShieldEnergyMax>2.0</EnergyShieldEnergyMax>
+    </statBases>
+    <!-- 第一百三十三轮：研析机近战攻击（原版 LightMechanoid 头部钝击工具：6 伤害 / 2.6 秒 → 18 伤害 / 0.5 秒，新增 22% 护甲穿透）。 -->
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>18</power>
+        <armorPenetration>0.22</armorPenetration>
+        <cooldownTime>0.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <!-- 第一百三十三轮：比原版掘进机（Mech_Tunneler，EnergyShieldEnergyMax 2.5）稍弱的护盾。
+         与掘进机一样使用原版 CompProperties_Shield 默认参数：minDrawSize 1.2 / maxDrawSize 1.55 /
+         energyLossPerDamage 0.033（满盾约吸收 60.6 伤害，掘进机约 75.8）/ energyOnReset 0.2 /
+         startingTicksToReset 3200（53.3 秒后重启）；回充 0.45/s 来自原版 EnergyShieldRechargeRate 默认值。
+         研析机不带远程武器，blocksRangedWeapons 默认 true 不影响近战与研究。 -->
+    <comps>
+      <li Class="CompProperties_Shield" />
+    </comps>
+    <race>
+      <mechFixedSkillLevel>12</mechFixedSkillLevel>
+      <baseHealthScale>15</baseHealthScale>
+      <mechEnabledWorkTypes>
+        <li>Research</li>
+      </mechEnabledWorkTypes>
+      <lifeStageAges>
+        <li>
+          <!-- 与另外两台一样不写 soundWounded / soundDeath / soundCall，保持静音。 -->
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+  </ThingDef>
+
+  <!-- 研究型 PawnKindDef：NonCombatLightMechanoidKind 自带 isFighter=false（非战斗机械体），第一百三十轮起使用 OT_MechResearcher 三向贴图，第一百三十一轮改 CutoutComplex + 双通道遮罩；第一百三十二轮起不再挂自定义组件，涂装直接跟随原版机械族管理面板的统一涂装色（Faction.AllegianceColor），_Color / _ColorTwo 均由 Harmony 在 Body 节点改写成该色 -->
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_Mech_OverlimitResearcher</defName>
+    <label>研析机</label>
+    <race>OT_Mech_OverlimitResearcher</race>
+    <!-- 只由玩家孕育，不进机械集群 / 古代复合体 / 休眠机械群。 -->
+    <allowInMechClusters>false</allowInMechClusters>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/OT/Mechs/OT_MechResearcher</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <maskPath>Things/OT/Mechs/OT_MechResearcher_Mask</maskPath>
+          <!-- 默认色（无阵营等回退情况使用，与 OTMechPaint.DefaultRingColor / DefaultShellColor 一致）；有阵营时每帧由 Harmony 覆盖为原版机械族管理面板的涂装色。 -->
+          <color>(216,202,178)</color>
+          <colorTwo>(110,109,94)</colorTwo>
+          <drawSize>1.1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 孕育配方：研究型（2026-12-19 第八十三轮；第一百三十一轮改配方为钢铁 ×200 + 工业零部件 ×10 + 基础次生核心 ×10，且仅限小型机械体培育器；第一百三十二轮随机械体改名为研析机） -->
+  <RecipeDef ParentName="LightMechanoidRecipe" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>OT_GestateOverlimitResearcher</defName>
+    <label>孕育研析机</label>
+    <description>在小型机械体培育器里孕育一台研析机，需要钢铁、工业零部件与基础次生核心，不需要额外熔入武器。它的多核结构仿自枢璃自己的仿生大脑。孕育完成后，它只会做研究这一项工作，自带近战攻击与护盾，可被征召自卫。</description>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <ingredients Inherit="False">
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>200</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>SubcoreBasic</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>SubcoreBasic</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <recipeUsers Inherit="False">
+      <li>MechGestator</li>
+    </recipeUsers>
+    <displayPriority>250</displayPriority>
+    <products>
+      <OT_Mech_OverlimitResearcher>1</OT_Mech_OverlimitResearcher>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>OT_Mech_OverlimitResearcher</ThingDef>
     </descriptionHyperlinks>
   </RecipeDef>
 

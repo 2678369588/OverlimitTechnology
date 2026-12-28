@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- ============================================================
+       2026-12-19 第八十四轮：修复「超限研究机不进行研究」。
+
+       根因（本机 Assembly-CSharp 1.7.9833.26819 IL 实证）：
+         · 1.7 的 WorkGiverDef 新增字段 canBeDoneByMechs（构造函数默认 true）；
+         · 原版 Core/Defs/WorkGiverDefs/WorkGivers.xml 给 Research（研究台研究）
+           这个 WorkGiverDef 显式写了 <canBeDoneByMechs>false</canBeDoneByMechs>；
+         · JobGiver_Work.PawnCanUseWorkGiver 在最后一步判定：
+           若 pawn.RaceProps.IsMechanoid 且该 WorkGiverDef.canBeDoneByMechs == false
+           → 直接 return false，这个 WorkGiver 根本轮不到给机械体派活。
+         所以哪怕 race.mechEnabledWorkTypes 里列了 Research（鼠族超凡机械师在
+         1.5 / 1.6 时代就是这么做的，那时原版还没有这个字段），1.7 里机械体也
+         永远走不到 WorkGiver_Researcher，只会在原地闲逛 / 待机。
+         （MechWorkUtility.SpecialDisplayStats 也用这个字段过滤机械体信息卡里
+         列出的工作项，不放开的话信息卡上也不会显示「研究」。）
+
+       修复：把原版 Research WorkGiverDef 的 canBeDoneByMechs 改为 true。
+         · 只放开「研究台研究」这一项；长距矿物扫描、深地扫描、研究奇构、
+           制造异种胚等其它 Research 类 WorkGiver 仍保持原版 false。
+         · 只影响 mechEnabledWorkTypes 里带 Research 的玩家机械体（本 mod 三台
+           超限机械体，以及原版工艺机等同样带 Research 的机械体）；没有被
+           机械师接管、不在工作模式的机械体照旧不会去干活。
+         · 纯 XML Patch，不写 C#；不依赖 Biotech 是否加载（字段本身在 1.7 本体里）。
+       ============================================================ -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/WorkGiverDef[defName="Research"]/canBeDoneByMechs</xpath>
+    <value>
+      <canBeDoneByMechs>true</canBeDoneByMechs>
+    </value>
+  </Operation>
+</Patch>

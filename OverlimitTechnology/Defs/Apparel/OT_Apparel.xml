@@ -8,7 +8,7 @@
     <label>超限头盔</label>
     <description>以超限钢打造的全覆式头盔。防护、耐久与保温都远超寻常军用头盔。外形为冷白合金全覆式头盔，黑色面罩下沿一线青蓝冷光。
 
-盔体由一整块超限钢锻成，没有铆接，也没有接缝。冲击落在任何一点，都会沿晶格立刻散到整顶盔上。面罩边缘的冷光是超限钢在常温应力下发出的低亮荧光，与涂装无关。全头包覆，成人与儿童皆可佩戴；佩戴后头发、胡须与眼睛不再透出，只显示头盔本体。墨诺灵（Monolyn）佩戴时外观自动变成墨诺灵自己的海军头盔贴图，并沿用该种族的叠层显示。</description>
+盔体由一整块超限钢锻成，没有铆接和接缝。冲击落在任何一点，都会沿晶格立刻散到整顶盔上。面罩边缘的冷光是超限钢在常温应力下发出的低亮荧光，与涂装无关。全头包覆，成人与儿童皆可佩戴；佩戴后头发、胡须与眼睛不再透出，只显示头盔本体。</description>
     <graphicData>
       <texPath>Things/OT/Apparel/OT_PowerArmorHelmet/OT_PowerArmorHelmet</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -75,7 +75,7 @@
     <label>超限装甲</label>
     <description>以超限钢打造的重装动力装甲。防护、耐久与保温都远超寻常军用装甲。外形为冷白合金重装胸甲与肩甲，接口与胸侧嵌着青蓝冷光。装甲本体覆盖全身，头部由超限头盔负责，并集成防毒、真空、战斗与研究等多项有利效果。
 
-超限钢外壳一体成形，所有应力都沿同一组晶格路径传导。外力还没来得及在一点上撕开缺口，就被摊平到整件甲上，这是它护甲值远超寻常海军装甲的缘故。防毒、真空和护目没有额外的附加装置，依靠的是材料本身对气体与辐射近乎为零的渗透率，以及内壁那层超限纤维滤膜。接缝与活动区在一体锻造时被抹去，因此穿着者仍然能自如活动。成人与儿童皆可穿戴；穿戴后不显示角色身体，也不显示任何穿在里面的衣物（衬衫、裤子、外套、其它护甲等只保留外观上的隐藏，加成照常生效），只显示装甲本体，以免体型、内搭与装甲外形互相遮挡重叠。墨诺灵（Monolyn）穿戴时例外：外观自动变成墨诺灵自己的海军装甲贴图，并按原版护甲方式叠在身体与内层衣物之外。</description>
+超限钢外壳一体成形，所有应力都沿同一组晶格路径传导。外力还没来得及在一点上撕开缺口，就被摊平到整件甲上，这是它护甲值远超寻常海军装甲的缘故。防毒、真空和护目没有额外的附加装置，依靠的是材料本身对气体与辐射近乎为零的渗透率，以及内壁那层超限纤维滤膜。接缝与活动区在一体锻造时被抹去，因此穿着者仍然能自如活动。成人与儿童皆可穿戴；穿戴后不显示角色身体，也不显示任何穿在里面的衣物（衬衫、裤子、外套、其它护甲等只保留外观上的隐藏，加成照常生效），只显示装甲本体，以免体型、内搭与装甲外形互相遮挡重叠。</description>
     <graphicData>
       <texPath>Things/OT/Apparel/OT_PowerArmor/OT_PowerArmor</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -106,7 +106,7 @@
          2026-12-15 晚（作者要求）：
            - 去掉 PsychicSensitivity：心灵敏感度改低会削弱灵能使用，改高又会被
              「心灵低语」这类按敏感度放大的事件打得很惨，故整项不加、回归原版值。
-           - 去掉 MechBandwidth：装甲不再给机械师带宽加成（带宽只由超限带宽芯片提供）。
+           - 去掉 MechBandwidth：装甲不再给机械师带宽加成（带宽只由超限机控芯片提供）。
          2026-12-15 深夜（作者要求）：
            - 去掉 SocialImpact：社交效果过高时，辱骂一次就会让关系几乎永久无法改善，
              故所有装备都不再带社交加成。 -->
@@ -181,6 +181,119 @@
       <skillRequirements Inherit="False" />
       <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
       <displayPriority>106</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ============================================================
+       第一百二十八轮（2026-12-22）：实验服 / 白大褂 —— 可装备外套
+       （原名「超限实验服」，第一百七十四轮更名「实验服」并重调数值/配方）
+       作者澄清：实验服不是角色默认贴图的一部分，而是一件可以在游戏里装备的新衣物，
+       穿在「外套」层（Shell，类似原版防尘大衣 / 实验服），作为超限研究机（仿生体）的外套。
+       · 贴图：Textures/Things/OT/Apparel/OT_LabCoat/
+           OT_LabCoat_{south,east,north}.png  512×512 穿着三视图（原 R126/R127 抠图与
+             V 领透明成果原样迁出，与 Body 同一画布、底边 456、中轴 256）
+           OT_LabCoat_Thin_{south,east,north}.png / OT_LabCoat_Male_{south,east,north}.png
+             第一百三十四轮按原版 ApparelGraphicRecordGetter.TryGetGraphicApparel 的
+             wornGraphicPath + "_" + bodyType.defName 规则补齐的别名（内容与原三视图逐字节相同）：
+             研析机（仿生体）为 Thin 体型、服装展示架按 Male 体型解析，避免找不到
+             OT_LabCoat_Thin / OT_LabCoat_Male 而报 Failed to find any textures；
+             实际穿着使用不带体型后缀的原始三视图。
+           第一百三十五轮：正面 south 继续抠空——去掉 V 领上方后颈领带与内侧
+             小标签、去掉左右袖子靠身体内侧残留的白色窄缝（东 / 北两向未动），
+             三张 south 别名贴图同步为同一新版；图标按新正面重生成。
+           第一百三十六轮：正面躯干横向加宽——以中线（x≈256）为轴从 y=342
+             平滑加宽、y=405 达 1.14 倍并保持到衣摆（下段约 x176–337），
+             完全盖住角色侧面髋部并合拢袖子与衣身之间的缝隙；仅 south 改动。
+           第一百三十七轮：按 RimTAE 导出 JSON 应用三向整图缩放与位移——
+             south size 459 / tx26 / ty32，east size 480 / tx16 / ty16，
+             north size 490 / tx12 / ty11；Male / Thin 别名同步；图标重生成。
+           第一百三十八轮：侧面（east）胸背段横向加宽以适配角色躯干——绕中线 x=256
+             预乘 alpha 双线性重采样，y170→197 升至 1.19×、保持到 y268、y305 回落到 1.0；
+             仅 east 三张别名同步，领口 / 下摆 / south / north / 图标与 DLL 未动。
+           OT_LabCoat.png  128×128 物品图标
+       第一百四十三轮：去掉 <renderNodeProperties>，不再自定义 OT_PawnRenderNode_LabCoat。
+             原版 ProcessApparel 在生成自定义节点后还会继续生成一个默认服饰节点（1.5× 网格），
+             同一件实验服被画两遍、默认副本盖住腿部并放大；现改由 Harmony Postfix
+             PawnRenderNode_Apparel.MeshSetFor 对实验服返回 1.3× 网格，只画一个节点。
+       · 渲染：走原版默认服饰节点（ApparelBody、baseLayer 20、PawnRenderNodeWorker_Apparel_Body），
+         穿在身上时自动创建；网格由 MeshSetFor 补丁按 RenderScale=1.3×，与躯干完全对齐；
+         脱掉立即消失；穿超限装甲时由 HideBodyForOTApparel 隐藏。
+         原 Defs/Mechs 里的 Default outfit 默认节点已移除。
+       · 仅超限研究机（仿生体）可穿戴：Patch_ApparelProperties_PawnCanWear_OTLabCoat 拦截。
+       · 图层 Shell、覆盖 Torso / Neck / Shoulders / Arms（同原版实验服）；tags 清空，
+         任何派系都不会随机生成；配方挂 OT_OverlimitTech 研究 + OT_Workbench。
+       · 第一百七十四轮（作者要求）：
+         1) 名称去掉「超限」两字：label「超限实验服」→「实验服」。
+         2) 配方去掉 10 超限钢，只用 80 超极布料。
+         3) 数值重调：MarketValue 1200→1000、MaxHitPoints 400→500、绝缘 30/30→40/40，
+            并补轻量护甲 0.40 锐 / 0.30 钝 / 0.70 热（超极布料裁成的实验服，低于专属头盔与装甲）；
+            研究速度 +5%、异常研究速度 +10%、WorkToMake 2000、EquipDelay 1.5、Mass 1.5 保留。
+       ============================================================ -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>OT_Apparel_LabCoat</defName>
+    <label>实验服</label>
+    <description>以超极布料裁成的白大褂式长外套，罩在其它衣物最外层。前襟敞开成 V 领，能露出内层的机械颈与胸甲。整件按枢璃的身形剪裁，只有她能穿戴。
+
+超极布料不燃、不风化，沾染污物也容易清理。衣摆与袖口用同一种纤维收边，在实验台前站一整天也不起皱。</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/OT/Apparel/OT_LabCoat/OT_LabCoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+      <color>(255,255,255)</color>
+    </graphicData>
+    <thingCategories><li>ApparelMisc</li></thingCategories>
+    <costList Inherit="False">
+      <OT_Cloth_Super>80</OT_Cloth_Super>
+    </costList>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+      <WorkToMake>2000</WorkToMake>
+      <MaxHitPoints>500</MaxHitPoints>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+      <Mass>1.5</Mass>
+      <Insulation_Cold>40</Insulation_Cold>
+      <Insulation_Heat>40</Insulation_Heat>
+      <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.70</ArmorRating_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <ResearchSpeed>0.05</ResearchSpeed>
+      <EntityStudyRate MayRequire="Ludeon.RimWorld.Anomaly">0.1</EntityStudyRate>
+    </equippedStatOffsets>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/OT/Apparel/OT_LabCoat/OT_LabCoat</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags Inherit="False" />
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li><weight>1</weight><only>(1,1,1)</only></li>
+      </options>
+    </colorGenerator>
+    <tradeTags>
+      <li>BasicClothing</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+      <skillRequirements Inherit="False" />
+      <recipeUsers Inherit="False"><li>OT_Workbench</li></recipeUsers>
+      <displayPriority>107</displayPriority>
     </recipeMaker>
   </ThingDef>
 

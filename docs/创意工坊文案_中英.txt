@@ -1,39 +1,52 @@
 超限科技：百倍核心
 Overlimit Technology: 100× Core
 
-作者 Albinoctilux ｜ RimWorld 1.7 ｜ 需要 Harmony ｜ 可选 Biotech、MonolynRace
+作者 Albinoctilux ｜ RimWorld 1.7 ｜ 必需 Harmony ｜ 可选 Biotech
 
-所有超限科技的产物，都是以驱动宇宙加速膨胀过程中的熵增为代价产生的：装置不烧燃料，靠加速宇宙膨胀、推高熵值换来的时空能完成转化与提取，再凝成一件件造物。一项研究「超限技术」解锁全部内容：材料、工作台、发电与控温、炮塔、武器、植入物、装甲、作物，以及只能自己孕育的超限机械体。
+超限科技靠宇宙加速膨胀的熵增供能。机器不烧燃料，推高熵值换取时空能，用来转化、提取和凝结物质。研究「超限技术」后整条科技线解锁。
 
-· 材料自给：超限钢可挖、可钻、可炼；超极布料可种、可批量纺织。
-· 一张工作台做全部超限配方，顺手把有毒垃圾变成中性胺。
-· 建筑省心：发电储能余量充足；控温器不耗电、不耗燃料；炮塔自供电、全图射程、免疫 EMP、不会自爆。
-· 次元收纳器：箱子看上去永远是空的，物品真实存在，但本体、堆叠数字与点选全部隐藏；带冷藏、可搜索的「内容」页签和两套可切换外观。
-· 熵提机：不用矿、不用原料，直接把能量凝成矿物。
-· 武器各有玩法：贯雷负责全覆盖连射；引雷者能在标准与雷暴之间切换，雷暴每发只扣一点真实伤害、无视一切减伤并持续落雷；冷光永远保持贴图原貌；血肉弥撒有五种模式，其中帝王业火炮是原版炼狱魔王那门攻城炮。
-· 头盔与装甲成人儿童通用，穿上后身体与内层衣物隐藏；护盾腰带不占衣物层。
-· 超限机械体只能孕育，不会野生生成。
+主要内容
+- 材料与工作台：超限钢能采矿、深钻或批量冶炼；超极布能种超极棉，也能用普通布料、皮革或毛料批量纺织。超限工作台包办全部超限配方，还能把有毒垃圾变成中性胺。
+- 建筑：超限发电机与蓄电池供电充足；超限控温器不耗电、不烧燃料，可把房间锁定在 -273～200 ℃；超限炮塔自供电、覆盖全图，免疫 EMP、不会自爆；超限工具柜给工作台提速。
+- 次元收纳器：容量 2000 组，箱内物品、堆叠数字和品质文字全部隐藏，永远是空箱子。支持冷藏、搜索、部分或全部丢出，外壳可在金属面和宇宙面间切换。
+- 熵提机：不用矿脉和原料，在订单页下达矿物提取单，殖民者用采矿技能把能量凝成矿物。
+- 武器：贯雷三十连发、全图射程，每发带 EMP；引雷者可在标准和雷暴模式间切换，雷暴命中会把敌人移速压到 0.5 格/秒（3 秒，重复命中刷新）；冷光是一把半秒一击的能量长剑；血肉弥撒有射击、心灵冲击、心灵错乱、生物突变和帝王业火炮五种模式。超限武器不伤殖民者（友方），mod 设置里可改。
+- 植入物与装备：超限之心强化身体机能并加速自愈；超限脊柱把伤害压到三成；超限机控芯片提供 500 机械带宽和全图指挥；情绪稳定芯片阻止精神崩溃。超限头盔和装甲成人与儿童通用，穿上隐藏身体和内层衣物；护盾腰带不占衣物层。
+- 作物：超极棉、高产土豆、产肉土豆，零下 100 ℃ 到 200 ℃ 都能生长，一株收获刚好一组。
+- 机械体：超限远程机、超限近战机和只做研究的研析机，只能自己孕育。研析机涂装跟随原版「管理机械族」面板颜色，自带近战和护盾。
 
-订阅后启用 Harmony 与本模组；机械体、带宽芯片与帝王业火炮需要 Biotech。次元收纳器不依赖 Adaptive Storage，熵提机不依赖 Mines 2.0。
+枢璃·熵零
+仿生种人形角色，默认只做研究，也能格斗和射击；靠机械能量运转：低于 25% 自行充电，可被背去；平时只耗能量，10% 冻结能量改耗饮食条，耗尽后耗余下能量，归零休眠。不需要舒适、室外、睡眠、药物，仍在意美观，负重 300 kg。基因：完美免疫、不衰、无痕身躯、超凡代谢、不老、无需呼吸、不孕、无需睡眠、铁胃；特质：过目不忘、速学者、无性恋、善良、俊俏；天赋：机械长跃（收起羽翼时）、升空俯冲（展开羽翼时，落地引发电磁爆炸并强制眩晕范围内敌人）、机械复活、静滞脉冲、静滞弹幕（同样强制眩晕）。新召唤时穿极佳超极布料衬衫、裤子和防弹背心；外观：内层配中层为针织马甲，仅内层为正装衬衫，外层为双排扣大衣，超限及全身甲为白瓷甲，配套全身装甲头盔、机械指挥官头盔、机控耳机为翼冠，其余贝雷帽；实验服独立。名和昵称都是「枢璃」，姓「熵零」，固定植入一枚超限机控芯片。
 
-更多说明与逐轮改动见 GitHub：
+每个存档最多一位枢璃。离图满游戏内一小时自动回归；死后 3 秒，尸体带折跃特效消失，她随即回到殖民地。在「超限科技」菜单点「召唤枢璃·熵零」可立即召回，或点「让枢璃·熵零从此存档消失」把她连同装备、健康、技能和关系收起，点「召唤」取回。按钮默认只在神模式下显示，可在 mod 设置里放开。
+
+安装：订阅后启用 Harmony 与本模组。机械体、超限机控芯片和帝王业火炮需要 Biotech。
+
+更多说明与更新日志见 GitHub：
 https://github.com/2678369588/OverlimitTechnology
 
 [English]
-Overlimit Technology: 100× Core is a RimWorld 1.7 tech line by Albinoctilux. Every overlimit creation is produced at the cost of driving the entropy increase of an accelerating universe: the machines burn no fuel, instead speeding up cosmic expansion and raising entropy to convert and extract spacetime energy, then condensing it into matter. Requires Harmony; Biotech and MonolynRace optional.
+Overlimit Technology: 100× Core
+A RimWorld 1.7 mod by Albinoctilux. Needs Harmony; Biotech optional.
 
-One research project unlocks the whole branch: materials, a dedicated workbench, power and climate control, a turret, weapons, implants, armor, crops and two gestated-only mechanoids.
+Overlimit technology draws power from the entropy of an accelerating universe. Its machines burn no fuel: they raise entropy for spacetime energy, then convert, extract and condense matter. One research project unlocks the branch.
 
-· Self-sufficient materials — mine, deep-drill or smelt Overlimit Steel; grow and bulk-weave Super Cloth.
-· One workbench for every Overlimit recipe, plus toxic wastepacks into neutroamine.
-· Hassle-free buildings — generous power and storage, a climate locker that needs no power or fuel, and a self-powered map-wide turret that ignores EMP and never self-detonates.
-· Dimensional Storage — the shelf always looks empty: real items, fully hidden from view and clicks, with cold storage, a searchable Contents tab and two switchable skins.
-· Entropy Extractor — no ore, no ingredients: energy condenses straight into minerals.
-· Weapons with character — Thunderpiercer for sustained map-wide fire; Thunderbringer switches between Standard and Storm, and in Storm mode each shot deals one point of true damage that ignores all mitigation while lightning keeps falling; Coldlight always shows its art; Flesh Mass has five modes, including the Apocriton's siege cannon.
-· Helmet and armor fit adults and children and hide the body and inner layers; the shield belt takes no apparel layer.
-· Overlimit mechanoids are gestated only, never spawned in the wild.
+Main content
+- Materials and workbench: Overlimit Steel can be mined, deep-drilled or smelted in batches. Super Cloth comes from Super Cotton or bulk weaving with ordinary cloth, leather or wool. The Overlimit Workbench makes every recipe and turns toxic wastepacks into neutroamine.
+- Buildings: the Overlimit Generator and Battery supply ample power. The Temperature Locker holds a room at -273 to 200 °C without power or fuel. The Overlimit Turret is self-powered, covers the map, ignores EMP and never self-detonates. The Tool Cabinet speeds up nearby workbenches.
+- Dimensional Storage: holds 2,000 stacks and hides items, stack counts and quality labels, always looking empty. Search, drop part or all, and keep contents frozen; the shell swaps between metal and cosmic faces.
+- Entropy Extractor: needs no ore or ingredients. Queue mineral extraction bills; colonists condense them with Mining skill.
+- Weapons: Thunderpiercer fires 30 EMP rounds map-wide. Thunderbringer switches between Standard and Storm; Storm hits slow enemies to 0.5 cells/s for 3 s, refreshed per hit. Coldlight is an energy longsword, 0.5 s per swing. Flesh Mass modes: Shoot, Psychic Slaughter, Psychic Coma, Biomutation, Hellsphere Cannon. Overlimit weapons never harm friendlies; change in mod settings.
+- Implants and apparel: Overlimit Heart boosts body functions and healing; Overlimit Spine cuts incoming damage to 30%; the Mech-Control Chip adds 500 mech bandwidth and map-wide command; the Emotional Stabilizer Chip blocks mental breaks. Overlimit Helmet and Armor fit adults and children, hiding body and inner layers. Shield Belt takes no apparel layer.
+- Crops: Super Cotton, High-Yield Potato and Meat Potato grow from -100 °C to 200 °C, and one plant yields a full stack.
+- Mechanoids: Overlimit Ranged Mech, Melee Mech and the research-only Researchoid. All are gestated only. The Researchoid uses the vanilla mech paint color and has a melee attack and a shield.
 
-Subscribe, then enable Harmony and this mod; Biotech is needed for mechanoids, the bandwidth chip and the Hellsphere Cannon mode. No Adaptive Storage or Mines 2.0 dependency.
+Shuli (枢璃)
+A Bionic Kind (仿生种) humanoid. She researches by default and can fight in melee or with guns. She runs on mech energy: below 25% she recharges; colonists can carry her there. At 10% energy is frozen and food drains; once food is gone the last 10% drains and she sleeps. She needs no comfort, outdoors, sleep or drugs, but cares about beauty. She carries 300 kg and has a Mech-Control Chip implanted. Genes: perfect immunity, non-senescent, scarless, archite metabolism, ageless, breathless, sterile, never sleep, strong stomach. Traits: great memory, fast learner, asexual, kind, pretty. Abilities: Mech Longjump (wings folded), Aerial Dive (wings unfolded; EMP blast and stun on landing), Mech Resurrection, Stasis Pulse and Stasis Barrage (both stun). New Shuli wears excellent Super Cloth shirt, pants and flak vest. Inner plus middle shows the knit vest, inner alone the formal shirt, outerwear the overcoat, armor a white ceramic suit, full-body-armor helmets, mechcommander helmet and headsets a winged helm, others a beret. Lab Coat is separate. Given name and nickname "枢璃"; surname "熵零".
 
-More notes and changelog: GitHub.
+One Shuli per save. If she leaves the map, she returns in an in-game hour. If she dies, her corpse skips away in 3 s and she returns to the colony. In the Overlimit menu, "召唤枢璃·熵零" recalls her at once, and "让枢璃·熵零从此存档消失" stores her with gear, health, skills and relationships; Summon returns her unchanged. Both buttons need God mode by default; see mod settings.
+
+Installation: subscribe, enable Harmony and this mod. Mechanoids, the Mech-Control Chip and the Hellsphere Cannon need Biotech.
+
+More on GitHub:
 https://github.com/2678369588/OverlimitTechnology

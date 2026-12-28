@@ -18,7 +18,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>OT_ToolCabinet</defName>
     <label>超限工具柜</label>
-    <description>以超限钢重铸的工具柜，外形沿用原版工具柜。放在工作台旁时，为工作台提供 +500% 的工作速度系数加成；每台工作台最多连接 1 个超限工具柜。
+    <description>以超限钢重铸的工具柜。放在工作台旁时，为工作台提供工作速度系数加成；每台工作台最多连接一个超限工具柜。
 
 柜体通体冷灰。柜内工具与夹具都用超限钢锻成，常温下不变形，也不受潮湿与磨损影响。</description>
     <graphicData>
