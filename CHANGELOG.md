@@ -7,6 +7,10 @@
 
 ## 中文
 
+### 第二百八十轮（2026-12-29）
+
+- **用三张新封面更新 GitHub 与 Steam 创意工坊（含压缩后的扇翼 GIF 与图标文字技能图）**：① **GitHub**：README 顶部按顺序展示封面 A `docs/Preview.png`（1,291,709 B）、压缩扇翼三视图 GIF `docs/cover-wings.gif`（1920×1080，1,947,550 B，md5 `86c711ab600fbedb6e57efbe76e30522`）与图标 + 文字技能展示图 `docs/cover-skills.png`（474,528 B，md5 `b621f603db121e9224efd7692f4c9660`，即 19 格版「图标 + 文字」，不再使用旧三技能合一图）；同步模组 R240–R279 运行时内容（不含 Source 与 `.miora`）、更新 `CHANGELOG.md` 与工坊文案，提交 `f1c7550` 已推到 `origin/main`；在线 raw README 与三张图均 HTTP 200，大小与本地一致。② **Steam 创意工坊**（条目 3858141374）：主预览仍为封面 A 1920×1080 JPG（436,988 B）；描述改为 5,549 字符 / **7,974 UTF-8 字节**（≤8,000），开头以 `[img]` 嵌入三张公开图（封面 A `HEvawQorhU`、扇翼 GIF `N16PfzaDyc`、图标文字技能图 `5UIIwrtpjN`，HTTP 200 / `image/png`、`image/gif`、`image/png`，字节数与本地一致）；内容上传干净 staging（278 文件 / 23,494,258 B，不含 Source 与 `.miora`），`SubmitItemUpdateResult` `eResult=1 (OK)`；页面校验：标题正常，描述内 3 个 `<img>` 指向上述链接，文件大小显示 23.494 MB 与 staging 一致。③ **文案**：`docs/创意工坊文案_中英.txt` 与 `dist/Workshop/创意工坊描述_工坊页精简版_中英.txt` 同为 7,977 B（含 BOM），`desc_workshop_condensed_zh_en.txt` 7,974 B；为给三张图腾出字节，仅压缩材料 / 武器 / 枢璃段的冗词（未改数值与机制）；未改动模组运行时文件、DLL（249,344 B，md5 `4374C51C3BA7E1FF6668CA6CE6C67335`）。④ 备份：`.workbuddy/tmp/upload_r280/`（staging、上传日志、页面 HTML）。未改三副本 zip。
+
 ### 第二百七十九轮（2026-12-29）
 
 - **修复千羽风暴施放期间角色朝向偏移 90°**：根因是 `Source/ShuliWingTempest.cs` 把 `Mathf.Atan2(aim.y, aim.x)` 的数学角直接传给原版 `Rot4.FromAngleFlat`，而原版该方法的角度从正北顺时针量（0=北、90=东、180=南、270=西），导致朝下瞄准（数学角 -90°）被判成西（朝左）；翼片扇形本身方向正确，只是保持朝向的 `forcedFacing` 偏了 90°。新增 `OT_WingTempestRules.FacingForAim(Vector2 aim)` 用 `Mathf.Atan2(aim.x, aim.y)` 换算成原版角度再调用 `Rot4.FromAngleFlat`，`Apply` 的 `forcedFacing` 改用它；扇形判定、射程 19 格、弹幕排程、伤害与眩晕等均未动。校验 / 同步：DLL 重编 0 警 0 错（249,344 B，md5 `4374C51C3BA7E1FF6668CA6CE6C67335`）；`verify_round279_20261229.py`、`ot_validate.py`（38 XML、82 OT defs）、`check_texture_refs.py`（228 贴图）全过；三副本各 345 文件逐字节一致，双 zip 282 entries / 22,611,700 B / md5 `5a1d1aacaa4b09e61cb6190d5d5df77e`；未 git commit / push、未上传创意工坊。⏳ 待作者实测：点击上 / 下 / 左 / 右地面时角色是否分别朝北 / 南 / 西 / 东并保持到弹幕射完。
@@ -1052,6 +1056,10 @@
 ---
 
 ## English
+
+### Round 280 (2026-12-29)
+
+- **Refreshed GitHub and the Steam Workshop with three covers (compressed wing-flap GIF + icon-and-text skill showcase)**: (1) GitHub: README now shows cover A `docs/Preview.png` (1,291,709 B), the compressed wing-flap three-view GIF `docs/cover-wings.gif` (1920×1080, 1,947,550 B, md5 `86c711ab600fbedb6e57efbe76e30522`), and the icon-and-text skill showcase `docs/cover-skills.png` (474,528 B, md5 `b621f603db121e9224efd7692f4c9660`, the 19-cell version; the old combined three-skill image is not used). Synced R240–R279 runtime content (excluding Source and `.miora`), `CHANGELOG.md` and the Workshop copy; commit `f1c7550` pushed to `origin/main`. Online raw README and all three images return HTTP 200 with matching sizes. (2) Steam Workshop item 3858141374: main preview remains cover A (1920×1080 JPG, 436,988 B); description is now 5,549 chars / **7,974 UTF-8 bytes** (≤8,000) with three `[img]` embeds at the top (cover A `HEvawQorhU`, wing-flap GIF `N16PfzaDyc`, icon showcase `5UIIwrtpjN`; all HTTP 200 with `image/png`, `image/gif`, `image/png` and matching byte sizes). Uploaded clean staging (278 files / 23,494,258 B, no Source / `.miora`); `SubmitItemUpdateResult` `eResult=1 (OK)`; page check: title OK, description contains all three `<img>` links, file size 23.494 MB matches staging. (3) Copy: `docs/创意工坊文案_中英.txt` and `dist/Workshop/创意工坊描述_工坊页精简版_中英.txt` are both 7,977 B (with BOM); `desc_workshop_condensed_zh_en.txt` is 7,974 B; only redundant wording in materials / weapons / Shuli paragraphs was tightened to fit the 8,000-byte limit, no numbers or mechanics changed. Mod runtime files and DLL (249,344 B, md5 `4374C51C3BA7E1FF6668CA6CE6C67335`) unchanged. Upload staging, log and page HTML are under `.workbuddy/tmp/upload_r280/`.
 
 ### Round 279 (2026-12-29)
 
