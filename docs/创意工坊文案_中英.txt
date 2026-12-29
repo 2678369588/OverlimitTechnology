@@ -5,11 +5,16 @@ Overlimit Technology: 100× Core
 [img]https://aka.doubaocdn.com/s/HEvawQorhU[/img]
 [img]https://aka.doubaocdn.com/s/N16PfzaDyc[/img]
 [img]https://aka.doubaocdn.com/s/5UIIwrtpjN[/img]
+[img]https://aka.doubaocdn.com/s/lyrNvVb23a[/img]
+[img]https://aka.doubaocdn.com/s/VjCtIZnKuf[/img]
+[img]https://aka.doubaocdn.com/s/3zBAFcOr22[/img]
+[img]https://aka.doubaocdn.com/s/2F0sHYBpV2[/img]
+[img]https://aka.doubaocdn.com/s/kU82wTjn0y[/img]
 
 超限科技靠宇宙加速膨胀的熵增供能。机器不烧燃料，推高熵值换取时空能，用来转化、提取和凝结物质。研究「超限技术」后整条科技线解锁。
 
 主要内容
-- 材料与工作台：超限钢能采矿、深钻或批量冶炼，也能作普通金属用于原版墙、门、自动门、武器与装备（超限钢门与自动门是冷钢蓝防爆门，普通门深色竖把手、自动门深色方把手；墙、门与自动门发 1 格白光并导电，自动门照常耗电）；超极布能种超极棉，也能用普通布料、皮革或毛料批量纺织。超限工作台包办全部超限配方，还能把有毒垃圾变成中性胺。
+- 材料与工作台：超限钢能采矿、深钻或批量冶炼，也能作普通金属用于原版墙、门、自动门、武器与装备（门与自动门为冷钢蓝防爆门；墙、门发 1 格白光并导电，自动门照常耗电）；超极布能种超极棉，也能用普通布料、皮革或毛料批量纺织。超限工作台包办全部超限配方，还能把有毒垃圾变成中性胺。
 - 建筑：发电机与蓄电池供电充足；控温器不耗电、不烧燃料，可把房间锁定在 -273～200 ℃；超限炮塔自供电、覆盖全图，免疫 EMP、不会自爆，受损后约每 4 秒自修 250 点；工具柜给工作台提速。
 - 次元收纳器：容量 2000 组，箱内物品、堆叠数字和品质文字全部隐藏，永远是空箱子。支持冷藏、搜索、部分或全部丢出，外壳可在金属面和宇宙面间切换。
 - 熵提机：不用矿脉和原料，在订单页下达矿物提取单，殖民者用采矿技能把能量凝成矿物。
@@ -19,9 +24,9 @@ Overlimit Technology: 100× Core
 - 机械体：超限远程机、超限近战机和只做研究的研析机，只能自己孕育。研析机涂装跟随原版「管理机械族」面板颜色，自带近战和护盾。
 
 枢璃·熵零
-仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作并自我治疗，也能格斗和射击；靠机械能量运转：低于 25% 自行充电，可被背去；平时只耗能量，10% 后改耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，在意美观，负重 300 kg。天赋：机械长跃（收翼）、升空俯冲（展翼，落地电磁爆炸并眩晕范围敌人）、机械复活（点尸体或附近地面，拉起 5 格内机械体交枢璃）、静滞脉冲、千羽风暴；新召唤穿超极布料衬衫、裤子和防弹背心，配超限护盾腰带；内层配中层显示针织马甲，仅内层为正装衬衫，外层为双排扣大衣，全身甲为白瓷甲；配套全身装甲头盔、机械指挥官头盔、机控耳机为翼冠，其余贝雷帽；固定植入超限机控芯片；展翼有冷光细电弧，浮空更密。
+仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作并自我治疗，也能战斗；靠机械能量运转：低于 25% 自行充电，可被背去；平时只耗能量，10% 后改耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，负重 300 kg。天赋：机械长跃（收翼）、升空俯冲（展翼，落地电磁爆炸并眩晕范围敌人）、机械复活（点尸体或附近地面，拉起 5 格内机械体交枢璃）、静滞脉冲、千羽风暴；新召唤穿超极布料衬衫、裤子和防弹背心，配超限护盾腰带；内层配中层显示针织马甲，仅内层为正装衬衫，外层为双排扣大衣，全身甲为白瓷甲；配套全身装甲头盔、机械指挥官头盔、机控耳机为翼冠，其余贝雷帽；固定植入超限机控芯片；展翼有冷光细电弧，浮空更密。
 
-每个存档最多一位枢璃。离图满游戏内一小时自动回归；死后 3 秒尸体折跃消失并回到殖民地。「超限科技」菜单可召回，或连同装备、健康、技能和关系收起再取回。按钮默认显示，可在 mod 设置改为仅神模式。
+每个存档最多一位枢璃。离图满游戏内一小时自动回归；死后 3 秒尸体消失并回到殖民地。「超限科技」菜单可召回，或连同装备、健康、技能和关系收起再取回。按钮默认显示，可在 mod 设置改为仅神模式。
 
 安装：订阅后启用 Harmony 与本模组。机械体、超限机控芯片和帝王业火炮需要 Biotech。
 
@@ -35,7 +40,7 @@ A RimWorld 1.7 mod by Albinoctilux. Needs Harmony; Biotech optional.
 Overlimit technology draws power from the entropy of an accelerating universe. Its machines burn no fuel: they raise entropy for spacetime energy, then convert, extract and condense matter. One research project unlocks the branch.
 
 Main content
-- Materials and workbench: Overlimit Steel can be mined, deep-drilled or smelted, and works as ordinary metal. Overlimit Steel doors and autodoors are cold steel-blue blast doors (dark vertical / square handles); walls, doors and autodoors emit 1-tile white light and carry power (autodoors draw power). Super Cloth comes from Super Cotton or bulk cloth, leather or wool. Overlimit Workbench makes every recipe and turns wastepacks into neutroamine.
+- Materials and workbench: Overlimit Steel can be mined, deep-drilled or smelted, and works as ordinary metal. Doors and autodoors are cold steel-blue blast doors; walls and doors emit 1-tile white light and carry power (autodoors draw power). Super Cloth comes from Super Cotton or bulk cloth, leather or wool. Overlimit Workbench makes every recipe and turns wastepacks into neutroamine.
 - Buildings: Generator and Battery give ample power. Temperature Locker holds a room at -273 to 200 °C with no power or fuel. Overlimit Turret is self-powered, map-wide, EMP-proof, never self-detonates, repairs 250 HP every 4 s. Tool Cabinet speeds up workbenches.
 - Dimensional Storage: holds 2,000 stacks and hides items, stack counts and quality labels, always looking empty. Search, drop part or all, freeze contents; shell swaps metal and cosmic faces.
 - Entropy Extractor: needs no ore or ingredients. Queue mineral extraction bills; colonists condense them with Mining skill.
@@ -45,9 +50,9 @@ Main content
 - Mechanoids: Overlimit Ranged Mech, Melee Mech and the research-only Researchoid. All are gestated only. The Researchoid uses the vanilla mech paint color and has a melee attack and a shield.
 
 Shuli (枢璃)
-Bionic Kind humanoid. By default she has fifteen work types (research and care included), self-tends and fights. She runs on mech energy: below 25% she recharges (colonists can carry her); at 10% energy freezes and food drains; when food runs out the last 10% drains and she sleeps. She needs no comfort, outdoors, sleep or drugs, but cares about beauty, carries 300 kg and has a Mech-Control Chip implanted. Abilities: Mech Longjump (wings folded), Aerial Dive (wings unfolded; EMP blast and stun on landing), Mech Resurrection (corpse or nearby ground; revives mechanoids within 5 cells under Shuli), Stasis Pulse and Wing Tempest (stun). New Shuli wears Super Cloth shirt, pants, flak vest and Overlimit Shield Belt. Clothing: knit vest, formal shirt, overcoat, white ceramic suit; full-body-armor helmets, mechcommander helmet and headsets show a winged helm, others a beret. Spread wings show cold-light arcs, denser in flight.
+Bionic Kind humanoid. By default she has fifteen work types, self-tends and fights. She runs on mech energy: below 25% she recharges; at 10% energy freezes and food drains; when food runs out the last 10% drains and she sleeps. She needs no comfort, outdoors, sleep or drugs, but cares about beauty, carries 300 kg and has a Mech-Control Chip implanted. Abilities: Mech Longjump (wings folded), Aerial Dive (wings unfolded; EMP blast and stun on landing), Mech Resurrection (revives mechanoids within 5 cells), Stasis Pulse and Wing Tempest (stun). New Shuli wears Super Cloth shirt, pants, flak vest and Overlimit Shield Belt. Clothing: knit vest, formal shirt, overcoat, white ceramic suit; full-body-armor helmets, mechcommander helmet and headsets show a winged helm, others a beret. Spread wings show cold-light arcs, denser in flight.
 
-One Shuli per save. If she leaves the map, she returns in an in-game hour; if she dies, her corpse skips away in 3 s and she returns. The Overlimit menu recalls her or stores her with gear, health, skills and relationships; buttons show by default, mod settings allow God-mode-only.
+One Shuli per save. If she leaves the map, she returns in an in-game hour; if she dies, her corpse vanishes in 3 s and she returns. The Overlimit menu recalls her or stores her with gear, health, skills and relationships; buttons show by default, mod settings allow God-mode-only.
 
 Installation: subscribe, enable Harmony and this mod. Mechanoids, the Mech-Control Chip and the Hellsphere Cannon need Biotech.
 

@@ -41,6 +41,18 @@
 | 机械体 | 超限远程机、超限近战机、研析机（需 Biotech，只能孕育） |
 | 角色 | 枢璃·熵零（仿生种；生成与回归按钮默认正常显示，可在模组设置里改为仅神模式） |
 
+### 物品图鉴
+
+![物品图鉴 1：建筑与材料](docs/guide-1-buildings.png)
+
+![物品图鉴 2：武器与装备](docs/guide-2-weapons.png)
+
+![物品图鉴 3：机械体](docs/guide-3-mechs.png)
+
+![物品图鉴 4：设施与作物](docs/guide-4-facilities.png)
+
+![物品图鉴 5：植入体](docs/guide-5-implants.png)
+
 ### 玩法要点
 
 - **材料与工作台**：超限钢能从地表矿脉开采、用深钻井钻取，也能在工作台批量冶炼，还能像普通金属一样用于建造原版墙、门、自动门、武器与装备（超限钢造的门和自动门是冷钢蓝防爆门门扇，与超限钢墙同色系：普通门带深色竖直长方形门把手，自动门带深色方形门把手；超限钢造的墙、门和自动门会发出 1 格白光，还能像电缆一样导电，墙和普通门不耗电，自动门照常耗电）；超极布可以种超极棉，也能用普通布料、皮革或毛料（人皮除外）批量纺织。超限工作台负责全部超限配方，还能把有毒垃圾变成中性胺。
@@ -110,6 +122,18 @@ One research project, Overlimit Technology, unlocks the whole branch. The mod re
 | Agriculture | Super Cotton, High-Yield Potato, Meat Potato (one full stack per plant) |
 | Mechanoids | Overlimit Ranged Mech, Overlimit Melee Mech, Researchoid (Biotech; gestated only) |
 | Character | Shuli, the humanoid Overlimit Research Android (summon and return buttons show in normal play by default; can be limited to God mode in mod settings) |
+
+### Item guides
+
+![Item guide 1: Buildings and materials](docs/guide-1-buildings.png)
+
+![Item guide 2: Weapons and equipment](docs/guide-2-weapons.png)
+
+![Item guide 3: Mechanoids](docs/guide-3-mechs.png)
+
+![Item guide 4: Facilities and crops](docs/guide-4-facilities.png)
+
+![Item guide 5: Implants](docs/guide-5-implants.png)
 
 ### How it plays
 
