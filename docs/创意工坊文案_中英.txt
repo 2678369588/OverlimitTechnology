@@ -24,7 +24,7 @@ Overlimit Technology: 100× Core
 - 机械体：超限远程机、超限近战机和只做研究的研析机（需 Biotech），只能自己孕育。远程机与近战机负重 350 kg；三台都能用大小充电站，受击不被抑止能力减速，热能护甲 200%。研析机涂装跟随原版「管理机械族」面板颜色，自带近战和护盾。
 
 枢璃·熵零
-仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作，能自疗、战斗；靠机械能量：低于 25% 自行充电、可被背去；平时只耗能量，10% 后耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，负重 300 kg；被击中不被抑止能力减速，热能护甲 200%；机控中枢与芯片挂在大脑。她会眨眼，并随状态切换专注、疼痛、愤怒、微笑表情，眉毛单独一层显示在头发上。天赋：机械长跃（收翼）、升空俯冲（落地电磁爆并眩晕）、机械复活（拉起 5 格内机械体）、静滞脉冲、千羽风暴；新召唤穿超极布衣裤、防弹背心与护盾腰带；内+中/仅内/外层/全身甲显示针织马甲/正装衬衫/双排扣大衣/白瓷甲；配套全身甲/机械指挥官头盔、机控耳机显示翼冠，其余贝雷帽；展翼有冷光细电弧。
+仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作，未征召默认反击；靠机械能量：低于 25% 自行充电、可被背去；平时只耗能量，10% 后耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，负重 300 kg；被击中不被抑止能力减速，热能护甲 200%；机控中枢与芯片挂在大脑。她会眨眼，并随状态切换专注、疼痛、愤怒、微笑表情，眉毛单独一层显示在头发上。天赋：机械长跃（收翼）、升空俯冲（落地电磁爆并眩晕）、机械复活（拉起 5 格内机械体）、静滞脉冲、千羽风暴；新召唤穿超极布衣裤、防弹背心与护盾腰带；内+中/仅内/外层/全身甲显示针织马甲/正装衬衫/双排扣大衣/白瓷甲；配套全身甲/机械指挥官头盔、机控耳机显示翼冠，其余贝雷帽；展翼有冷光细电弧。
 
 每个存档限一位枢璃。离图一小时自动回归；死后 3 秒尸体消失并回到殖民地。「超限科技」菜单可召回，或连同装备、健康、技能和关系收起再取回。按钮默认显示，可在设置改为仅神模式。
 
@@ -50,7 +50,7 @@ Main content
 - Mechanoids: Overlimit Ranged Mech, Melee Mech and the research-only Researchoid (Biotech). All are gestated only. The Ranged and Melee Mechs carry 350 kg; all three use both small and large chargers, ignore hit stopping power and have 200% heat armor. Researchoid uses the vanilla mech paint color and has melee and a shield.
 
 Shuli (枢璃)
-Bionic Kind humanoid with fifteen default work types, self-tending and fighting. Mech energy: below 25% she recharges; at 10% energy freezes and food drains; then the last 10% drains and she sleeps. No comfort, outdoors, sleep or drug needs; cares about beauty, carries 300 kg; ignores hit stopping power and has 200% heat armor; mechlink and Mech-Control Chip sit in her brain. She blinks and switches between focused, pain, angry and smiling faces; eyebrows draw above her hair. Abilities: Mech Longjump (wings folded), Aerial Dive (unfolded; EMP blast and stun), Mech Resurrection (revives mechanoids within 5 cells), Stasis Pulse, Wing Tempest (stun). New Shuli: super-cloth clothes, flak vest and Shield Belt. Outfits: knit vest, formal shirt, overcoat, white ceramic suit; matching full-armor / mechcommander helmets and headsets show a winged helm, others a beret. Spread wings show cold-light arcs.
+Bionic Kind humanoid with fifteen default work types, self-tending; retaliates when undrafted. Mech energy: below 25% she recharges; at 10% energy freezes and food drains; then the last 10% drains and she sleeps. No comfort, outdoors, sleep or drug needs; cares about beauty, carries 300 kg; ignores hit stopping power and has 200% heat armor; mechlink and Mech-Control Chip sit in her brain. She blinks and switches four expressions; eyebrows draw above her hair. Abilities: Mech Longjump (wings folded), Aerial Dive (unfolded; EMP blast and stun), Mech Resurrection (revives mechanoids within 5 cells), Stasis Pulse, Wing Tempest (stun). New Shuli: super-cloth clothes, flak vest and Shield Belt. Outfits: knit vest, formal shirt, overcoat, white ceramic suit; matching full-armor / mechcommander helmets and headsets show a winged helm, others a beret. Spread wings show cold-light arcs.
 
 One Shuli per save. If she leaves the map, she returns in an in-game hour; if she dies, her corpse vanishes in 3 s and she returns. The Overlimit menu recalls her or stores her with gear, health, skills and relationships; buttons show by default, mod settings allow God-mode-only.
 

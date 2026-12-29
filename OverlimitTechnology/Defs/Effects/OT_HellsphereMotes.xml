@@ -7,6 +7,8 @@
        ThingDef 复制为本模组自己的 Def，贴图复制到 Textures/Things/OT/Motes/，
        使「血肉弥撒」的帝王业火炮模式不装 Biotech 也能正常显示瞄准线、蓄能光和落点圈。
        着色器与共享参数贴图（Cloudy_C、RandomFlicker）都来自 Core。
+       第二百九十六轮：原版蓝色 Mote 贴图重着色为深红 / 猩红
+       （Aim / ChargeGlow / Target / Target_Scan），扫描灰度遮罩保持原样。
        ============================================================ -->
   <ThingDef ParentName="MoteBase">
     <defName>OT_Mote_HellsphereCannon_Aim</defName>
