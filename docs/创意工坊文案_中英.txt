@@ -14,19 +14,19 @@ Overlimit Technology: 100× Core
 超限科技靠宇宙加速膨胀的熵增供能。机器不烧燃料，推高熵值换取时空能，用来转化、提取和凝结物质。研究「超限技术」后整条科技线解锁。
 
 主要内容
-- 材料与工作台：超限钢能采矿、深钻或批量冶炼，也能作普通金属用于原版墙、门、自动门、武器与装备（门为冷钢蓝防爆门；墙、门发 1 格白光并导电，自动门耗电）；超极布可由超极棉或普通布、皮革、毛料纺织。工作台包办全部配方，还能将有毒垃圾制成中性胺。
-- 建筑：发电机与蓄电池供电充足；控温器不耗电、不烧燃料，可把房间锁定在 -273～200 ℃；超限炮塔自供电、覆盖全图，免疫 EMP、不会自爆，受损后约每 4 秒自修 250 点；工具柜给工作台提速。
-- 次元收纳器：容量 2000 组，箱内物品、堆叠数字和品质文字全部隐藏，永远是空箱子。支持冷藏、搜索、部分或全部丢出，外壳可在金属面和宇宙面间切换。
+- 材料与工作台：超限钢可采矿、深钻或批量冶炼，也能像普通金属一样造墙、门、自动门、武器与装备（门为冷钢蓝防爆门；墙、门发 1 格白光并导电，自动门耗电）；超极布由超极棉或普通布、皮革、毛料纺织。工作台包办全部配方，还能把有毒垃圾制成中性胺。
+- 建筑：发电机与蓄电池供电充足；控温器不耗电、不烧燃料，可把房间锁定在 -273～200 ℃；超限炮塔自供电、覆盖全图，免疫 EMP、不会自爆，受损后自修；工具柜给工作台提速。
+- 次元收纳器：容量 2000 组，箱内物品、堆叠数字和品质文字全部隐藏，永远是空箱子。支持冷藏、搜索、丢出与双外观切换。
 - 熵提机：不用矿脉和原料，在订单页下达矿物提取单，殖民者用采矿技能把能量凝成矿物。
-- 武器：贯雷三十连发、全图射程且每发带 EMP；引雷者分标准 / 雷暴模式，雷暴命中把移速压到 0.5 格/秒（可刷新）；冷光为半秒一击的能量长剑；血肉弥撒有射击、心灵冲击、心灵错乱、生物突变、帝王业火炮五模式，火炮发射猩红炮弹；超限武器不伤殖民者（友方），mod 设置可改；玩家持有时有冷光电弧，血肉弥撒有血红闪电。
-- 植入物与装备：超限之心强化机能、加速自愈；超限脊柱承伤压到三成；超限机控芯片 +500 带宽且全图指挥；情绪稳定芯片阻止精神崩溃；头盔和装甲成人与儿童通用，穿上隐藏身体与内层；护盾腰带不占衣物层，EMP 不会清空护盾。
+- 武器：贯雷三十连发、全图射程带 EMP；引雷者分标准 / 雷暴模式，雷暴命中把移速压到 0.5 格/秒；冷光为半秒一击的能量长剑；血肉弥撒有射击、心灵冲击、心灵错乱、生物突变、帝王业火炮五模式，火炮发射猩红炮弹；超限武器不伤殖民者（友方），设置可改；玩家持有有冷光电弧，血肉弥撒有血红闪电。
+- 植入物与装备：超限之心强化机能与自愈；超限脊柱承伤压到三成；超限机控芯片 +500 带宽且全图指挥；情绪稳定芯片防精神崩溃；头盔与装甲成人儿童通用，穿戴隐藏身体与内层；护盾腰带不占衣物层，EMP 不会清空护盾。
 - 作物：超极棉、高产土豆、产肉土豆在 -100～200 ℃ 都能生长，一株收获刚好一组。
-- 机械体：超限远程机、超限近战机和只做研究的研析机（需 Biotech），只能自己孕育。研析机涂装跟随原版「管理机械族」面板颜色，自带近战和护盾。
+- 机械体：超限远程机、超限近战机和只做研究的研析机（需 Biotech），只能自己孕育。远程机与近战机负重 350 kg；三台都能用大小充电站，受击不被抑止能力减速，热能护甲 200%。研析机涂装跟随原版「管理机械族」面板颜色，自带近战和护盾。
 
 枢璃·熵零
-仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作，能自疗、战斗；靠机械能量：低于 25% 自行充电、可被背去；平时只耗能量，10% 后耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，负重 300 kg；机控中枢与芯片挂在大脑。她会眨眼，并随状态切换专注、疼痛、愤怒、微笑表情，眉毛单独一层显示在头发上。天赋：机械长跃（收翼）、升空俯冲（展翼落地电磁爆并眩晕）、机械复活（拉起 5 格内机械体交枢璃）、静滞脉冲、千羽风暴；新召唤穿超极布衬衫、裤子和防弹背心，配护盾腰带；内+中、仅内、外层、全身甲分别显示针织马甲、正装衬衫、双排扣大衣、白瓷甲；配套全身甲/机械指挥官头盔、机控耳机显示翼冠，其余贝雷帽；展翼有冷光细电弧，浮空更密。
+仿生种人形角色，默认开启研究、医护、建造、制作等十五项工作，能自疗、战斗；靠机械能量：低于 25% 自行充电、可被背去；平时只耗能量，10% 后耗饮食条，耗尽再耗余下能量，归零休眠；不需要舒适、室外、睡眠、药物，负重 300 kg；被击中不被抑止能力减速，热能护甲 200%；机控中枢与芯片挂在大脑。她会眨眼，并随状态切换专注、疼痛、愤怒、微笑表情，眉毛单独一层显示在头发上。天赋：机械长跃（收翼）、升空俯冲（落地电磁爆并眩晕）、机械复活（拉起 5 格内机械体）、静滞脉冲、千羽风暴；新召唤穿超极布衣裤、防弹背心与护盾腰带；内+中/仅内/外层/全身甲显示针织马甲/正装衬衫/双排扣大衣/白瓷甲；配套全身甲/机械指挥官头盔、机控耳机显示翼冠，其余贝雷帽；展翼有冷光细电弧。
 
-每个存档最多一位枢璃。离图满游戏内一小时自动回归；死后 3 秒尸体消失并回到殖民地。「超限科技」菜单可召回，或连同装备、健康、技能和关系收起再取回。按钮默认显示，可在 mod 设置改为仅神模式。
+每个存档限一位枢璃。离图一小时自动回归；死后 3 秒尸体消失并回到殖民地。「超限科技」菜单可召回，或连同装备、健康、技能和关系收起再取回。按钮默认显示，可在设置改为仅神模式。
 
 安装：订阅后启用 Harmony 与本模组。DLC 均可选；超限机控芯片需要 Biotech。
 
@@ -40,17 +40,17 @@ A RimWorld 1.7 mod by Albinoctilux. Needs Harmony; Biotech optional.
 Overlimit technology draws power from the entropy of an accelerating universe. Its machines burn no fuel: they raise entropy for spacetime energy, then convert, extract and condense matter. One research project unlocks the branch.
 
 Main content
-- Materials and workbench: Overlimit Steel can be mined, deep-drilled or smelted, and works as ordinary metal. Doors and autodoors are cold steel-blue blast doors; walls and doors emit 1-tile white light and carry power (autodoors draw power). Super Cloth: Super Cotton or bulk cloth, leather or wool. Workbench makes every recipe and turns wastepacks into neutroamine.
-- Buildings: Generator and Battery give ample power. Temperature Locker holds a room at -273 to 200 °C with no power or fuel. Overlimit Turret is self-powered, map-wide, EMP-proof, never self-detonates, repairs 250 HP every 4 s. Tool Cabinet speeds up workbenches.
-- Dimensional Storage: holds 2,000 stacks and hides items, stack counts and quality labels, always looking empty. Search, drop part or all, freeze contents; shell swaps metal and cosmic faces.
+- Materials and workbench: Overlimit Steel is mined, deep-drilled or smelted, and works as ordinary metal. Doors and autodoors are cold steel-blue blast doors; walls and doors emit 1-tile white light and carry power (autodoors draw power). Super Cloth comes from Super Cotton, cloth, leather or wool. Workbench makes every recipe and neutroamine from wastepacks.
+- Buildings: Generator and Battery give ample power. Temperature Locker holds a room at -273 to 200 °C with no power or fuel. Overlimit Turret is self-powered, map-wide, EMP-proof, never self-detonates, self-repairs. Tool Cabinet speeds up workbenches.
+- Dimensional Storage: holds 2,000 stacks and hides items, stack counts and quality labels, always looking empty. Search, drop, freeze; metal / cosmic shell.
 - Entropy Extractor: needs no ore or ingredients. Queue mineral extraction bills; colonists condense them with Mining skill.
-- Weapons: Thunderpiercer fires 30 EMP rounds map-wide; Thunderbringer has Standard / Storm, and Storm hits slow enemies to 0.5 cells/s for 3 s; Coldlight is an energy longsword, 0.5 s per swing; Flesh Mass: Shoot, Psychic Slaughter, Psychic Coma, Biomutation, Hellsphere Cannon, which fires crimson shells. Overlimit weapons never harm friendlies (setting). Held by player colonists, the guns and sword show cold-light arcs; Flesh Mass shows red arcs.
-- Implants and apparel: Heart boosts body functions and healing; Spine cuts incoming damage to 30%; Mech-Control Chip adds 500 bandwidth and map-wide command; Emotional Stabilizer Chip blocks mental breaks; Helmet and Armor fit adults and kids, hiding body and inner layers; Shield Belt takes no layer and shrugs off EMP.
+- Weapons: Thunderpiercer fires 30 EMP rounds map-wide; Thunderbringer has Standard / Storm, and Storm hits slow enemies to 0.5 cells/s for 3 s; Coldlight is an energy longsword, 0.5 s per swing; Flesh Mass: Shoot, Psychic Slaughter, Psychic Coma, Biomutation, Hellsphere Cannon, which fires crimson shells. Overlimit weapons never harm friendlies (setting). Player-held guns and sword show cold-light arcs; Flesh Mass shows red arcs.
+- Implants and apparel: Heart boosts body and healing; Spine cuts incoming damage to 30%; Mech-Control Chip adds 500 bandwidth and map-wide command; Emotional Stabilizer Chip blocks mental breaks; Helmet and Armor fit adults and kids, hiding body and inner layers; Shield Belt takes no layer and shrugs off EMP.
 - Crops: Super Cotton, High-Yield Potato and Meat Potato grow at -100 to 200 °C; one plant yields a full stack.
-- Mechanoids: Overlimit Ranged Mech, Melee Mech and the research-only Researchoid (Biotech). All are gestated only. The Researchoid uses the vanilla mech paint color and has a melee attack and a shield.
+- Mechanoids: Overlimit Ranged Mech, Melee Mech and the research-only Researchoid (Biotech). All are gestated only. The Ranged and Melee Mechs carry 350 kg; all three use both small and large chargers, ignore hit stopping power and have 200% heat armor. Researchoid uses the vanilla mech paint color and has melee and a shield.
 
 Shuli (枢璃)
-Bionic Kind humanoid with fifteen default work types, self-tending and fighting. Mech energy: below 25% she recharges; at 10% energy freezes and food drains; then the last 10% drains and she sleeps. No comfort, outdoors, sleep or drug needs; cares about beauty, carries 300 kg; mechlink and Mech-Control Chip sit in her brain. She blinks and switches between focused, pain, angry and smiling faces; eyebrows draw above her hair. Abilities: Mech Longjump (wings folded), Aerial Dive (wings unfolded; EMP blast and stun on landing), Mech Resurrection (revives mechanoids within 5 cells), Stasis Pulse and Wing Tempest (stun). New Shuli: super-cloth shirt, pants, flak vest and Overlimit Shield Belt. Outfits: knit vest, formal shirt, overcoat, white ceramic suit; matching full-armor helmets, mechcommander helmet and headsets show a winged helm, others a beret. Spread wings show cold-light arcs, denser in flight.
+Bionic Kind humanoid with fifteen default work types, self-tending and fighting. Mech energy: below 25% she recharges; at 10% energy freezes and food drains; then the last 10% drains and she sleeps. No comfort, outdoors, sleep or drug needs; cares about beauty, carries 300 kg; ignores hit stopping power and has 200% heat armor; mechlink and Mech-Control Chip sit in her brain. She blinks and switches between focused, pain, angry and smiling faces; eyebrows draw above her hair. Abilities: Mech Longjump (wings folded), Aerial Dive (unfolded; EMP blast and stun), Mech Resurrection (revives mechanoids within 5 cells), Stasis Pulse, Wing Tempest (stun). New Shuli: super-cloth clothes, flak vest and Shield Belt. Outfits: knit vest, formal shirt, overcoat, white ceramic suit; matching full-armor / mechcommander helmets and headsets show a winged helm, others a beret. Spread wings show cold-light arcs.
 
 One Shuli per save. If she leaves the map, she returns in an in-game hour; if she dies, her corpse vanishes in 3 s and she returns. The Overlimit menu recalls her or stores her with gear, health, skills and relationships; buttons show by default, mod settings allow God-mode-only.
 

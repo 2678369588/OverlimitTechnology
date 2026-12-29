@@ -25,11 +25,12 @@
            （Faction.AllegianceColor）：放大镜外圈+手柄、甲壳左右两侧甲片统一变成该色。
          · 远程机 / 近战机重量级改为 Medium，配方只挂大型机械培育器 LargeMechGestator；
            代码放行两台对小型充电器 BasicRecharger 的兼容（大型充电器按原版本就支持 Medium）。
-       2026-12-23 第一百三十三轮（按作者要求调整三台机械体数值）：
-         · 研析机：近战 18 伤害 / 0.5 秒冷却 / 22% 护甲穿透；护甲 利器 70% / 钝器 30% / 热能 200%；
-           承伤系数 50%；移动速度 4.60；并加装比原版掘进机（Mech_Tunneler，能量 2.5）稍弱的护盾
-           （能量上限 2.0，其余 CompProperties_Shield 参数沿用原版默认值）。
-         · 超限远程机移动速度 3.4 → 4.4、超限近战机 4.2 → 5.2（各 +1.00）。
+       2026-12-29 第二百九十五轮（按作者要求）：
+         · 超限远程机 / 超限近战机携带能力基础值 350（statBases 写 350，实际数值由
+           Source/OTMechCarryStagger.cs 的 MassUtility.Capacity 补丁返回 350 kg，原版只按体型 ×35）。
+         · 三种机械体（远程 / 近战 / 研析机）被击中后不再被武器抑止能力减速：
+           StaggerHandler.StaggerFor 对这三台直接跳过（子弹 / 近战 / 爆炸都走这个入口）。
+         · 三种机械体都能使用小型与大型机械充电站（OTMechPaint.cs 的充电站兼容补丁同步扩到研析机）。         · 三种机械体热能护甲统一 200%（远程 / 近战 1.50→2.00；研析机原已 2.00）。
        ============================================================ -->
 
   <!-- 远程型 ThingDef -->
@@ -40,6 +41,9 @@
     <statBases>
       <!-- 2026-12-17 第五十三轮：显式市场价值 1200（原版轻型机械族 飞螳 / 长枪 1200、民兵 800；父模板 LightMechanoid 800） -->
       <MarketValue>1200</MarketValue>
+      <!-- 第二百九十五轮：携带能力基础值 350（原版 MassUtility.Capacity 只按体型 ×35，
+           实际数值由 Source/OTMechCarryStagger.cs 的 Harmony 补丁返回 350 kg，这里同步面板属性）。 -->
+      <CarryingCapacity>350</CarryingCapacity>
       <!-- 第一百三十三轮：移动速度 3.4 → 4.4（+1.00）。 -->
       <MoveSpeed>4.4</MoveSpeed>
       <WorkSpeedGlobal>2</WorkSpeedGlobal>
@@ -53,7 +57,8 @@
       <!-- 护甲数值对齐超限装甲本体。 -->
       <ArmorRating_Sharp>1.90</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.40</ArmorRating_Blunt>
-      <ArmorRating_Heat>1.50</ArmorRating_Heat>
+      <!-- 第二百九十五轮：热能护甲 1.50 → 2.00（与研析机、枢璃统一 200%）。 -->
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
       <BandwidthCost>6</BandwidthCost>
       <!-- 2026-12-17 第六十一轮：承伤系数按要求改回 1%（比第五十轮前的极致版整体更弱：
            生命倍率 30→15、护盾 10000→400 有效伤害、护甲虽对齐装甲但不再有千万血）。 -->
@@ -171,6 +176,8 @@
     <statBases>
       <!-- 2026-12-17 第五十三轮：显式市场价值 1200（原版轻型机械族 飞螳 / 长枪 1200、民兵 800；父模板 LightMechanoid 800） -->
       <MarketValue>1200</MarketValue>
+      <!-- 第二百九十五轮：携带能力基础值 350（同远程机，由 MassUtility.Capacity 补丁实际返回 350 kg）。 -->
+      <CarryingCapacity>350</CarryingCapacity>
       <!-- 第一百三十三轮：移动速度 4.2 → 5.2（+1.00）。 -->
       <MoveSpeed>5.2</MoveSpeed>
       <WorkSpeedGlobal>2</WorkSpeedGlobal>
@@ -187,7 +194,8 @@
       <!-- 护甲数值对齐超限装甲本体。 -->
       <ArmorRating_Sharp>1.90</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.40</ArmorRating_Blunt>
-      <ArmorRating_Heat>1.50</ArmorRating_Heat>
+      <!-- 第二百九十五轮：热能护甲 1.50 → 2.00（与研析机、枢璃统一 200%）。 -->
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
       <BandwidthCost>6</BandwidthCost>
       <!-- 2026-12-17 第六十一轮：承伤系数按要求改回 1%（比第五十轮前的极致版整体更弱：
            生命倍率 30→15、护甲虽对齐装甲但不再有千万血）。 -->
@@ -458,6 +466,7 @@
       <EMPResistance>1</EMPResistance>
       <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+      <!-- 第二百九十五轮：研析机热能护甲已是 2.00（200%），本轮保持不变；受击抑止减速由 OTMechCarryStagger.cs 拦截；大型 / 小型充电站均可使用由 OTMechPaint.cs 放行。 -->
       <ArmorRating_Heat>2.00</ArmorRating_Heat>
       <BandwidthCost>6</BandwidthCost>
       <IncomingDamageFactor>0.50</IncomingDamageFactor>

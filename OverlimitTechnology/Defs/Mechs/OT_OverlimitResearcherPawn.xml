@@ -256,7 +256,8 @@
       <EMPResistance MayRequireAnyOf="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Anomaly">1</EMPResistance>
       <ArmorRating_Sharp>1.90</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.40</ArmorRating_Blunt>
-      <ArmorRating_Heat>1.50</ArmorRating_Heat>
+      <!-- 第二百九十五轮：热能护甲 1.50 → 2.00（与三种机械体统一 200%）；受击抑止减速由 Source/OTMechCarryStagger.cs 拦截。 -->
+      <ArmorRating_Heat>2.00</ArmorRating_Heat>
       <IncomingDamageFactor>0.01</IncomingDamageFactor>
       <!-- 崩溃临界值压到最低档：1% 情绪值以下才会精神崩溃。 -->
       <MentalBreakThreshold>0.01</MentalBreakThreshold>
