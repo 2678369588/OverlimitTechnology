@@ -29,11 +29,17 @@
          tradeTags=Armor、allowedArchonexusCount=1，以及 recipeMaker 的工序字段
          （workSpeedStat / workSkill / effectWorking / soundWorking / useIngredientsForColor）。
          数值、成本、研究、贴图与 comp 参数均未改动。
+
+       2026-12-29 第二百八十五轮：原版 CompShield.PostPreApplyDamage 会对任何护盾腰带
+         命中 DamageDefOf.EMP 时直接 energy=0 + Break()，导致枢璃自己的静滞脉冲 / 升空俯冲
+         或敌方 EMP 会把超限护盾腰带瞬间清零。新增 Source/OverlimitShieldBeltEMP.cs，
+         用 Harmony Prefix 仅对 OT_Apparel_ShieldBelt 跳过这段 EMP 分支（护盾能量与重启计时不变，
+         EMP 仍照常作用于佩戴者）；其它护盾保持原版行为。描述同步改为“EMP 不会击溃 / 清零护盾”。
        ============================================================ -->
   <ThingDef ParentName="ApparelBase">
     <defName>OT_Apparel_ShieldBelt</defName>
     <label>超限护盾腰带</label>
-    <description>以超限科技重制的个人护盾腰带，冷白合金配青蓝冷光。它用动量排斥场拦下射来的弹丸与破片，但和旧式护盾腰带不同，场强经过重新调谐，佩戴者可以从护盾内向外开火，不必再摘下腰带才能射击。对近战、火焰与爆炸无效，被 EMP 击中时护盾会立刻崩溃，需重新充能。
+    <description>以超限科技重制的个人护盾腰带，冷白合金配青蓝冷光。它用动量排斥场拦下射来的弹丸与破片，但和旧式护盾腰带不同，场强经过重新调谐，佩戴者可以从护盾内向外开火，不必再摘下腰带才能射击。对近战、火焰与爆炸无效；超限场强经过专门调谐，EMP 冲击不会击溃护盾，护盾值也不会因此清零。
 
 护盾回充速度略慢，但胜在能边开火边获得防护。成人与儿童皆可佩戴。不占衣物层数，可与其它的装甲同时穿戴。</description>
     <thingClass>Apparel</thingClass>

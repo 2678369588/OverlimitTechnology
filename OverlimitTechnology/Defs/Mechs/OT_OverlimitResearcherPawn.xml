@@ -241,17 +241,19 @@
     </skillGains>
   </BackstoryDef>
 
-  <!-- 人形仿生机械体种族：以原版 Human 为底，仅覆盖需要的字段 -->
-  <ThingDef ParentName="Human" MayRequire="Ludeon.RimWorld.Biotech">
+  <!-- 人形仿生机械体种族：以原版 Human 为底，仅覆盖需要的字段。
+       第二百九十二轮：去掉 MayRequire Biotech，未装 Biotech 时也以同一份种族 Def 加载；
+       Biotech 专属的 Fertility 与屠宰次生核心改由 Source/OTDlcCompat.cs 在启用 Biotech 时补上。 -->
+  <ThingDef ParentName="Human">
     <defName>OT_Race_OverlimitResearcher</defName>
     <!-- 第一百七十轮：按作者要求种族名称改为「仿生种」（同时新建同名异种 OT_Xenotype_Bionic）。 -->
     <label>仿生种</label>
-    <description>超限实验室以机械体与仿生体技术培育的人形种族。仿生种有着近似人类的躯干与面容，颈部和关节处保留机械结构；躯体由多核仿生大脑驱动，靠机械能量运转。\n\n仿生种以机械能量驱动，能量低于 25% 时会自行前往机械充电站充电，殖民者也可以把休眠或能量不足的他们背到充电站。他们平时只消耗能量，饮食条不消耗；能量降到 10% 时能量条冻结、改为消耗饮食条；饮食条耗尽后才继续消耗剩余的 10% 能量，能量归零才进入休眠。他们饿着也不会营养不良。他们不需要舒适、室外、睡眠或药物，但仍在意美观，也几乎不会精神崩溃。他们做的饭不会引起食物中毒。他们可以像普通殖民者一样工作、格斗与射击，默认开启研究、医护、建造、制作、搬运等十五项工作并启用自我治疗；穿上的衣物会自动调整成贴合体型的形状，赤裸身体不会给本人或他人带来负面心情与评价。\n\n仿生种拥有近乎完美的免疫、无痕的愈合与不衰不老的身体，能承受极端温度与真空，但不具备生育能力。他们不会受腐化、畸变与绑架方尖碑影响，也免疫血肉突变、心灵宰杀与心灵冲击、负面心灵仪式、亡灵催眠、金立方精神污染、金属恐怖寄生、食尸鬼化与僵尸化、器官摘取、低科技义体安装和次生核扫描；心灵宰杀与心灵冲击会反噬施术者，死亡拒绝仪式仍可接受。普通伤害与战斗不受影响。屠宰仿生种可获得超限钢、超极布料与次生核心，不产人肉与人皮。</description>
+    <description>超限实验室以机械体与仿生体技术培育的人形种族。仿生种有着近似人类的躯干与面容，颈部和关节处保留机械结构；躯体由多核仿生大脑驱动，不具备生育能力。\n\n启用 Biotech 时，仿生种以机械能量驱动，能量低于 25% 时会自行前往机械充电站充电，殖民者也可以把休眠或能量不足的他们背到充电站。他们平时只消耗能量，饮食条不消耗；能量降到 10% 时能量条冻结、改为消耗饮食条；饮食条耗尽后才继续消耗剩余的 10% 能量，能量归零才进入休眠。他们饿着也不会营养不良，并拥有近乎完美的免疫、无痕的愈合与不衰不老的身体，能承受极端温度与真空。没有 Biotech 时，机械能量、仿生种基因与机控中枢不会出现，仿生种改用普通饮食，只保留下面这些不依赖 DLC 的特质。\n\n他们不需要舒适、室外、睡眠或药物，但仍在意美观，也几乎不会精神崩溃。他们做的饭不会引起食物中毒。他们可以像普通殖民者一样工作、格斗与射击，默认开启研究、医护、建造、制作、搬运等十五项工作并启用自我治疗；穿上的衣物会自动调整成贴合体型的形状，赤裸身体不会给本人或他人带来负面心情与评价。他们不会受腐化、畸变与绑架方尖碑影响，也免疫血肉突变、心灵宰杀与心灵冲击、负面心灵仪式、亡灵催眠、金立方精神污染、金属恐怖寄生、食尸鬼化与僵尸化、器官摘取、低科技义体安装和次生核扫描；心灵宰杀与心灵冲击会反噬施术者，死亡拒绝仪式仍可接受。普通伤害与战斗不受影响。屠宰仿生种可获得超限钢与超极布料，启用 Biotech 时还有次生核心，不产人肉与人皮。</description>
     <statBases>
       <MarketValue>1200</MarketValue>
       <WorkSpeedGlobal>2</WorkSpeedGlobal>
       <PsychicSensitivity>1.2</PsychicSensitivity>
-      <EMPResistance>1</EMPResistance>
+      <EMPResistance MayRequireAnyOf="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Anomaly">1</EMPResistance>
       <ArmorRating_Sharp>1.90</ArmorRating_Sharp>
       <ArmorRating_Blunt>1.40</ArmorRating_Blunt>
       <ArmorRating_Heat>1.50</ArmorRating_Heat>
@@ -264,10 +266,11 @@
       <CrawlSpeed>2</CrawlSpeed>
       <CarryingCapacity>300</CarryingCapacity>
       <FilthRate>0</FilthRate>
-      <MeditationFocusGain>1.2</MeditationFocusGain>
+      <MeditationFocusGain MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">1.2</MeditationFocusGain>
       <ComfyTemperatureMin>-100</ComfyTemperatureMin>
       <ComfyTemperatureMax>200</ComfyTemperatureMax>
-      <Fertility>0</Fertility>
+      <!-- 第二百九十二轮：Fertility 是 Biotech 专属字段，不能写在未门控的 Def 里；
+           启用 Biotech 时由 Source/OTDlcCompat.cs 补回 0（效果与之前一致）。 -->
       <ImmunityGainSpeed>6</ImmunityGainSpeed>
       <!-- 手术成功率基础 10（Medicine 10 的技能系数 0.9 后显示 900%）；治疗质量基础 2（200%）；研究速度基础 2（200%）。 -->
       <MedicalSurgerySuccessChance>10</MedicalSurgerySuccessChance>
@@ -350,11 +353,10 @@
       </li>
     </tools>
     <!-- 第一百一十轮屠宰产物：200 超限钢替换人肉、100 超极布料替换人皮（100x100 皮革步径）、
-         另加 10 标准次生核心 + 2 高级次生核心（可选项目，已实现）。 -->
+         10 标准次生核心 + 2 高级次生核心（第二百九十二轮改由 OTDlcCompat 在启用 Biotech 时追加；
+         次生核心是 Biotech 专属物品，写在未门控的 Def 里会导致缺 DLC 时报错）。 -->
     <butcherProducts>
       <OT_Plasteel100x>200</OT_Plasteel100x>
-      <SubcoreRegular>10</SubcoreRegular>
-      <SubcoreHigh>2</SubcoreHigh>
     </butcherProducts>
     <race>
       <!-- 第一百八十轮：饮食条走原版 Humanlike 杂食（OmnivoreHuman），
@@ -412,6 +414,34 @@
     <allowOldAgeInjuries>false</allowOldAgeInjuries>
     <generateInitialNonFamilyRelations>false</generateInitialNonFamilyRelations>
     <!-- 第八十七轮：开启暴力能力（可格斗与射击），不再禁用 Violent / Shooting。 -->
+    <isFighter>true</isFighter>
+    <canMeleeAttack>true</canMeleeAttack>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+  </PawnKindDef>
+
+  <!-- 第二百九十二轮：没有 Biotech 时使用的枢璃 PawnKind。
+       与原版 PawnKind 的差别只有去掉 xenotypeSet / useFactionXenotypes（两者都是 Biotech 字段），
+       其余性别、年龄背景、暴力能力、服装武器预算与招募抵抗范围完全一致；
+       C#（OverlimitResearcherPawn.cs / OTFixedCharacterAppearance.cs）按 ModsConfig.BiotechActive 选用。 -->
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>OT_Pawn_OverlimitResearcher_Core</defName>
+    <label>超限研究机</label>
+    <labelPlural>超限研究机</labelPlural>
+    <race>OT_Race_OverlimitResearcher</race>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <fixedGender>Female</fixedGender>
+    <fixedChildBackstories>
+      <li>OT_Backstory_NoneChildhood</li>
+    </fixedChildBackstories>
+    <fixedAdultBackstories>
+      <li>OT_Backstory_NoneAdulthood</li>
+    </fixedAdultBackstories>
+    <initialResistanceRange>13~21</initialResistanceRange>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <generateInitialNonFamilyRelations>false</generateInitialNonFamilyRelations>
     <isFighter>true</isFighter>
     <canMeleeAttack>true</canMeleeAttack>
     <humanPregnancyChance>0</humanPregnancyChance>

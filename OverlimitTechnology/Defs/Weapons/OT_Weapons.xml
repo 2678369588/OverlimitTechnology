@@ -243,14 +243,16 @@
        爆炸半径 4.9、弹速 75、屏幕震动 1.5、BlastMark 痕迹并引燃周围。
        thingClass 用 OT.Projectile_OTFleshMassHellsphere：爆炸参数与原版一致，
        只把玩家派系的己方小人/动物/机械体放进 ignoredThings，实现本 mod 一贯的免友伤。
-       外观沿用原版 HellsphereCannon 炮弹贴图与 MoteGlow 着色。
+       外观用本模组自带的 OT_FleshMassHellsphere 贴图（第二百九十二轮从原版 Biotech 复制，
+       不再跨 DLC 引用）与 MoteGlow 着色；第二百九十四轮把贴图由原版蓝白重着色为深红 / 猩红，
+       与血肉弥撒的暗红枪身、猩红核心呼应（形状与 alpha 不变）。
        ============================================================ -->
   <ThingDef ParentName="BaseBullet">
     <defName>OT_Bullet_FleshMassHellsphere</defName>
     <label>帝王业火炮弹</label>
     <thingClass>OT.Projectile_OTFleshMassHellsphere</thingClass>
     <graphicData>
-      <texPath>Things/Projectile/HellsphereCannon</texPath>
+      <texPath>Things/OT/Projectiles/OT_FleshMassHellsphere</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>(1.5, 3)</drawSize>
@@ -284,6 +286,12 @@
 
 不会对殖民者（友方）造成伤害，mod 设置里可以改。</description>
     <possessionCount>1</possessionCount>
+    <!-- 第二百八十九 / 二百九十轮：超限之剑“冷光”音效，按原版单分子剑（MeleeWeapon_MonoSword）的接法：
+         命中走 meleeHitSound（人形与建筑共用，三版随机轮播），选中 / 装备走 soundInteract（“噌”的一声）；
+         挥空不单独挂音效，与单分子剑一致回落到角色自身的挥空声。
+         第二百九十三轮：命中三版音频重做为破风劈砍 + 中后段电弧，不再用长金属鸣；定义见 Defs/SoundDefs/OT_SoundDefs.xml。 -->
+    <soundInteract>OT_Sword_Coldlight_Equip</soundInteract>
+    <meleeHitSound>OT_Sword_Coldlight_Hit</meleeHitSound>
     <graphicData>
       <texPath>Things/OT/Weapons/OT_Sword</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -507,28 +515,27 @@
          半径 4.9 的 800 气化爆炸）；弹丸换成本 mod 的 OT_Bullet_FleshMassHellsphere
          （爆炸不伤己方殖民者/动物/机械体）。
 
-       实现（Source/FleshMass.cs + Source/FleshMassComp 同文件）：
-         · 本体是正常远程武器（BaseHumanMakeableGun），贴图 BiomutationLance。
-         · comps 挂 OT.CompProperties_OTFleshMass 保存模式、提供切换按钮。
-         · Verb 0：OT.Verb_OTFleshMassShoot（继承 Verb_Shoot）——
-           数值/弹丸/音效完全照搬 OT_Gun_Overlimit；非射击模式自动禁用。
-         · Verb 1：OT.Verb_OTFleshMassCast（继承 Verb_CastTargetEffect）——
-           复用原版心灵法器手动施放流程（预热 2.2 s、瞄准/施法音效、需视线），
-           2026-12-17 第五十一轮：按作者要求施法距离恢复全图 500 格；只调用当前模式对应的原版
-           CompTargetEffect 组件（心神冲击/狂暴/血肉兽突变 + 30% 脑损伤 + 好感 -200）。
-         · 无限次：不挂任何 CompApparelReloadable / 充能组件，无 destroyOnEmpty；
-           耐久 300 + 不风化（与超限之枪一致）。
-         · 好感影响、30% 脑损伤均为原版法器的对应组件；如只想保留效果不要负面可再改。
-         · 依赖 Anomaly（贴图、生物突变枪效果、暗黑超凡碎片均来自 Anomaly），
-           故整件武器 MayRequire Ludeon.RimWorld.Anomaly。
+       前几轮：按作者要求解除「血肉弥撒」不能伤害野生动物、墙体、中立单位的限制，
+         本处定义未动。
+
+       第二百九十二轮（DLC 兼容）：
+         · 去掉 MayRequire Anomaly，不装 Anomaly 时也加载。原版 Anomaly 独有的
+           暗黑超凡碎片 Shard 从配方中拿掉，折算成 20 个高级零部件（5 → 25），
+           其余 100 超限钢 + 5000 人肉 + 3000 人皮不变。
+         · 「生物突变」组件换成自定义 OT.CompTargetEffect_OTBiomutation：
+           装有 Anomaly 时仍调用原版 SpawnFleshbeastFromPawn 把目标变成血肉兽；
+           没有 Anomaly 时改为造成一次 200 点钝击重创。
+         · 帝王业火炮的 3 个 Mote 与 2 条音效改成模组自带 Def（OT_Mote_HellsphereCannon_*、
+           OT_HellsphereCannon_Aiming / _Shot，贴图在 Things/OT/Motes、音频在 Sounds/OT），
+           弹丸贴图改为 Things/OT/Projectiles/OT_FleshMassHellsphere，不再引用 Biotech 资源。
          · weaponTags 清空：不进原版选枪池。
        ============================================================ -->
-  <ThingDef ParentName="BaseHumanMakeableGun" MayRequire="Ludeon.RimWorld.Anomaly">
+  <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>OT_Gun_FleshMass</defName>
     <label>血肉弥撒</label>
-    <description>以暗黑超凡碎片为核，熔合超限钢与血肉铸成的亵渎武器。锻造者献上堆积如山的血肉，向暗黑超凡智能霍拉克斯祈求伟力，再用超限技术把那不属于人类的力量强行钉进枪身。枪管里流动的是一段被压缩得发出尖啸的祷词。
+    <description>以超限钢为骨架、以血肉为线圈铸成的亵渎武器。锻造者献上堆积如山的血肉，把不属于人类的力量强行钉进枪身。枪管里流动的是一段被压缩得发出尖啸的祷词。
 
-它能在五种模式间切换。射击模式下，它射出与超限之枪“贯雷”相同的连发带电弹幕；切到心灵冲击，混乱的影像直接击穿目标的意识；切到心灵错乱，虚假的感知灌满脑海，逼目标陷入狂暴；切到生物突变，活物的肌肉被原地扭曲成骇人的血肉兽；切到帝王业火炮，它像炼狱魔王那样隔着全图把一片地面圈进红色瞄准圈，蓄能七点五秒后落下一发气化炮弹，在半径四点九格内爆开并点燃周围。这把武器没有使用次数限制，也不会损坏。
+它能在五种模式间切换。射击模式下，它射出与超限之枪“贯雷”相同的连发带电弹幕；切到心灵冲击，混乱的影像直接击穿目标的意识；切到心灵错乱，虚假的感知灌满脑海，逼目标陷入狂暴；切到生物突变，活物会被当场重创，若同时启用了 Anomaly，则会直接扭曲成骇人的血肉兽；切到帝王业火炮，它像炼狱魔王那样隔着全图把一片地面圈进红色瞄准圈，蓄能七点五秒后落下一发气化炮弹，在半径四点九格内爆开并点燃周围。这把武器没有使用次数限制，也不会损坏。
 
 原版心灵法器用一次就碎，是因为力量封在一枚一次性的灵能耦合元件里。血肉弥撒把这枚元件换成了活的：超限钢做骨架，血肉做线圈，每次施放消耗寄宿其中的神经冲动，用完后会自行修补，因此不需要新的献祭，也永远不会耗尽。切换模式，只是把祷词里的名字换成霍拉克斯的另一个称呼；帝王业火炮那一档则直接借来了炼狱魔王的攻城脉冲，墙体和建筑照常被摧毁；不会对殖民者（友方）造成伤害，mod 设置里可以改。
 
@@ -571,13 +578,13 @@
       <AccuracyLong>1</AccuracyLong>
       <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
     </statBases>
-    <!-- 作者指定配方：100 超限钢 + 5 高级零部件 + 5000 人肉 + 3000 人皮 + 10 暗黑超凡碎片 -->
+    <!-- 作者指定配方：100 超限钢 + 25 高级零部件（第二百九十二轮：原 5 高级零部件 + 10 暗黑超凡碎片，
+         去掉 Anomaly 专属的碎片并按价值折算成 20 个高级零部件）+ 5000 人肉 + 3000 人皮 -->
     <costList>
       <OT_Plasteel100x>100</OT_Plasteel100x>
-      <ComponentSpacer>5</ComponentSpacer>
+      <ComponentSpacer>25</ComponentSpacer>
       <Meat_Human>5000</Meat_Human>
       <Leather_Human>3000</Leather_Human>
-      <Shard>10</Shard>
     </costList>
     <verbs>
       <!-- 模式 0·射击：与 OT_Gun_Overlimit 的 Verb 数值完全一致；
@@ -625,7 +632,7 @@
         <defaultProjectile>OT_Bullet_FleshMassHellsphere</defaultProjectile>
         <warmupTime>7.5</warmupTime>
         <range>500</range>
-        <soundCast>Shot_HellsphereCannonGun</soundCast>
+        <soundCast>OT_HellsphereCannon_Shot</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
         <ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
@@ -638,13 +645,13 @@
           <canTargetLocations>true</canTargetLocations>
           <canTargetPawns>false</canTargetPawns>
         </targetParams>
-        <aimingLineMote>Mote_HellsphereCannon_Aim</aimingLineMote>
-        <aimingChargeMote>Mote_HellsphereCannon_Charge</aimingChargeMote>
+        <aimingLineMote>OT_Mote_HellsphereCannon_Aim</aimingLineMote>
+        <aimingChargeMote>OT_Mote_HellsphereCannon_Charge</aimingChargeMote>
         <aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
-        <aimingTargetMote>Mote_HellsphereCannon_Target</aimingTargetMote>
+        <aimingTargetMote>OT_Mote_HellsphereCannon_Target</aimingTargetMote>
         <burstShotCount>1</burstShotCount>
         <beamTargetsGround>true</beamTargetsGround>
-        <soundAiming>HellsphereCannon_Aiming</soundAiming>
+        <soundAiming>OT_HellsphereCannon_Aiming</soundAiming>
         <canGoWild>false</canGoWild>
       </li>
     </verbs>
@@ -658,8 +665,10 @@
       <li>
         <compClass>CompTargetEffect_Berserk</compClass>
       </li>
+      <!-- 第二百九十二轮：原版 CompTargetEffect_MutateIntoFleshbeast 换成自定义组件。
+           装有 Anomaly 时照旧把目标变成血肉兽；没有 Anomaly 时改为一次 200 点钝击重创。 -->
       <li>
-        <compClass>CompTargetEffect_MutateIntoFleshbeast</compClass>
+        <compClass>OT.CompTargetEffect_OTBiomutation</compClass>
       </li>
       <li Class="CompProperties_TargetEffect_BrainDamageChance">
         <brainDamageChance>0.3</brainDamageChance>

@@ -27,6 +27,9 @@
        本树把 Hair 的 baseLayer 由 62 提到 90、ApparelHead 根由 70 提到 92（正面 / 侧面
        相对层序不变，仍在状态条 100 之下）。贴图与 512 画布 / 1.3× 网格同角色一致，
        站立显示静态三视图，移动播放 8 帧飞行动作。
+       第二百八十六轮：Head 下新增 Eyebrows 眉毛节点（OT.OT_PawnRenderNode_Eyebrow +
+       OT.OT_PawnRenderNodeWorker_Eyebrow，baseLayer 91）：高于 Hair 90、低于 ApparelHead 92，
+       眉毛不再被刘海盖住；仅 south / east（west 由 Graphic_Multi 镜像）绘制，朝北不画。
        ============================================================ -->
   <PawnRenderTreeDef>
     <defName>OT_OverlimitResearcher</defName>
@@ -138,6 +141,15 @@
               <skipFlag>Hair</skipFlag>
               <!-- 第一百九十二轮：62 → 90，配羽翼背面层 89 / 壳层北向 88，见文件头说明 -->
               <baseLayer>90</baseLayer>
+            </li>
+            <!-- 第二百八十六轮：独立眉毛层，压在刘海（Hair 90）之上、头饰（ApparelHead 92）之下 -->
+            <li>
+              <debugLabel>Eyebrows</debugLabel>
+              <nodeClass>OT.OT_PawnRenderNode_Eyebrow</nodeClass>
+              <workerClass>OT.OT_PawnRenderNodeWorker_Eyebrow</workerClass>
+              <useGraphic>true</useGraphic>
+              <skipFlag>Head</skipFlag>
+              <baseLayer>91</baseLayer>
             </li>
             <li Class="PawnRenderNodeProperties_Overlay">
               <debugLabel>Head wounds</debugLabel>

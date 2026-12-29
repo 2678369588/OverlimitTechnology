@@ -122,8 +122,8 @@
       <MoveSpeed>0.5</MoveSpeed>
       <MentalBreakThreshold>-0.25</MentalBreakThreshold>
       <PainShockThreshold>0.15</PainShockThreshold>
-      <PsychicEntropyRecoveryRate>0.5</PsychicEntropyRecoveryRate>
-      <PsychicEntropyMaxOffset MayRequire="Ludeon.RimWorld.Royalty">30</PsychicEntropyMaxOffset>
+      <PsychicEntropyRecoveryRate MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">0.5</PsychicEntropyRecoveryRate>
+      <PsychicEntropyMaxOffset MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Biotech">30</PsychicEntropyMaxOffset>
       <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
       <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
       <ShootingAccuracyPawn>4</ShootingAccuracyPawn>

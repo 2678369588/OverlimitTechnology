@@ -11,12 +11,15 @@
       点地面时由 Harmony Prefix 换成落点内最近的机械体尸体作为目标。
     · 升空俯冲 OT_Ability_AerialDive：羽翼展开时可用；跳跃距离 19.9 格（第二百四十一轮同样去掉最小跳跃距离，minRange=0），
       落地后 EMP 爆炸视觉 + 音效，落点 4.9 格内所有敌人强制 STUN 30 秒（1800 tick），不伤殖民者、不毁建筑。
-    · 静滞脉冲 OT_Ability_StasisPulse：由原「释放EMP」改造，自身范围 8.9 格，EMP 爆炸 + 强制 STUN 30 秒，冷却 480 tick（8 秒，与升空俯冲一致；第二百三十四轮由 960 tick 改来）。
+    · 静滞脉冲 OT_Ability_StasisPulse：由原「释放EMP」改造，自身范围 8.9 格，EMP 爆炸 + 强制 STUN 30 秒，冷却 480 tick（8 秒，与升空俯冲一致；第二百三十四轮由 960 tick 改来）；第二百九十三轮换新图标（冰蓝脉冲环 + 停住的沙漏）。
     · 千羽风暴 OT_Ability_StasisBarrage（沿用旧「静滞弹幕」defName，第二百七十三轮改造）：
       参考原版喷酸 / 喷火的面前扇形思路，自写 CompAbilityEffect_OTWingTempest：朝目标方向张出半角 30°（全角 60°）、长 19 格的扇形，
-      最多锁定 24 个敌人；主翼片 240 斩击伤害 / 150% 穿甲，目标没死则强制 STUN 30 秒；另射 60 片纯视觉翼片铺满扇形；
-      第二百七十四轮加长持续时间：冷却 480 tick（8 秒），施放后 12 tick 开始发射，主翼片按角度在 150 tick 内错开，视觉翼片在 168 tick 窗口内随机散布（整轮约 3 秒）；
-      扇翼动画 12 帧、每 30 tick 循环一次直到整轮射完（约 186 tick），不伤殖民者、不毁建筑。旧三连发静滞弹与 OT_Bullet_StasisShell 已移除。
+      最多锁定 24 个玩家一方以外的 Pawn 和 24 个建筑 / 墙体；主翼片 240 斩击伤害 / 150% 穿甲，Pawn 目标没死则强制 STUN 30 秒，
+      建筑 / 墙体按同样伤害扣血；另射 96 片纯视觉翼片铺满扇形；只有玩家一方的 Pawn 不会受伤（设置里可关友伤保护）；
+      第二百七十四轮加长持续时间：冷却 480 tick（8 秒），施放后 12 tick 开始发射，整轮约 3 秒；
+      第二百九十三轮改为单段连续弹幕：主翼片按目标序号在 150 tick 内均匀排开，96 片视觉翼片按等距时间槽 + ±1 tick 抖动铺在 168 tick 窗口内，不再按角度分档或随机聚簇；
+      扇翼动画 12 帧、每 30 tick 循环一次直到整轮射完（约 186 tick）。旧三连发静滞弹与 OT_Bullet_StasisShell 已移除。
+      第二百八十八轮：翼片弹丸加冷白电弧拖尾（OverlimitLightningVfx.DrawWingTempestBladeArcs），并加连射 / 命中两档音效（第二百九十轮按作者要求移除施放音效，Defs/SoundDefs/OT_SoundDefs.xml）。
     自定义技能不使用原版 AbilityDef 作为父类，缺少 Biotech / Odyssey 时不会产生父类缺失报错；
     旧存档里原版 EMPPulse / LaunchEMPShell / LongjumpMech 由 ApplyFixedAbilities 移除，换成自定义 Def。
   -->
@@ -130,7 +133,7 @@
     <defName>OT_Ability_StasisPulse</defName>
     <label>静滞脉冲</label>
     <description>以自身为中心引爆 8.9 格范围的电磁爆炸，范围内的敌人全部强制眩晕 30 秒；不伤殖民者、不毁建筑。</description>
-    <iconPath>UI/Commands/LaunchEMPPulse</iconPath>
+    <iconPath>UI/Abilities/OT_StasisPulse</iconPath>
     <aiCanUse>true</aiCanUse>
     <targetRequired>false</targetRequired>
     <cooldownTicksRange>480</cooldownTicksRange>
@@ -154,7 +157,7 @@
   <AbilityDef>
     <defName>OT_Ability_StasisBarrage</defName>
     <label>千羽风暴</label>
-    <description>枢璃猛然扇动羽翼，朝面前的扇形区域连续射出大量翼片：扇形长 19 格、全角 60°，持续约 3 秒，冷却 8 秒，最多命中 24 名敌人。每片主翼片造成 240 点斩击伤害并穿透 150% 护甲；没死的敌人会被强制眩晕 30 秒。不伤殖民者、不毁建筑。</description>
+    <description>枢璃猛然扇动羽翼，朝面前的扇形区域连续射出大量翼片：扇形长 19 格、全角 60°，持续约 3 秒，冷却 8 秒，最多锁定 24 个玩家一方以外的 Pawn，并额外锁定最多 24 个建筑。每片主翼片造成 240 点斩击伤害并穿透 150% 护甲；没死的 Pawn 会被强制眩晕 30 秒。敌对、中立与野生动物以及墙体建筑都会被切到，只有殖民者玩家一方的 Pawn 不会受伤。</description>
     <iconPath>UI/Abilities/OT_WingTempest</iconPath>
     <aiCanUse>true</aiCanUse>
     <cooldownTicksRange>480</cooldownTicksRange>
@@ -170,10 +173,11 @@
       <li Class="OT.CompProperties_AbilityOTWingTempest">
         <halfAngleDegrees>30</halfAngleDegrees>
         <maxTargets>24</maxTargets>
+        <maxBuildingTargets>24</maxBuildingTargets>
         <damageAmount>240</damageAmount>
         <armorPenetration>1.5</armorPenetration>
         <stunTicks>1800</stunTicks>
-        <visualBladeCount>60</visualBladeCount>
+        <visualBladeCount>96</visualBladeCount>
         <launchDelayTicks>12</launchDelayTicks>
         <launchSpreadTicks>150</launchSpreadTicks>
         <visualSpreadTicks>168</visualSpreadTicks>

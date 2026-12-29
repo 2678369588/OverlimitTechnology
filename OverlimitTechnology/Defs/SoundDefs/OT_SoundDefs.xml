@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    第二百八十八轮：千羽风暴音效（音频在 Sounds/OT/WingTempest_*.wav，为自合成 44.1 kHz 单声道 16-bit WAV）。
+    · OT_WingTempest_Volley 连射期间每 6 tick 最多一次短促破空电弧声，由 MapComponent_OTWingTempest.Launch 节流播放；
+    · OT_WingTempest_Impact 主翼片命中时每 4 tick 最多一次电弧斩击声，由 Projectile_OTWingBlade.Impact 触发节流播放。
+    原 OT_WingTempest_Cast 施放音效已于第二百九十轮按作者要求移除；其余纯音效，不改伤害、眩晕、扇形判定与翼片数量。
+
+    第二百八十九 / 二百九十轮：超限之剑“冷光”音效（音频在 Sounds/OT/Sword_Coldlight_*.wav，为自合成 44.1 kHz 单声道 16-bit WAV），
+    按原版单分子剑（MeleeWeapon_MonoSword）的接法重做：
+    · OT_Sword_Coldlight_Hit   接 ThingDef.meleeHitSound，三个候选子音随机轮播（第二百九十三轮重做：0.54 s 的短促破风劈砍 + 刃口切入 + 中后段 100 Hz 电弧嘶鸣 / 多簇爆裂，去掉原先 0.84 s 的金属长鸣与 70~90 Hz 低频刀身以摆脱“打铁锻造”感），
+      命中人形或建筑都会播放；
+    · OT_Sword_Coldlight_Equip 接 ThingDef.soundInteract，选中 / 装备时的“噌”声（0.95 s：出鞘刮擦渐起 + 2848 / 3205 Hz 冷金属长鸣），
+      峰值落在约 0.23 秒；
+    两者都走原版字段，不改挥砍 / 命中判定、伤害与冷却。挥空不再单独挂自制音效（同单分子剑，回落至角色自身挥空声）。
+  -->
+  <SoundDef>
+    <defName>OT_WingTempest_Volley</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/WingTempest_Volley</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~40</volumeRange>
+        <pitchRange>0.92~1.12</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OT_WingTempest_Impact</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/WingTempest_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>46~50</volumeRange>
+        <pitchRange>0.90~1.10</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 第二百八十九 / 二百九十轮：超限之剑“冷光”命中（参考单分子剑，三版随机轮播） -->
+  <SoundDef>
+    <defName>OT_Sword_Coldlight_Hit</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/Sword_Coldlight_Hit_A</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~24</volumeRange>
+        <pitchRange>0.93~1.09</pitchRange>
+      </li>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/Sword_Coldlight_Hit_B</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~24</volumeRange>
+        <pitchRange>0.93~1.09</pitchRange>
+      </li>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/Sword_Coldlight_Hit_C</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~24</volumeRange>
+        <pitchRange>0.93~1.09</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 第二百八十九 / 二百九十轮：超限之剑“冷光”选中 / 装备（参考单分子剑 HandleMonoSword 的“噌”声） -->
+  <SoundDef>
+    <defName>OT_Sword_Coldlight_Equip</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/Sword_Coldlight_Equip</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~34</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 第二百九十二轮：帝王业火炮独立音效（从原版 Biotech 的同名音效复制，文件在 Sounds/OT/HellsphereCannon_*.ogg）。
+       让「血肉弥撒」的帝王业火炮模式不装 Biotech 也能播放蓄能声与开炮声。 -->
+  <SoundDef>
+    <defName>OT_HellsphereCannon_Aiming</defName>
+    <sustain>true</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/HellsphereCannon_Warmup</clipPath>
+          </li>
+        </grains>
+        <pitchRange>0.99~1.01</pitchRange>
+        <volumeRange>40</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>OT_HellsphereCannon_Shot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>OT/HellsphereCannon_Shot</clipPath>
+          </li>
+        </grains>
+        <volumeRange>80</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>
