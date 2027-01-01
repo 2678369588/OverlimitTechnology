@@ -2,14 +2,6 @@
 Overlimit Technology: 100× Core
 
 作者 Albinoctilux ｜ RimWorld 1.7 ｜ 必需 Harmony ｜ 可选 Biotech
-[img]https://aka.doubaocdn.com/s/HEvawQorhU[/img]
-[img]https://aka.doubaocdn.com/s/N16PfzaDyc[/img]
-[img]https://aka.doubaocdn.com/s/G1uNpcGpYV[/img]
-[img]https://aka.doubaocdn.com/s/lyrNvVb23a[/img]
-[img]https://aka.doubaocdn.com/s/VjCtIZnKuf[/img]
-[img]https://aka.doubaocdn.com/s/3zBAFcOr22[/img]
-[img]https://aka.doubaocdn.com/s/2F0sHYBpV2[/img]
-[img]https://aka.doubaocdn.com/s/kU82wTjn0y[/img]
 
 超限科技靠宇宙加速膨胀的熵增供能。机器不烧燃料，推高熵值换取时空能，用来转化、提取和凝结物质。研究「超限技术」后整条科技线解锁。
 
@@ -58,3 +50,5 @@ Installation: subscribe, enable Harmony and this mod. DLCs are optional; the Mec
 
 More:
 https://github.com/2678369588/OverlimitTechnology
+
+兼容CE（Combat Extended）｜Compatible with CE (Combat Extended)

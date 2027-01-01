@@ -85,6 +85,8 @@
 
 次元收纳器不依赖 Adaptive Storage，熵提机不依赖 Mines 2.0；本模组的物品不会被非玩家派系生成或携带。
 
+如果用 Combat Extended，只需正常启用 CE 与本模组即可自动套用兼容设置；不启用 CE 的存档完全不受影响。
+
 ### 依赖与兼容
 
 - **必需**：[Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
@@ -92,7 +94,30 @@
 - **可选**：Anomaly（血肉弥撒的生物突变在启用时把目标变成血肉兽；没有时改为重创；其余内容不依赖）
 - **可选**：Royalty / Ideology / Odyssey（仅对应属性字段按是否启用自动显示，如无需呼吸基因、真空抗性、心灵熵上限等）
 - **可选**：MonolynRace（墨诺灵穿戴超限头盔 / 装甲时使用专属外观）
+- **可选**：Combat Extended（CE；订阅并启用后自动加载兼容层，不启用时保持原样）
 - **版本**：RimWorld 1.7
+
+#### Combat Extended（CE）兼容说明
+
+兼容层放在模组目录的 `CE/` 下，由 `LoadFolders.xml` 的 `IfModActive="CETeam.CombatExtended"` 条件挂载，`About.xml` 的 `loadAfter` 保证排在 CE 之后。CE 不是必需依赖：不装 CE 或不开 CE 时，`CE/` 里的 Defs、Patches 和程序集都不会加载，游戏行为和未做兼容前一致。
+
+- **统一弹药口径 `12×64mm 超限电荷`**：三种枪（贯雷、引雷者、血肉弥撒）和超限炮塔共用同一个弹药组 `AmmoSet`、同一种弹药物品（`Ammo_OT_12x64Overlimit`）。不拆普通、穿甲、离子子型号；弹体沿用青白电荷光梭外观，每发附 EMP。引雷者雷暴模式是纯能量模式，不耗弹。
+- **弹药制造**：在超限工作台（`OT_Workbench`）制造，一次用 15 超限钢 + 1 高级零部件产出 500 发，研究沿用「超限技术」（`OT_OverlimitTech`）。新造出的枪自带满首匣，之后按正常消耗从库存备弹装填。
+- **弹匣与装填**：贯雷弹匣 150（3.0 秒换弹）、引雷者 60（3.5 秒）、血肉弥撒 120（3.0 秒）；炮塔弹匣 180 并保持满弹自供电，不会卡在换弹状态。
+- **射程与弹道**：射程仍为 500 全图，散布（`ShotSpread` 0.2～0.3）和晃动（`SwayFactor` 0～0.05）很低。弹丸走 CE 弹道与视线判定：飞行途中会被墙、屋顶或掩体挡住，不再穿过掩体直击。
+- **机制保留**：
+  - 免友伤按模组设置执行，默认不伤害玩家派系的小人、动物与机械体（近战同样保留）。
+  - 引雷者标准模式命中未死的敌对目标后仍追加 5 道落雷；雷暴模式仍是每发固定 1 点真实伤害、减速到 0.5 格/秒（3 秒）并不断落雷。
+  - 血肉弥撒的心灵冲击、心灵错乱、生物突变（无 Anomaly 时改为 200 点钝击重创，钝穿换算为 CE 单位）原样保留；帝王业火炮保留 7.5 秒蓄能、最小 5.9 格、全图落点、半径 4.9 格的 800 气化爆炸与免友伤，并且不消耗仓库备弹。
+  - 超限炮塔保留 4.5 格手动溅射（只伤敌）与多路齐射（每秒最多额外打 2 个目标），齐射改发统一弹丸并走 CE 发射接口。
+  - 千羽风暴翼片穿甲换算为 CE 单位（100 mm 穿甲），枢璃的超限脊柱 30% 承伤与雷暴真伤逻辑未改。
+- **防具、近战与机械体换算**：
+  - 超限装甲：锐利 30 mm RHA、钝器 45 MPa、热能 0.7、电击抗性 50%（`ArmorRating_Electric` 0.5），`Bulk 80 / WornBulk 12`；超限头盔：锐利 25、钝器 40、热能 0.55、电击抗性 30%；实验服按轻防具换算。
+  - 超限护盾腰带不会被 EMP 清空或击破护盾：在护盾吸收计算前拦截 EMP 对护盾的扣能，EMP 效果照常作用于佩戴者。
+  - 近战武器、拳头和枪托的近战工具换成 `ToolCE`，补上毫米 / MPa 穿甲；冷光三段攻击保留原伤害与 0.5 秒间隔。
+  - 超限远程机和近战机的护甲换算为 22 mm / 45 MPa（热能 0.8），承伤系数从 0.01 放宽到 0.1，避免 CE 枪械打在身上完全没反应；研析机与枢璃的承伤系数保持原值。
+
+因为游戏内可见文案规范不在 `About` 描述与武器说明里点名 CE，所以安装后武器面板不会显示“兼容”字样，差异体现在实际弹匣、弹道和数值结算上。
 
 ### 更多
 
@@ -168,6 +193,8 @@ One Shuli per save. If she leaves the map, she returns on her own after one in-g
 
 Dimensional Storage does not depend on Adaptive Storage, and the Entropy Extractor does not depend on Mines 2.0. Other factions never spawn or carry this mod's items.
 
+With Combat Extended enabled alongside this mod, the support layer activates on its own; saves without CE are untouched.
+
 ### Requirements
 
 - **Required**: [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
@@ -175,7 +202,30 @@ Dimensional Storage does not depend on Adaptive Storage, and the Entropy Extract
 - **Optional**: Anomaly (Biomutation turns the target into a flesh beast when active and deals heavy damage when not; nothing else depends on it)
 - **Optional**: Royalty / Ideology / Odyssey (only the matching stat fields appear when active, such as the Breathless gene, vacuum resistance and psychic entropy limit)
 - **Optional**: MonolynRace (Monolyn-specific look for the Overlimit Helmet and Armor)
+- **Optional**: Combat Extended (CE; its support layer loads automatically when CE is active, and nothing changes without CE)
 - **Game version**: RimWorld 1.7
+
+#### Combat Extended (CE) support
+
+The support layer lives in `CE/` and is mounted by `LoadFolders.xml` with `IfModActive="CETeam.CombatExtended"`, while `loadAfter` in `About.xml` keeps it after CE. CE is not a hard dependency: without CE (or with it turned off), none of `CE/Defs`, `CE/Patches` or the bridge assembly in `CE/Assemblies` is loaded, and the mod behaves exactly as before.
+
+- **One unified caliber, 12×64mm Overlimit Charge**: all three guns (Thunderpiercer, Thunderbringer, Flesh Mass) and the Overlimit Turret share one `AmmoSet` and one ammo item (`Ammo_OT_12x64Overlimit`). There are no separate normal, AP or ion subtypes; projectiles keep the pale-cyan charge bolt look and add EMP on hit. Thunderbringer's Storm mode is pure energy and uses no ammo.
+- **Crafting ammo**: made at the Overlimit Workbench (`OT_Workbench`) with 15 Overlimit Steel + 1 advanced component per 500 rounds, unlocked by the same Overlimit Technology research (`OT_OverlimitTech`). Newly crafted guns come with a full first magazine and draw later refills from ammo in stockpiles.
+- **Magazines and reloads**: Thunderpiercer holds 150 (3.0 s reload), Thunderbringer 60 (3.5 s), Flesh Mass 120 (3.0 s); the turret holds 180 and is kept topped up on its internal power feed, so it never stalls on reload.
+- **Range and ballistics**: range stays 500 (whole map) with very low spread (`ShotSpread` 0.2–0.3) and sway (`SwayFactor` 0–0.05). Shots follow CE ballistics and line-of-sight rules, so walls, roofs and cover block them instead of being ignored.
+- **Mechanics kept**:
+  - Friendly fire follows the mod setting (on by default, sparing player-faction pawns, animals and mechanoids, melee included).
+  - Thunderbringer Standard still calls down 5 follow-up bolts on a hostile target left alive. Storm still deals 1 true damage per hit, slows to 0.5 cells/s for 3 s, and keeps lightning falling.
+  - Flesh Mass keeps Psychic Slaughter, Psychic Coma and Biomutation (200 blunt damage when Anomaly is off, with CE blunt penetration), and Hellsphere Cannon keeps its 7.5 s charge, 5.9 min range, map-wide ground target, 4.9-cell radius 800 Vaporize blast and friendly-fire protection, without spending stockpiled ammo.
+  - The Overlimit Turret keeps its 4.5-cell hostile-only splash and multishot (up to 2 extra targets per second); extra volleys now fire the unified CE projectile through CE's launch API.
+  - Wing Tempest blade penetration is converted to CE units (100 mm penetration). The Overlimit Spine's 30% damage factor and Storm's true damage are unchanged.
+- **Armor, melee and mech conversion**:
+  - Overlimit Armor: Sharp 30 mm RHA, Blunt 45 MPa, Heat 0.7, Electric resistance 50% (`ArmorRating_Electric` 0.5), `Bulk 80 / WornBulk 12`. Overlimit Helmet: Sharp 25, Blunt 40, Heat 0.55, Electric 30%. The Lab Coat uses light-armor values.
+  - The Overlimit Shield Belt is not emptied or broken by EMP: a high-priority hook intercepts EMP shield drain before the shield absorbs it, while the EMP effect itself still reaches the wearer.
+  - Melee tools on weapons, fists and gun barrels are `ToolCE` entries with mm RHA / MPa penetration; Coldlight keeps its three attacks and 0.5 s cooldown.
+  - Overlimit Ranged and Melee mechs have armor converted to 22 mm / 45 MPa (Heat 0.8), and their damage-taken factor is relaxed from 0.01 to 0.1 so CE guns can hurt them. The Researchoid's and Shuli's damage factors stay at their original values.
+
+In-game descriptions deliberately do not mention CE (per this mod's text rules), so weapon cards will not show a compatibility note; the difference shows up in magazines, projectile flight and stat values.
 
 ### More
 

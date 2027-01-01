@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ============================================================
+       外部弹道扩展条件补丁（仅当 IfModActive 的 CE 目录被挂载时执行）
+       口径：
+       · 三种枪 + 炮顶枪全部使用 VerbPropertiesCE，Verb 顺序严格保持原索引（0/1/2 不变）；
+       · 引雷者 Verb 1（雷暴 Verb_OTThunderStorm）与血肉弥撒 Verb 1（施法 Verb_OTFleshMassCast）
+         保持普通 VerbProperties 与原生 Verb 类不动，走 OT 自有机制、不耗弹；
+       · weaponTags 补 Patched 防止枪械自动补丁二次改写，保留原有 OT 专属标签。
+       ============================================================ -->
+
+  <!-- ==================== 贯雷 OT_Gun_Overlimit ==================== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]/verbs/li[1]</xpath>
+    <value>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_12x64mmOverlimit</defaultProjectile>
+        <warmupTime>0.8</warmupTime>
+        <range>500</range>
+        <burstShotCount>30</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>ChargeLance_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <recoilPattern>Regular</recoilPattern>
+        <recoilAmount>0.4</recoilAmount>
+        <useEquipmentStatValues>false</useEquipmentStatValues>
+        <ejectsCasings>false</ejectsCasings>
+        <ammoConsumedPerShotCount>1</ammoConsumedPerShotCount>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]/statBases</xpath>
+    <value>
+      <ShotSpread>0.3</ShotSpread>
+      <SwayFactor>0.05</SwayFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]/weaponTags</xpath>
+    <value>
+      <li>Patched</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_AmmoUser">
+          <magazineSize>150</magazineSize>
+          <reloadTime>3</reloadTime>
+          <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit"]</xpath>
+      <value>
+        <comps>
+          <li Class="CombatExtended.CompProperties_AmmoUser">
+            <magazineSize>150</magazineSize>
+            <reloadTime>3</reloadTime>
+            <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+          </li>
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- ==================== 引雷者 OT_Gun_OverlimitCannon ==================== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitCannon"]/verbs/li[1]</xpath>
+    <value>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>OTCE.Verb_OTCEThunderStandard</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_12x64mmOverlimit</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <minRange>0</minRange>
+        <range>500</range>
+        <burstShotCount>5</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <recoilPattern>Regular</recoilPattern>
+        <recoilAmount>1.2</recoilAmount>
+        <useEquipmentStatValues>false</useEquipmentStatValues>
+        <ejectsCasings>false</ejectsCasings>
+        <ammoConsumedPerShotCount>1</ammoConsumedPerShotCount>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+      </li>
+    </value>
+  </Operation>
+  <!-- verbs/li[2] 雷暴 Verb_OTThunderStorm 保持原样（纯能量模式、不耗弹） -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitCannon"]/statBases</xpath>
+    <value>
+      <ShotSpread>0.2</ShotSpread>
+      <SwayFactor>0.05</SwayFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitCannon"]/weaponTags</xpath>
+    <value>
+      <li>Patched</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitCannon"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>60</magazineSize>
+        <reloadTime>3.5</reloadTime>
+        <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ==================== 血肉弥撒 OT_Gun_FleshMass ==================== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Gun_FleshMass"]/verbs/li[1]</xpath>
+    <value>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>OTCE.Verb_OTCEFleshMassShoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_12x64mmOverlimit</defaultProjectile>
+        <warmupTime>0.8</warmupTime>
+        <range>500</range>
+        <burstShotCount>30</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>ChargeLance_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <recoilPattern>Regular</recoilPattern>
+        <recoilAmount>0.4</recoilAmount>
+        <useEquipmentStatValues>false</useEquipmentStatValues>
+        <ejectsCasings>false</ejectsCasings>
+        <ammoConsumedPerShotCount>1</ammoConsumedPerShotCount>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+      </li>
+    </value>
+  </Operation>
+  <!-- verbs/li[2] 心灵施法 Verb_OTFleshMassCast 保持原样 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Gun_FleshMass"]/verbs/li[3]</xpath>
+    <value>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>OTCE.Verb_OTCEFleshMassHellsphere</verbClass>
+        <label>帝王业火炮</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OT_Bullet_12x64mmOverlimitHellsphere</defaultProjectile>
+        <warmupTime>7.5</warmupTime>
+        <range>500</range>
+        <minRange>5.9</minRange>
+        <soundCast>OT_HellsphereCannon_Shot</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <ai_AvoidFriendlyFireRadius>6</ai_AvoidFriendlyFireRadius>
+        <ai_RangedAlawaysShootGroundBelowTarget>true</ai_RangedAlawaysShootGroundBelowTarget>
+        <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <ai_TargetHasRangedAttackScoreOffset>50</ai_TargetHasRangedAttackScoreOffset>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+        </targetParams>
+        <aimingLineMote>OT_Mote_HellsphereCannon_Aim</aimingLineMote>
+        <aimingChargeMote>OT_Mote_HellsphereCannon_Charge</aimingChargeMote>
+        <aimingChargeMoteOffset>1.07</aimingChargeMoteOffset>
+        <aimingTargetMote>OT_Mote_HellsphereCannon_Target</aimingTargetMote>
+        <burstShotCount>1</burstShotCount>
+        <beamTargetsGround>true</beamTargetsGround>
+        <soundAiming>OT_HellsphereCannon_Aiming</soundAiming>
+        <canGoWild>false</canGoWild>
+        <recoilPattern>Regular</recoilPattern>
+        <recoilAmount>2</recoilAmount>
+        <useEquipmentStatValues>false</useEquipmentStatValues>
+        <ejectsCasings>false</ejectsCasings>
+        <ammoConsumedPerShotCount>1</ammoConsumedPerShotCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_FleshMass"]/statBases</xpath>
+    <value>
+      <ShotSpread>0.3</ShotSpread>
+      <SwayFactor>0.05</SwayFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_FleshMass"]/weaponTags</xpath>
+    <value>
+      <li>Patched</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_FleshMass"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>120</magazineSize>
+        <reloadTime>3</reloadTime>
+        <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ==================== 超限炮塔主炮 OT_Gun_OverlimitTurret 与本体 OT_Turret_Overlimit ==================== -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]/verbs/li[1]</xpath>
+    <value>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <defaultProjectile>OT_Bullet_12x64mmOverlimit</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <minRange>0</minRange>
+        <range>500</range>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <burstShotCount>9</burstShotCount>
+        <soundCast>Shot_ChargeBlaster</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <recoilPattern>Mounted</recoilPattern>
+        <recoilAmount>0.2</recoilAmount>
+        <useEquipmentStatValues>false</useEquipmentStatValues>
+        <ejectsCasings>false</ejectsCasings>
+        <ammoConsumedPerShotCount>1</ammoConsumedPerShotCount>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]/statBases</xpath>
+    <value>
+      <ShotSpread>0.3</ShotSpread>
+      <SwayFactor>0</SwayFactor>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]/weaponTags</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]</xpath>
+      <value>
+        <weaponTags Inherit="False">
+          <li>Patched</li>
+        </weaponTags>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]/comps</xpath>
+      <value>
+        <li Class="CombatExtended.CompProperties_AmmoUser">
+          <magazineSize>180</magazineSize>
+          <reloadTime>2</reloadTime>
+          <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+          <throwMote>false</throwMote>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="OT_Gun_OverlimitTurret"]</xpath>
+      <value>
+        <comps>
+          <li Class="CombatExtended.CompProperties_AmmoUser">
+            <magazineSize>180</magazineSize>
+            <reloadTime>2</reloadTime>
+            <ammoSet>OT_AmmoSet_12x64Overlimit</ammoSet>
+            <throwMote>false</throwMote>
+          </li>
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Turret_Overlimit"]/thingClass</xpath>
+    <value>
+      <thingClass>CombatExtended.Building_TurretGunCE</thingClass>
+    </value>
+  </Operation>
+
+  <!-- ==================== 防具护甲 CE 单位换算 + 电击抗性 + Bulk/WornBulk ==================== -->
+  <!-- 超限装甲：Sharp 30 mm RHA（高于动力甲 20）、Blunt 45 MPa、Heat 0.7（70% 热防护尺度）、Electric 0.5（50% 电击抗性） -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Armor"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>30</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Armor"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>45</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Armor"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.7</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Armor"]/statBases</xpath>
+    <value>
+      <ArmorRating_Electric>0.5</ArmorRating_Electric>
+      <Bulk>80</Bulk>
+      <WornBulk>12</WornBulk>
+    </value>
+  </Operation>
+
+  <!-- 超限头盔 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Helmet"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>25</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Helmet"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>40</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Helmet"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.55</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_Helmet"]/statBases</xpath>
+    <value>
+      <ArmorRating_Electric>0.3</ArmorRating_Electric>
+      <Bulk>5</Bulk>
+      <WornBulk>1</WornBulk>
+    </value>
+  </Operation>
+
+  <!-- 实验服 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_LabCoat"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>3</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_LabCoat"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>3</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_LabCoat"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.25</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_LabCoat"]/statBases</xpath>
+    <value>
+      <ArmorRating_Electric>0.25</ArmorRating_Electric>
+      <Bulk>5</Bulk>
+      <WornBulk>2</WornBulk>
+    </value>
+  </Operation>
+
+  <!-- 超限护盾腰带：只补 Bulk / WornBulk（护甲与护盾能量保持原值） -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Apparel_ShieldBelt"]/statBases</xpath>
+    <value>
+      <Bulk>4</Bulk>
+      <WornBulk>1</WornBulk>
+    </value>
+  </Operation>
+
+  <!-- ==================== 机械体与枢璃护甲 CE 单位换算 ==================== -->
+  <!-- 超限远程机 / 近战机：承伤系数按定案由 0.01 放宽到 0.1，避免外部枪械完全打不动；护甲按毫米 / MPa 换算 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitRanged"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>22</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitRanged"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>45</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitRanged"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.8</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitRanged"]/statBases/IncomingDamageFactor</xpath>
+    <value><IncomingDamageFactor>0.1</IncomingDamageFactor></value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitMelee"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>22</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitMelee"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>45</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitMelee"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.8</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitMelee"]/statBases/IncomingDamageFactor</xpath>
+    <value><IncomingDamageFactor>0.1</IncomingDamageFactor></value>
+  </Operation>
+
+  <!-- 研析机 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitResearcher"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>8</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitResearcher"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>20</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitResearcher"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.6</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitResearcher"]/tools/li</xpath>
+    <attribute>Class</attribute>
+    <value>CombatExtended.ToolCE</value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Mech_OverlimitResearcher"]/tools/li</xpath>
+    <value>
+      <armorPenetrationSharp>3</armorPenetrationSharp>
+      <armorPenetrationBlunt>40</armorPenetrationBlunt>
+    </value>
+  </Operation>
+
+  <!-- 枢璃种族（IncomingDamageFactor 保持原设计 0.01 不动，仅换算护甲三项并补电击抗性） -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>30</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>45</ArmorRating_Blunt></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/statBases/ArmorRating_Heat</xpath>
+    <value><ArmorRating_Heat>0.8</ArmorRating_Heat></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/statBases</xpath>
+    <value>
+      <ArmorRating_Electric>0.5</ArmorRating_Electric>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/tools/li</xpath>
+    <attribute>Class</attribute>
+    <value>CombatExtended.ToolCE</value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/tools/li[1]</xpath>
+    <value>
+      <armorPenetrationSharp>5</armorPenetrationSharp>
+      <armorPenetrationBlunt>50</armorPenetrationBlunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/tools/li[2]</xpath>
+    <value>
+      <armorPenetrationSharp>5</armorPenetrationSharp>
+      <armorPenetrationBlunt>50</armorPenetrationBlunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/tools/li[3]</xpath>
+    <value>
+      <armorPenetrationSharp>25</armorPenetrationSharp>
+      <armorPenetrationBlunt>20</armorPenetrationBlunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Race_OverlimitResearcher"]/tools/li[4]</xpath>
+    <value>
+      <armorPenetrationSharp>5</armorPenetrationSharp>
+      <armorPenetrationBlunt>45</armorPenetrationBlunt>
+    </value>
+  </Operation>
+
+  <!-- ==================== 近战武器与枪托 ToolCE 穿甲换算 ==================== -->
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="OT_MeleeWeapon_OverlimitSword"]/tools/li</xpath>
+    <attribute>Class</attribute>
+    <value>CombatExtended.ToolCE</value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_MeleeWeapon_OverlimitSword"]/tools/li[1]</xpath>
+    <value>
+      <armorPenetrationSharp>8</armorPenetrationSharp>
+      <armorPenetrationBlunt>60</armorPenetrationBlunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_MeleeWeapon_OverlimitSword"]/tools/li[2]</xpath>
+    <value>
+      <armorPenetrationSharp>70</armorPenetrationSharp>
+      <armorPenetrationBlunt>40</armorPenetrationBlunt>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_MeleeWeapon_OverlimitSword"]/tools/li[3]</xpath>
+    <value>
+      <armorPenetrationSharp>65</armorPenetrationSharp>
+      <armorPenetrationBlunt>30</armorPenetrationBlunt>
+    </value>
+  </Operation>
+
+  <!-- 三把手枪的枪托 tools（原只有 1 个 barrel li） -->
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit" or defName="OT_Gun_OverlimitCannon" or defName="OT_Gun_FleshMass"]/tools/li</xpath>
+    <attribute>Class</attribute>
+    <value>CombatExtended.ToolCE</value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="OT_Gun_Overlimit" or defName="OT_Gun_OverlimitCannon" or defName="OT_Gun_FleshMass"]/tools/li</xpath>
+    <value>
+      <armorPenetrationSharp>2</armorPenetrationSharp>
+      <armorPenetrationBlunt>12</armorPenetrationBlunt>
+    </value>
+  </Operation>
+
+</Patch>

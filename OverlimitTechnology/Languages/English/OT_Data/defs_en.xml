@@ -247,4 +247,14 @@
   <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="label">Work at Entropy Extractor</text>
   <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="verb">Operating</text>
   <text type="WorkGiverDef" def="OT_DoBillsEntropyExtractor" path="gerund">operating the entropy extractor</text>
+
+  <!-- CE-only unified ammunition (skipped automatically when those defs are not loaded) -->
+  <text type="ThingCategoryDef" def="OT_Ammo12x64Overlimit" path="label">12x64mm Overlimit Charge</text>
+  <text type="ThingDef" def="Ammo_OT_12x64Overlimit" path="label">12x64mm Overlimit Charged Round</text>
+  <text type="ThingDef" def="Ammo_OT_12x64Overlimit" path="description">High-velocity overlimit charged round with a superconductive alloy core and a stabilised electric field. On impact it releases an electromagnetic pulse that pierces heavy armour and disrupts machines and electronics.</text>
+  <text type="ThingDef" def="OT_Bullet_12x64mmOverlimit" path="label">Overlimit Charge Round</text>
+  <text type="ThingDef" def="OT_Bullet_12x64mmOverlimitHellsphere" path="label">Hellsphere Shell</text>
+  <text type="RecipeDef" def="OT_MakeAmmo_12x64Overlimit" path="label">make 12x64mm Overlimit Charged Rounds x500</text>
+  <text type="RecipeDef" def="OT_MakeAmmo_12x64Overlimit" path="description">Craft 500 12x64mm Overlimit Charged Rounds using Overlimit Steel and an advanced component to calibrate the discharge coils.</text>
+  <text type="RecipeDef" def="OT_MakeAmmo_12x64Overlimit" path="jobString">Crafting Overlimit Charged Rounds.</text>
 </OTDefText>

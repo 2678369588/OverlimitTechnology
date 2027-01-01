@@ -74,5 +74,7 @@ https://github.com/2678369588/OverlimitTechnology</description>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
+    <!-- 战斗扩展兼容子层仅在检测到对应模组时由 LoadFolders 挂载；不设强制依赖。 -->
+    <li>CETeam.CombatExtended</li>
   </loadAfter>
 </ModMetaData>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 本目录（CE/）仅在检测到外部弹道扩展模组启用时由 LoadFolders.xml 的 IfModActive 挂载。
+       文案注意：label / description 只描述弹药本身，不提兼容或外部模组名称。 -->
+
+  <!-- 弹药物品分类：挂在 AmmoAdvanced 下，沿用弹药仓库统计根 -->
+  <ThingCategoryDef>
+    <defName>OT_Ammo12x64Overlimit</defName>
+    <label>12×64mm 超限电荷</label>
+    <parent>AmmoAdvanced</parent>
+    <iconPath>Things/OT/Projectiles/OT_LanceBolt</iconPath>
+  </ThingCategoryDef>
+
+  <!-- 唯一弹药组：不拆普通 / 穿甲 / 离子子型号，三种枪与炮塔共用同一个 AmmoSet -->
+  <CombatExtended.AmmoSetDef>
+    <defName>OT_AmmoSet_12x64Overlimit</defName>
+    <label>12×64mm 超限电荷弹</label>
+    <ammoTypes>
+      <Ammo_OT_12x64Overlimit>OT_Bullet_12x64mmOverlimit</Ammo_OT_12x64Overlimit>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+
+  <!-- 统一弹药物品：12×64mm 超限电荷 -->
+  <ThingDef Class="CombatExtended.AmmoDef" ParentName="SpacerMediumAmmoBase">
+    <defName>Ammo_OT_12x64Overlimit</defName>
+    <label>12×64mm 超限电荷弹</label>
+    <description>高初速超限电荷弹，弹芯由超导合金冲压成型，外层覆有稳定电荷。命中目标时释放电离场，既能贯穿厚重护甲，也能瘫痪机械与电子设备。</description>
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_LanceBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>0.06</Mass>
+      <Bulk>0.05</Bulk>
+      <MarketValue>2.4</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>OT_Ammo12x64Overlimit</li>
+    </thingCategories>
+    <stackLimit>5000</stackLimit>
+    <ammoClass>Charged</ammoClass>
+  </ThingDef>
+
+  <!-- 统一弹丸：贯雷、引雷者标准模式、血肉弥撒射击模式、超限炮塔（主炮与多路齐射）共用。
+       贯雷/射击为纯直击+EMP；引雷者标准模式与炮塔的专属追加效果由 thingClass 在 Impact 按来源结算。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_12x64mmOverlimit</defName>
+    <label>超限电荷弹</label>
+    <thingClass>OTCE.Projectile_OTCEUnified</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_LanceBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <speed>180</speed>
+      <gravityFactor>0.05</gravityFactor>
+      <trajectoryWorker>CombatExtended.LerpedTrajectoryWorker</trajectoryWorker>
+      <armorPenetrationSharp>32</armorPenetrationSharp>
+      <armorPenetrationBlunt>324</armorPenetrationBlunt>
+      <stoppingPower>2</stoppingPower>
+      <pelletCount>1</pelletCount>
+      <spreadMult>1</spreadMult>
+      <isInstant>false</isInstant>
+      <dropsCasings>false</dropsCasings>
+      <explosionChanceToStartFire>0</explosionChanceToStartFire>
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+      <extraDamages>
+        <li>
+          <def>EMP</def>
+          <chance>1</chance>
+          <amount>12</amount>
+          <armorPenetration>0.5</armorPenetration>
+        </li>
+      </extraDamages>
+    </projectile>
+  </ThingDef>
+
+  <!-- 帝王业火炮专用弹体：消耗的是同一个弹药与弹匣（AmmoSet 相同），
+       仅弹体外观保留深红帝王业炮弹，并在落点结算 4.9 格 / 800 气化爆炸（免友伤由 thingClass 处理）。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>OT_Bullet_12x64mmOverlimitHellsphere</defName>
+    <label>帝王业火炮弹</label>
+    <thingClass>OTCE.Projectile_OTCEHellsphere</thingClass>
+    <graphicData>
+      <texPath>Things/OT/Projectiles/OT_FleshMassHellsphere</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.5, 3)</drawSize>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Vaporize</damageDef>
+      <damageAmountBase>800</damageAmountBase>
+      <speed>75</speed>
+      <gravityFactor>0.01</gravityFactor>
+      <trajectoryWorker>CombatExtended.LerpedTrajectoryWorker</trajectoryWorker>
+      <armorPenetrationSharp>50</armorPenetrationSharp>
+      <armorPenetrationBlunt>100</armorPenetrationBlunt>
+      <stoppingPower>2</stoppingPower>
+      <explosionRadius>4.9</explosionRadius>
+      <isInstant>false</isInstant>
+      <dropsCasings>false</dropsCasings>
+      <screenShakeFactor>1.5</screenShakeFactor>
+      <explosionChanceToStartFire>0</explosionChanceToStartFire>
+      <filthChance>0</filthChance>
+      <filthCount>0</filthCount>
+    </projectile>
+  </ThingDef>
+
+  <!-- 统一弹药制造配方：只在超限工作台制造，研究沿用超限技术（不要求额外 DLC 研究） -->
+  <RecipeDef ParentName="AmmoRecipeBase">
+    <defName>OT_MakeAmmo_12x64Overlimit</defName>
+    <label>制造 12×64mm 超限电荷弹 ×500</label>
+    <description>以超限钢为基材、高级零部件校准放电线圈，批量制造 500 发 12×64mm 超限电荷弹。</description>
+    <jobString>正在制造 12×64mm 超限电荷弹。</jobString>
+    <recipeUsers Inherit="False">
+      <li>OT_Workbench</li>
+    </recipeUsers>
+    <researchPrerequisite>OT_OverlimitTech</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>OT_Plasteel100x</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>OT_Plasteel100x</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Ammo_OT_12x64Overlimit>500</Ammo_OT_12x64Overlimit>
+    </products>
+    <workAmount>12000</workAmount>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <displayPriority>50</displayPriority>
+  </RecipeDef>
+
+</Defs>
